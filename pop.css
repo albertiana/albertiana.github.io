@@ -227,3 +227,18 @@ main>#research .research-keywords li{background:#fffefa}
 
 /* The public site includes cropped portrait files only. */
 .photo-window img{width:100%;height:100%;left:0;top:0;object-fit:cover}
+
+/* Align both edges of Japanese prose; leave final lines and headings natural. */
+.research article p,
+.education .course p,
+.research-intro,
+.projects-intro,
+.project-entry p,
+.projects-note,
+.intro-text,
+#notes > p:first-of-type,
+.single-profile p:not(.faculty-name-en) {
+  text-align: justify;
+  text-justify: inter-character;
+  text-align-last: start;
+}
