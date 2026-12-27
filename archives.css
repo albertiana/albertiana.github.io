@@ -1,0 +1,133 @@
+/* Shared identity for the reading and publications pages. The editorial
+   typography remains, while colour, navigation and controls echo the homepage. */
+:root {
+  --paper: #fffefa;
+  --ink: #262143;
+  --soft: #59546a;
+  --accent: #633caa;
+  --purple: #633caa;
+  --line: #ded7e5;
+}
+body { overflow-x: clip; font-feature-settings: normal; }
+.wrap { max-width: 1240px; padding: 0 54px; }
+.lab-journal-archive main { max-width: 1072px; margin-inline: auto; }
+.lab-publications main { max-width: 1020px; margin-inline: auto; }
+.lab-header {
+  border: 0;
+  padding: 18px 0 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.lab-header .brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.lab-header .brand img { width: 48px; height: 48px; }
+.lab-header .brand strong {
+  display: block;
+  font: 700 22px/1.35 var(--sans);
+  letter-spacing: .06em;
+}
+.lab-header .brand small {
+  display: block;
+  font: 700 11px/1.8 Arial, sans-serif;
+  color: var(--purple);
+  letter-spacing: .14em;
+}
+.lab-header nav {
+  display: flex;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 14px;
+}
+.lab-header nav a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.lab-header nav a:hover, .lab-header nav a.active { color: var(--purple); }
+.lab-header nav a.active { font-weight: 800; }
+.lab-header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.en, .textlink, .reset, .entry .category, .refs, .source a, footer a, .footer a {
+  color: var(--purple);
+}
+.textlink, .refs a, .footer a { border-color: #cdbce8; }
+.entry time, .work time { color: var(--purple); }
+.article-body a { color: var(--purple); }
+.archive-head, .lab-publications .intro {
+  position: relative;
+  isolation: isolate;
+  margin: 14px 0 0;
+  padding: 43px 0 42px;
+  border: none;
+}
+.archive-head::before, .lab-publications .intro::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  border-radius: 50% / 4%;
+}
+.archive-head::before { background: #f4edff; }
+.lab-publications .intro::before { background: #fff4dd; }
+.archive-head h1 { color: #6b429d; }
+.lab-publications .intro h1 { color: #a45c1f; }
+.archive-head p, .lab-publications .intro p:not(.source) {
+  text-align: justify;
+  text-justify: inter-character;
+  text-align-last: start;
+}
+.lab-publications .intro p { max-width: 790px; }
+.filter { border-top: 0; padding-top: 24px; }
+.filters input, .filters select, .searchrow input, .searchrow select {
+  border: 1px solid #cfc6df;
+  border-radius: 8px;
+  background: #fffefa;
+}
+.tabs button, #clear {
+  border: 1px solid #ded7e5;
+  border-radius: 8px;
+  background: #fffefa;
+}
+.tabs button[aria-pressed=true] {
+  color: #fff;
+  background: var(--purple);
+  border-color: var(--purple);
+}
+.tabs button:hover, #clear:hover { border-color: var(--purple); }
+.entry, .work { border-color: #ded7e5; }
+.badge { border-color: #d8c9ee; background: #f7f1ff; border-radius: 5px; }
+.work:target { background: #f4edff; box-shadow: 0 0 0 10px #f4edff; }
+.article-top {
+  background: #f4edff;
+  border: 0;
+  padding: 26px 28px 30px;
+  border-radius: 20px 32px 22px 18px / 18px 21px 28px 21px;
+}
+.article-top .en { color: var(--purple); }
+.article-top .crumb { margin-bottom: 20px; }
+.figure-note, .rights-note {
+  background: #f7f1ff;
+  border-color: #e2d8f0;
+}
+.article-bottom { border-color: var(--line); }
+@media (max-width: 900px) {
+  .wrap { padding: 0 32px; }
+  .lab-header nav { gap: 10px 15px; font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .lab-header { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 0 15px; }
+  .lab-header .brand img { width: 42px; height: 42px; }
+  .lab-header .brand strong { font-size: 21px; }
+  .archive-head, .lab-publications .intro { padding: 29px 0 29px; margin-top: 8px; }
+  .archive-head::before, .lab-publications .intro::before { border-radius: 50% / 2%; }
+  .article-top { padding: 20px 18px 24px; border-radius: 14px 22px 18px 12px; }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 0 22px; }
+  .lab-header nav { gap: 9px 16px; }
+  .article-top { padding: 18px 15px 21px; }
+}
