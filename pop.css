@@ -348,3 +348,9 @@ main>#research .research-keywords li{background:#fffefa}
  .curiosity--illustrated .curiosity-head h2{text-wrap:balance}
  .lab-news h3{text-wrap:balance}
 }
+
+@media(max-width:760px){
+ .phone-phrase{display:inline-block;white-space:nowrap}
+ .curiosity--illustrated .curiosity-head p{text-wrap:balance}
+ main>.section h3{text-wrap:balance}
+}
