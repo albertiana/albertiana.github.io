@@ -367,3 +367,5 @@ main>#research .research-keywords li{background:#fffefa}
 .lab-access p.lab-room{font-weight:700;font-size:17px}
 .lab-access-links{display:flex;gap:8px 18px;align-items:baseline;flex-wrap:wrap;margin-top:9px;font-size:14px}
 @media(max-width:760px){.lab-access{margin-top:19px}.lab-access p{font-size:14px;text-align:start;letter-spacing:0}.lab-access p.lab-room{font-size:16px}}
+
+.access-nowrap{display:inline-block;white-space:nowrap}
