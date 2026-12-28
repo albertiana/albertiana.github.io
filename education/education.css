@@ -1,0 +1,37 @@
+/* A teaching page built as an inviting reading guide, using the lab's palette. */
+.teaching-main{max-width:1080px;margin:0 auto}
+.teaching-hero{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:38px;align-items:center;background:#f4edff;border-radius:48px 28px 50px 35px / 36px 48px 34px 48px;padding:38px 42px;margin:25px 0 26px}
+.teaching-hero .en{color:var(--purple);margin:0 0 5px}
+.teaching-hero h1{font:800 clamp(40px,6.6vw,72px)/1.15 var(--sans);color:var(--purple);margin:0 0 13px;letter-spacing:.04em}
+.teaching-lead{font:700 clamp(20px,2.7vw,30px)/1.5 var(--sans);color:var(--purple);margin:0 0 20px}
+.teaching-hero p:last-child,.teaching-course p:not(.course-meta):not(.course-question),.field-story p,.field-intro{text-align:justify;text-justify:inter-character;text-align-last:start;font-size:16px;line-height:1.95}
+.teaching-hero figure,.field-photos figure{margin:0;min-width:0}
+.teaching-hero figure img{width:100%;height:auto;display:block;aspect-ratio:5/3;object-fit:cover;object-position:50% 48%;border-radius:9% 4% 7% 4% / 7% 4% 10% 5%}
+.teaching-hero figcaption,.field-photos figcaption{color:var(--soft);font-size:12px;line-height:1.6;margin-top:8px;text-align:right}
+.teaching-jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 48px}
+.teaching-jumps a,.teaching-footer-links a{background:#fff4d6;border-radius:999px;color:var(--purple);padding:11px 24px;text-decoration:none;font-weight:700;font-size:14px}
+.teaching-jumps a:nth-child(2){background:#f1e7ff}.teaching-jumps a:nth-child(3){background:#e5f4e9}
+.teaching-jumps a:hover,.teaching-footer-links a:hover{text-decoration:underline}
+.teaching-section{margin:0 0 54px;padding:35px 34px 37px;border-radius:35px 47px 25px 44px / 24px 27px 22px 35px;background:#fff7e6;scroll-margin-top:10px}
+.teaching-section.graduated{background:#f4edff}.teaching-section.field{background:#e8f5ec}
+.teaching-section-heading .en{color:var(--soft);margin:0 0 5px}
+.teaching-section-heading h2{font:750 clamp(28px,3.6vw,42px)/1.35 var(--sans);color:var(--purple);letter-spacing:.02em;margin:0 0 30px}
+.teaching-section.field h2{color:#276c53}
+.teaching-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 41px}
+.teaching-course{min-width:0}
+.teaching-course.wide{grid-column:1/-1;max-width:780px}
+.teaching-course h3,.field-story h3{font:700 clamp(21px,2.6vw,29px)/1.5 var(--sans);color:var(--ink);margin:0 0 9px}
+.course-meta{display:inline-block;margin:0 0 7px;font:600 13px/1.5 var(--sans);color:var(--purple);letter-spacing:.035em;background:#fffefa;border-radius:999px;padding:4px 12px}
+.teaching-course .course-question{color:var(--purple);font:650 18px/1.6 var(--serif);margin:0 0 13px}
+.teaching-course p:not(.course-meta):not(.course-question){margin:0 0 15px}
+.course-source,.field-links a,.course-note a{color:var(--purple);text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:650}
+.course-source{display:inline-block;margin:0 9px 2px 0}
+.field-intro{margin:0 0 30px}
+.field-story{margin-top:29px}.field-story p{margin:0 0 15px}.field-story .course-meta{font-size:13px;display:inline-block;padding:4px 12px;line-height:1.5;margin:0 0 9px}
+.field-story h3{color:#276c53}
+.field-photos{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:20px 0 23px}
+.field-photos img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;border-radius:21px 32px 18px 25px / 21px 28px 18px 26px}
+.field-links{padding-top:8px}.field-links a{font-size:15px}.field-story.rome{margin-top:35px}
+.course-note{color:var(--soft);font:13px/1.8 var(--sans);margin:30px 0 0}
+.teaching-footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:30px auto 45px}.teaching-footer-links a{background:#f1e7ff}
+@media(max-width:760px){.teaching-hero{grid-template-columns:1fr;gap:24px;padding:27px 25px;border-radius:26px 20px 25px 21px;margin-top:15px}.teaching-hero h1{font-size:49px}.teaching-lead{font-size:24px}.teaching-section{padding:27px 23px;gap:22px;border-radius:25px 21px 23px 25px;margin-bottom:32px}.teaching-jumps{margin-bottom:30px;justify-content:flex-start}.teaching-jumps a{padding:8px 15px;font-size:13px}.teaching-courses{grid-template-columns:1fr;gap:31px}.field-photos{grid-template-columns:1fr}.teaching-section-heading h2{margin-bottom:23px}.teaching-hero p:last-child,.teaching-course p:not(.course-meta):not(.course-question),.field-story p,.field-intro{font-size:15px;line-height:1.9}}
