@@ -369,3 +369,8 @@ main>#research .research-keywords li{background:#fffefa}
 @media(max-width:760px){.lab-access{margin-top:19px}.lab-access p{font-size:14px;text-align:start;letter-spacing:0}.lab-access p.lab-room{font-size:16px}}
 
 .access-nowrap{display:inline-block;white-space:nowrap}
+
+/* Five architectural miniature illustrations */
+#research .research .icon{background:none;width:82px;height:82px;border-radius:0}
+#research .research .icon svg{display:block;width:82px;height:82px;stroke:none;fill:none}
+@media(max-width:760px){#research .research .icon,#research .research .icon svg{width:64px;height:64px}}
