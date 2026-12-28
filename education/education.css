@@ -36,3 +36,12 @@
 .course-note{color:var(--soft);font:13px/1.8 var(--sans);margin:30px 0 0}
 .teaching-footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:30px auto 45px}.teaching-footer-links a{background:#f1e7ff}
 @media(max-width:760px){.teaching-hero{grid-template-columns:1fr;gap:24px;padding:27px 25px;border-radius:26px 20px 25px 21px;margin-top:15px}.teaching-hero h1{font-size:49px}.teaching-lead{font-size:24px}.teaching-section{padding:27px 23px;gap:22px;border-radius:25px 21px 23px 25px;margin-bottom:32px}.teaching-jumps{margin-bottom:30px;justify-content:flex-start}.teaching-jumps a{padding:8px 15px;font-size:13px}.teaching-courses{grid-template-columns:1fr;gap:31px}.field-photos{grid-template-columns:1fr}.teaching-section-heading h2{margin-bottom:23px}.teaching-hero p:last-child,.teaching-course p:not(.course-meta):not(.course-question),.field-story p,.field-intro{font-size:15px;line-height:1.9}}
+
+/* A field-study photo sequence: keep the portrait view of the Tempietto intact. */
+.rome-photos{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:17px;align-items:start;margin:23px 0 28px}
+.rome-photos figure{margin:0;min-width:0}
+.rome-photos img{display:block;width:100%;height:auto;border-radius:21px 26px 18px 25px / 21px 25px 18px 25px}
+.rome-photos figcaption{color:var(--soft);font-size:12px;line-height:1.6;margin-top:7px;text-align:right}
+.rome-explanations{display:grid;gap:14px;min-width:0}
+.rome-explanation-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.rome-photos{grid-template-columns:1fr}.rome-explanation-pair{grid-template-columns:1fr}.rome-photos{gap:16px}.rome-explanations{gap:16px}}
