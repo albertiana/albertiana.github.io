@@ -301,7 +301,7 @@ main>#research .research-keywords li{background:#fffefa}
 @media(max-width:620px){.course-names{gap:10px 18px;font-size:16px}}
 
 /* Research detail entry */
-.research-intro{margin-bottom:8px}.research-detail-link{margin:0 0 24px}.research h3 a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+.research-intro{margin-bottom:8px}.research-detail-link{margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}.research h3 a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
 
 /* Short, consistent navigation including the homepage. */
 .masthead nav{gap:9px 16px;flex-wrap:wrap;justify-content:flex-end}.masthead nav a.active{color:var(--purple);font-weight:800}
