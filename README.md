@@ -11,3 +11,7 @@
 公開URL: https://albertiana.github.io/journal/feed.xml
 
 研究ノートの記事一覧を更新すると、コミット時にRSSも自動生成されます。別のPCにリポジトリをクローンした場合は、最初に `git config core.hooksPath .githooks` を実行してください。手動でRSSを再生成する場合は `python3 tools/generate_rss.py` を実行し、変更された `journal/feed.xml` をコミットしてください。記事一覧に掲載された情報のみを使用しています。
+
+
+## アクセス解析
+Google Analytics 4（研究室サイト専用）。全HTMLページのheadに analytics.css と analytics.js を相対パスで読み込みます。新規ページにも同じ2行を追加してください。閲覧者が明示的に許可するまで Google タグは読み込まれません。設定は各ページ末尾から変更できます。広告用データの収集は無効にしています。
