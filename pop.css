@@ -299,3 +299,6 @@ main>#research .research-keywords li{background:#fffefa}
 /* Brief course index. The individual essays live on the education page. */
 .course-names{list-style:none;display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 20px;padding:0;color:var(--purple);font-size:18px;font-weight:700;line-height:1.65}.course-names li{min-width:0;margin:0}.course-names a{color:inherit}.course-names a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:620px){.course-names{gap:10px 18px;font-size:16px}}
+
+/* Research detail entry */
+.research-detail-link{margin:22px 0 0}.research h3 a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
