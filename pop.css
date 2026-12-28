@@ -391,3 +391,11 @@ main>#research .research-keywords li{background:#fffefa}
 #contact .contact-actions{align-items:center}
 #contact .contact-actions>.link{align-self:center}
 @media(max-width:900px){#contact .lab-access-map{max-width:360px;margin:0 auto}#contact .contact-actions{align-items:center}}
+
+/* One featured photograph anchors the research introduction. */
+#research .research-feature{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:34px;margin-bottom:29px}
+#research .research-feature .research-detail-link{margin-bottom:0}
+#research .research-feature-photo{margin:0;width:100%;max-width:408px;justify-self:end}
+#research .research-feature-photo img{display:block;width:100%;height:auto;border-radius:4% 4% 10% 4% / 5% 5% 12% 5%}
+#research .research-feature-photo figcaption{font-size:13px;color:var(--soft);line-height:1.6;margin-top:8px}
+@media(max-width:760px){#research .research-feature{grid-template-columns:1fr;gap:20px;margin-bottom:24px}#research .research-feature-photo{justify-self:start;max-width:none}#research .research-feature-photo figcaption{font-size:12px}}
