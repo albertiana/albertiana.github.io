@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+# Only generate from staged content when the public article list or generator changes.
+if git diff --cached --name-only | grep -Eq '^(journal/index\.html|journal/articles/|journal/feed\.xml|tools/generate_rss\.py)'; then
+  python3 tools/generate_rss.py --staged
+  git add journal/feed.xml
+fi
