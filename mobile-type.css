@@ -1,0 +1,43 @@
+/* Mobile Japanese typography: keep character spacing even on narrow screens.
+   Desktop justification and heading/label styling remain unchanged. */
+@media (max-width: 760px) {
+  html:lang(ja) {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html:lang(ja) body :is(
+    .research article p, .education .course p, .research-intro,
+    .projects-intro, .project-entry p, .projects-note, .intro-text,
+    #notes > p:first-of-type, .single-profile p:not(.faculty-name-en),
+    .about-letter p, .research-hero p:not(.en):not(.research-lead),
+    .research-story .story-grid p:not(.figure-credit), .end-note p,
+    .essay-body p, .current-research > p:not(.en):not(.grant-source),
+    .teaching-hero p:last-child,
+    .teaching-course p:not(.course-meta):not(.course-question),
+    .field-story p, .field-intro,
+    .students-main p:not(.en):not(.student-lead),
+    .archive-head p, .lab-publications .intro p:not(.source),
+    .article-body p, .article-body li, .work p:not(.translation),
+    .entry p
+  ) {
+    text-align: start;
+    text-justify: auto;
+    text-align-last: auto;
+    letter-spacing: .015em;
+    word-spacing: normal;
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: break-word;
+    font-kerning: normal;
+    text-wrap: pretty;
+  }
+
+  /* Maintain the deliberate centered figure captions and the two-row menu. */
+  html:lang(ja) main h1,
+  html:lang(ja) main h2,
+  html:lang(ja) main h3 {
+    word-spacing: normal;
+    text-justify: auto;
+  }
+}
