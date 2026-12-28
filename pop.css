@@ -383,3 +383,11 @@ main>#research .research-keywords li{background:#fffefa}
 #contact .lab-access-map figcaption{text-align:right;color:var(--soft);font-size:11px;line-height:1.7;margin:6px 2px 0}
 #contact .lab-access-map figcaption a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){#contact{grid-template-columns:1fr;gap:22px}#contact .contact-actions{align-items:flex-start}#contact .lab-access-map{max-width:580px}}
+
+/* Preserve the circular cartographic plate, with no cropping or extra frame. */
+#contact .lab-access-map{width:min(100%,380px);max-width:380px;margin:0 auto}
+#contact .lab-access-map img{background:transparent;border-radius:0;object-fit:contain}
+#contact .lab-access-map figcaption{text-align:center;font-size:11px;margin-top:9px;line-height:1.75}
+#contact .contact-actions{align-items:center}
+#contact .contact-actions>.link{align-self:center}
+@media(max-width:900px){#contact .lab-access-map{max-width:360px;margin:0 auto}#contact .contact-actions{align-items:center}}
