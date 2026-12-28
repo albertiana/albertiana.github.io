@@ -5,15 +5,15 @@
   const english = document.documentElement.lang.toLowerCase().startsWith('en');
   const texts = english ? {
     label: 'Analytics settings', title: 'Website analytics',
-    description: 'We use Google Analytics to understand how our website is read. If you allow it, Google receives page-view and usage data and may set analytics cookies. You can change your choice anytime.',
+    description: 'Cloudflare Web Analytics measures aggregate traffic without analytics cookies. Google Analytics separately collects usage data and may set analytics cookies only if you allow it. You can change your Google Analytics choice anytime.',
     allow: 'Allow analytics', deny: 'Decline', close: 'Close',
-    more: 'Google’s data practices', current: 'Current choice: ',
+    more: 'Google’s data practices', cfMore: 'Cloudflare analytics', current: 'Google Analytics: ',
     allowed: 'allowed', denied: 'declined', unknown: 'not yet selected'
   } : {
     label: 'アクセス解析の設定', title: 'アクセス解析について',
-    description: 'サイトの利用状況を把握するため、Google Analyticsを利用します。許可された場合、閲覧・利用状況のデータがGoogleに送信され、解析用Cookieが使用されることがあります。設定はいつでも変更できます。',
+    description: 'Cloudflare Web AnalyticsでCookieを使わずに閲覧状況を集計します。Google Analyticsは許可された場合のみ、利用状況をGoogleに送り、解析用Cookieを使用します。Google Analyticsの設定はいつでも変更できます。',
     allow: '許可する', deny: '許可しない', close: '閉じる',
-    more: 'Googleによるデータの利用について', current: '現在の設定：',
+    more: 'Googleのデータ利用', cfMore: 'Cloudflareのアクセス解析', current: 'Google Analyticsの設定：',
     allowed: '許可', denied: '不許可', unknown: '未選択'
   };
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -76,6 +76,12 @@
   privacy.href = 'https://policies.google.com/technologies/partner-sites?hl=' + (english ? 'en' : 'ja');
   privacy.rel = 'noopener noreferrer';
   privacy.target = '_blank';
+  const cloudflarePrivacy = create('a', 'analytics-policy', texts.cfMore);
+  cloudflarePrivacy.href = 'https://developers.cloudflare.com/web-analytics/about/';
+  cloudflarePrivacy.rel = 'noopener noreferrer';
+  cloudflarePrivacy.target = '_blank';
+  const policies = create('div', 'analytics-policies');
+  policies.append(privacy, document.createTextNode(' ・ '), cloudflarePrivacy);
   const state = create('p', 'analytics-state');
   const buttons = create('div', 'analytics-actions');
   const yes = create('button', 'analytics-choice', texts.allow);
@@ -83,7 +89,7 @@
   const close = create('button', 'analytics-close', texts.close);
   for (const button of [yes,no,close]) button.type = 'button';
   buttons.append(yes,no,close);
-  panel.append(title, desc, privacy, state, buttons);
+  panel.append(title, desc, policies, state, buttons);
   document.body.append(panel);
   const refresh = () => { state.textContent = texts.current + (choice === 'yes' ? texts.allowed : choice === 'no' ? texts.denied : texts.unknown); };
   function choose(value) {

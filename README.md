@@ -15,3 +15,5 @@
 
 ## アクセス解析
 Google Analytics 4（研究室サイト専用）。全HTMLページのheadに analytics.css と analytics.js を相対パスで読み込みます。新規ページにも同じ2行を追加してください。閲覧者が明示的に許可するまで Google タグは読み込まれません。設定は各ページ末尾から変更できます。広告用データの収集は無効にしています。
+
+Cloudflare Web Analyticsも併用しています（Cookieを用いない集計）。新しいHTMLページでは、同じCloudflareのbeaconタグを閉じbodyタグの直前に一度だけ追加してください。Google Analyticsの許可・不許可とは独立した計測です。
