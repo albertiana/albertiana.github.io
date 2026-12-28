@@ -134,3 +134,15 @@ body { overflow-x: clip; font-feature-settings: normal; }
 
 /* Language entry to the English research profile. */
 .lab-header nav a.lang-link{color:var(--purple);background:#eee5ff;border-radius:14px;padding:2px 9px;font-size:12px;font-weight:800;align-self:center;line-height:1.6}
+
+/* Consistent two-row Japanese navigation and natural Japanese wrapping. */
+nav[aria-label="主要メニュー"] .nav-row{display:contents}
+.keep-tail{white-space:nowrap}
+main p{text-wrap:pretty}
+main h1,main h2,main h3,.about-tagline{text-wrap:balance}
+@media(max-width:760px){
+ nav[aria-label="主要メニュー"]{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;max-width:100%;font-size:clamp(11px,3.35vw,13px);line-height:1.65}
+ nav[aria-label="主要メニュー"] .nav-row{display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(5px,2.3vw,12px);max-width:100%}
+ nav[aria-label="主要メニュー"] .nav-row a{flex:none;white-space:nowrap;padding:4px 0}
+ nav[aria-label="主要メニュー"] .nav-row a.lang-link{font-size:clamp(10px,2.85vw,12px);padding:2px 7px}
+}
