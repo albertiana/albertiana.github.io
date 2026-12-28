@@ -309,3 +309,6 @@ main>#research .research-keywords li{background:#fffefa}
 
 /* Language entry to the English research profile. */
 .masthead nav a.lang-link{background:var(--lav);color:var(--purple);border-radius:14px;padding:2px 9px;font-size:12px;font-weight:800;align-self:center;line-height:1.6}
+
+/* Introduce routes for students without expanding the main navigation. */
+.student-entry-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
