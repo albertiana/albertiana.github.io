@@ -374,3 +374,12 @@ main>#research .research-keywords li{background:#fffefa}
 #research .research .icon{background:none;width:82px;height:82px;border-radius:0}
 #research .research .icon svg{display:block;width:82px;height:82px;stroke:none;fill:none}
 @media(max-width:760px){#research .research .icon,#research .research .icon svg{width:64px;height:64px}}
+
+/* Friendly, schematic wayfinding beside the contact details. */
+#contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);align-items:center;gap:32px}
+#contact .contact-actions{width:100%;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:12px;align-self:center}
+#contact .lab-access-map{margin:0;width:100%;max-width:560px}
+#contact .lab-access-map img{display:block;width:100%;height:auto}
+#contact .lab-access-map figcaption{text-align:right;color:var(--soft);font-size:11px;line-height:1.7;margin:6px 2px 0}
+#contact .lab-access-map figcaption a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){#contact{grid-template-columns:1fr;gap:22px}#contact .contact-actions{align-items:flex-start}#contact .lab-access-map{max-width:580px}}

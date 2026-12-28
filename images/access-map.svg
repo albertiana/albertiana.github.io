@@ -1,0 +1,52 @@
+<svg font-family="Hiragino Sans, Yu Gothic, Noto Sans CJK JP, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">服部駅から岡北研究室へ</title>
+<desc id="map-desc">JR服部駅は大学の西側にあります。徒歩約5分で西門から大学へ。デザイン学部棟4階の3401研究室へお越しください。位置関係を簡略化した略図です。</desc>
+<defs>
+  <g id="tree"><path d="M0 10v5" stroke="#44896c" stroke-width="2" stroke-linecap="round"/><circle cy="1" r="9" fill="#9bd7ad"/><circle cx="-3" cy="-2" r="5" fill="#cdebd3"/></g>
+  <g id="building"><rect x="3" y="5" width="57" height="34" rx="5" fill="#b8d4c6"/><rect width="57" height="34" rx="5" fill="#fffdf8" stroke="#a5c6b4" stroke-width="1.5"/><path d="M12 11h33M12 19h33M12 26h33" stroke="#c1dbcc" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
+<rect x="3" y="3" width="554" height="294" rx="28" fill="#fffdf8" stroke="#e1d5f2" stroke-width="1.5"/>
+<!-- Campus: the railway borders its northern edge; station and west gate at left. -->
+<path d="M175 104Q172 91 193 85L513 46Q536 43 541 65L545 257Q545 273 525 273H203Q179 272 178 251Z" fill="#e3f4e8"/>
+<path d="M15 73L544 24" stroke="#52496a" stroke-width="7" stroke-linecap="round"/>
+<path d="M15 73L544 24" stroke="#fffdf8" stroke-width="4" stroke-dasharray="12 9"/>
+<text x="363" y="29" font-size="14" fill="#59546a" transform="rotate(-5 363 29)">JR 桃太郎線（吉備線）</text>
+<!-- Campus grounds and illustrative neighboring buildings, simplified. -->
+<path d="M200 149Q270 139 305 175L443 195M443 102V242M326 236H516" fill="none" stroke="#fffdf8" stroke-width="13" stroke-linecap="round"/>
+<use href="#building" x="353" y="100"/><use href="#building" x="468" y="93"/>
+<use href="#building" x="420" y="231" transform="translate(0 -12)"/>
+<ellipse cx="458" cy="196" rx="26" ry="20" fill="#c7e8d2" stroke="#fffdf8" stroke-width="7"/>
+<ellipse cx="458" cy="196" rx="9" ry="6" fill="#b0d9c3"/>
+<use href="#tree" x="199" y="116"/><use href="#tree" x="228" y="105"/>
+<use href="#tree" x="520" y="64"/><use href="#tree" x="524" y="149"/>
+<use href="#tree" x="512" y="246"/><use href="#tree" x="202" y="251"/>
+<use href="#tree" x="255" y="249"/><use href="#tree" x="487" y="252"/>
+<text x="460" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#276c53">岡山県立大学</text>
+<!-- Station and a small train. -->
+<g transform="translate(26 80)" stroke="#272346" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="2" width="76" height="42" rx="10" fill="#ffdf62"/>
+  <rect x="11" y="10" width="60" height="21" rx="4" fill="#fffdf8"/>
+  <path d="M30 10v21M51 10v21"/>
+  <circle cx="18" cy="38" r="3" fill="#272346"/><circle cx="64" cy="38" r="3" fill="#272346"/>
+  <path d="M1 47H81" fill="none"/>
+</g>
+<text x="67" y="151" text-anchor="middle" font-size="21" font-weight="800" fill="#272346">服部駅</text>
+<!-- Approximate walking direction. -->
+<path d="M109 151H172Q183 151 192 147L218 136Q230 131 240 141L280 179" fill="none" stroke="#fffdf8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M109 151H172Q183 151 192 147L218 136Q230 131 240 141L280 179" fill="none" stroke="#6342a8" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="109" y="172" width="111" height="28" rx="14" fill="#ffdf62"/>
+<text x="164.5" y="192" text-anchor="middle" font-size="15" font-weight="800" fill="#272346">徒歩 約5分</text>
+<g transform="translate(172 135)"><path d="M0 16V-10M17 16V-10" stroke="#276c53" stroke-width="5" stroke-linecap="round"/><path d="M-3 -10h23" stroke="#276c53" stroke-width="4" stroke-linecap="round"/></g>
+<text x="178" y="120" font-size="16" font-weight="800" fill="#276c53" text-anchor="middle">西門</text>
+<!-- Highlight the destination by a tiny purple architectural illustration. -->
+<g transform="translate(273 155)" stroke="#563497" stroke-width="2.5" stroke-linejoin="round">
+ <rect x="4" y="7" width="92" height="58" rx="5" fill="#c9a9f5" stroke="none"/>
+ <rect width="92" height="58" rx="5" fill="#e7d8ff"/>
+ <path d="M-5 0H97" stroke-width="4" stroke-linecap="round"/>
+ <g fill="#fffdf8" stroke-width="1.2"><rect x="9" y="10" width="18" height="11" rx="1"/><rect x="37" y="10" width="18" height="11" rx="1"/><rect x="65" y="10" width="18" height="11" rx="1"/><rect x="9" y="28" width="18" height="11" rx="1"/><rect x="37" y="28" width="18" height="11" rx="1"/><rect x="65" y="28" width="18" height="11" rx="1"/></g>
+ <rect x="39" y="43" width="14" height="15" fill="#563497"/>
+</g>
+<g transform="translate(319 140)"><path d="M0 19C-8 8-17 1-17-9a17 17 0 1 1 34 0C17 1 8 8 0 19Z" fill="#563497" stroke="#fffdf8" stroke-width="2"/><circle cy="-9" r="6" fill="#ffdf62"/></g>
+<text x="318" y="235" font-size="17" font-weight="800" fill="#563497" text-anchor="middle">デザイン学部棟</text>
+<rect x="239" y="243" width="160" height="25" rx="12.5" fill="#563497"/><text x="319" y="261" fill="#fffdf8" text-anchor="middle" font-size="15" font-weight="800">4F　3401研究室</text>
+</svg>
