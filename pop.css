@@ -306,3 +306,6 @@ main>#research .research-keywords li{background:#fffefa}
 /* Short, consistent navigation including the homepage. */
 .masthead nav{gap:9px 16px;flex-wrap:wrap;justify-content:flex-end}.masthead nav a.active{color:var(--purple);font-weight:800}
 @media(max-width:760px){.masthead nav{justify-content:flex-start;gap:8px 16px}}
+
+/* Language entry to the English research profile. */
+.masthead nav a.lang-link{background:var(--lav);color:var(--purple);border-radius:14px;padding:2px 9px;font-size:12px;font-weight:800;align-self:center;line-height:1.6}

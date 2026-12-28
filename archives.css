@@ -131,3 +131,6 @@ body { overflow-x: clip; font-feature-settings: normal; }
   .lab-header nav { gap: 9px 16px; }
   .article-top { padding: 18px 15px 21px; }
 }
+
+/* Language entry to the English research profile. */
+.lab-header nav a.lang-link{color:var(--purple);background:#eee5ff;border-radius:14px;padding:2px 9px;font-size:12px;font-weight:800;align-self:center;line-height:1.6}
