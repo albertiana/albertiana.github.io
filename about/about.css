@@ -29,3 +29,7 @@
 .about-next a:hover span { text-decoration: underline; text-underline-offset: 4px; }
 @media(max-width:760px){ .about-hero { gap: 22px; margin: 10px 0 36px; padding: 29px 26px; grid-template-columns: minmax(0,1fr) 132px; border-radius: 24px 20px 26px 18px; } .about-letter p { font-size: 16px; line-height: 2; } .about-chapter { margin-top: 2.6rem; } .about-learning-photo { margin-top: 2.8rem; } }
 @media(max-width:480px){ .about-hero { grid-template-columns: minmax(0,1fr); gap: 20px; padding: 27px 21px 30px; } .about-heading h1 { font-size: 29px; } .about-portrait { width: 110px; justify-self: end; margin: -6px 12px 0 0; } .about-next { grid-template-columns: 1fr; margin-top: 33px; } .about-next a { padding: 15px 18px; } }
+
+/* Match the documentary photo crop on the homepage. */
+.about-learning-photo .seminar-photo-window{position:relative;aspect-ratio:5/3;overflow:hidden;border-radius:25px 33px 23px 16px / 20px 30px 18px 25px}
+.about-learning-photo .seminar-photo-window img{position:absolute;display:block;max-width:none;max-height:none;width:125.64%;height:auto;aspect-ratio:auto;left:-14.11%;top:-13.29%;object-fit:initial;object-position:initial;border-radius:0}

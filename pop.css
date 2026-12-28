@@ -288,3 +288,7 @@ main>#research .research-keywords li{background:#fffefa}
 .curiosity-topic-link:hover{text-decoration:none}.curiosity-topic-link:hover .curiosity-question{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.curiosity.curiosity--illustrated{padding:30px 28px 34px}.curiosity-visuals{gap:14px}.curiosity-question{font-size:15px;min-height:64px}.curiosity-figure figcaption{font-size:11px}}
 @media(max-width:620px){.curiosity.curiosity--illustrated{padding:33px 20px 38px}.curiosity--illustrated:before{inset:0 -5px;border-radius:36% 34% 33% 38% / 2.5% 3% 3% 2.5%}.curiosity--illustrated .curiosity-head{display:block;text-align:center;padding:0;margin-bottom:22px}.curiosity--illustrated .curiosity-head h2{font-size:29px;margin-bottom:8px}.curiosity--illustrated .curiosity-head p{font-size:13px}.curiosity-visuals{grid-template-columns:1fr;gap:26px;max-width:350px;margin:auto}.curiosity-figure figcaption{min-height:0}.curiosity-question{width:95%;margin:auto;min-height:59px;font-size:16px}}
+
+/* Tighter crop of the original seminar photograph; no changes to the people or original image. */
+.education-seminar .seminar-photo-window{position:relative;aspect-ratio:5/3;overflow:hidden;border-radius:4% 7% 4% 10% / 5% 8% 5% 10%}
+.education-seminar .seminar-photo-window img{position:absolute;display:block;max-width:none;width:125.64%;height:auto;aspect-ratio:auto;left:-14.11%;top:-13.29%;object-fit:initial;object-position:initial;border-radius:0}
