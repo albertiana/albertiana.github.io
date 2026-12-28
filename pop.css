@@ -292,3 +292,6 @@ main>#research .research-keywords li{background:#fffefa}
 /* Tighter crop of the original seminar photograph; no changes to the people or original image. */
 .education-seminar .seminar-photo-window{position:relative;aspect-ratio:5/3;overflow:hidden;border-radius:4% 7% 4% 10% / 5% 8% 5% 10%}
 .education-seminar .seminar-photo-window img{position:absolute;display:block;max-width:none;width:125.64%;height:auto;aspect-ratio:auto;left:-14.11%;top:-13.29%;object-fit:initial;object-position:initial;border-radius:0}
+
+/* The newspaper masthead must be visible from the very top. */
+.project-visual--newspaper img{object-position:center top;border-radius:2% 2% 7% 4% / 2% 2% 5% 4%}
