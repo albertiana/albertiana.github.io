@@ -59,3 +59,7 @@
 .after-section{padding:29px 35px 22px;background:#fff5df;border-radius:26px 35px 30px 21px}
 @media(max-width:850px){.year-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.past-section,.after-section{padding:25px 20px}.past-grid,.year-flow{grid-template-columns:1fr}.graduate-year{padding:19px}.year-flow li{display:grid;grid-template-columns:90px 1fr;gap:4px 8px}.year-flow li span{grid-row:span 2}.year-flow li strong,.year-flow li span{margin:0}.year-flow li small{grid-column:2}}
+
+.overseas-section{background:#e5f4e9;border-radius:30px 42px 25px 35px;padding:34px}
+.overseas-section h2{color:#276c53}
+@media(max-width:600px){.overseas-section{padding:25px 20px}}
