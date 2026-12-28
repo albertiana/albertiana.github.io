@@ -1,0 +1,31 @@
+/* A quiet introductory letter that echoes the homepage palette. */
+.about-main { max-width: 1000px; margin: 0 auto; }
+.about-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr) minmax(130px,200px); align-items: center; gap: 38px; margin: 25px 0 60px; padding: 38px 42px 40px; background: #f4edff; border-radius: 55px 28px 46px 30px / 36px 55px 29px 48px; }
+.about-heading { position: relative; z-index: 1; }
+.about-heading .en { color: var(--purple); margin: 0 0 10px; }
+.about-heading h1 { font: 700 clamp(30px,4.3vw,50px)/1.4 var(--sans); color: var(--purple); letter-spacing: .045em; margin: 0 0 15px; }
+.about-tagline { font: 500 clamp(18px,2.4vw,25px)/1.65 var(--serif); letter-spacing: .02em; margin: 0 0 18px; }
+.about-byline { color: var(--soft); font-size: 14px; line-height: 1.8; margin: 0; }
+.about-byline strong { display: inline-block; margin-top: 5px; color: var(--ink); font: 500 19px/1.55 var(--serif); }
+.about-portrait { position: relative; isolation: isolate; margin: 0; justify-self: center; width: min(100%,174px); }
+.about-portrait::before { content: ""; position: absolute; inset: 12% -15% -9% -13%; background: #ffd744; border-radius: 56% 44% 47% 53%; z-index: -1; }
+.about-portrait img { width: 100%; height: auto; display: block; border-radius: 42% 26% 38% 31% / 36% 27% 45% 34%; }
+.about-letter { max-width: 780px; margin: 0 auto; }
+.about-letter p { margin: 0 0 1.35em; font: 17px/2.05 var(--sans); letter-spacing: .035em; color: var(--ink); text-align: justify; text-justify: inter-character; text-align-last: start; overflow-wrap: anywhere; }
+.about-chapter { margin-top: 3.2rem; }
+.about-chapter h2 { font: 500 clamp(23px,2.9vw,30px)/1.6 var(--serif); letter-spacing: .025em; color: var(--purple); margin: 0 0 1.25rem; }
+.about-chapter h2::before { content: ""; display: inline-block; width: .65em; height: .65em; background: #f5c741; border-radius: 48% 55% 40% 60%; margin-right: .55em; vertical-align: .05em; }
+.about-learning-photo { margin: 3.6rem 0 0; }
+.about-learning-photo img { width: 100%; display: block; max-height: 400px; aspect-ratio: 16/9; object-fit: cover; object-position: center; border-radius: 25px 33px 23px 16px / 20px 30px 18px 25px; }
+.about-learning-photo figcaption { margin: 6px 0 0; font-size: 13px; color: var(--soft); text-align: right; }
+.about-signature { margin: 2.5rem 0 0; }
+.about-signature p { text-align: right; font-size: 14px; color: var(--soft); }
+.about-signature strong { color: var(--ink); font: 500 22px/1.7 var(--serif); }
+.about-next { max-width: 780px; margin: 44px auto 58px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.about-next a { display: block; background: #fff5da; border-radius: 12px 20px 12px 16px; padding: 21px 22px; min-width: 0; color: var(--ink); text-decoration: none; }
+.about-next a:nth-child(even) { background: #f4edff; }
+.about-next a span { display: block; font: 500 20px/1.55 var(--serif); color: var(--purple); }
+.about-next small { display: block; color: var(--soft); font-size: 13px; margin-top: 4px; line-height: 1.6; }
+.about-next a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+@media(max-width:760px){ .about-hero { gap: 22px; margin: 10px 0 36px; padding: 29px 26px; grid-template-columns: minmax(0,1fr) 132px; border-radius: 24px 20px 26px 18px; } .about-letter p { font-size: 16px; line-height: 2; } .about-chapter { margin-top: 2.6rem; } .about-learning-photo { margin-top: 2.8rem; } }
+@media(max-width:480px){ .about-hero { grid-template-columns: minmax(0,1fr); gap: 20px; padding: 27px 21px 30px; } .about-heading h1 { font-size: 29px; } .about-portrait { width: 110px; justify-self: end; margin: -6px 12px 0 0; } .about-next { grid-template-columns: 1fr; margin-top: 33px; } .about-next a { padding: 15px 18px; } }
