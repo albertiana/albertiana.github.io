@@ -42,7 +42,7 @@ body { overflow-x: clip; font-feature-settings: normal; }
 }
 .lab-header nav {
   display: flex;
-  gap: 12px 22px;
+  gap: 12px 16px;
   flex-wrap: wrap;
   font-weight: 600;
   font-size: 14px;

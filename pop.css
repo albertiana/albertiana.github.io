@@ -302,3 +302,7 @@ main>#research .research-keywords li{background:#fffefa}
 
 /* Research detail entry */
 .research-detail-link{margin:22px 0 0}.research h3 a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+
+/* Short, consistent navigation including the homepage. */
+.masthead nav{gap:9px 16px;flex-wrap:wrap;justify-content:flex-end}.masthead nav a.active{color:var(--purple);font-weight:800}
+@media(max-width:760px){.masthead nav{justify-content:flex-start;gap:8px 16px}}
