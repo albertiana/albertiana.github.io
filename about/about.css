@@ -20,7 +20,11 @@
 .about-learning-photo figcaption { margin: 6px 0 0; font-size: 13px; color: var(--soft); text-align: right; }
 .about-next { max-width: 780px; margin: 44px auto 58px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .about-next a { display: block; background: #fff5da; border-radius: 12px 20px 12px 16px; padding: 21px 22px; min-width: 0; color: var(--ink); text-decoration: none; }
-.about-next a:nth-child(even) { background: #f4edff; }
+/* Four destinations, using the laboratory's existing pastel palette. */
+.about-next a:nth-child(1) { background: #f4edff; }
+.about-next a:nth-child(2) { background: #e5f4ec; }
+.about-next a:nth-child(3) { background: #fff1ce; }
+.about-next a:nth-child(4) { background: #ffe2da; }
 .about-next a span { display: block; font: 500 20px/1.55 var(--serif); color: var(--purple); }
 .about-next small { display: block; color: var(--soft); font-size: 13px; margin-top: 4px; line-height: 1.6; }
 .about-next a:hover span { text-decoration: underline; text-underline-offset: 4px; }
