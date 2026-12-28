@@ -354,3 +354,8 @@ main>#research .research-keywords li{background:#fffefa}
  .curiosity--illustrated .curiosity-head p{text-wrap:balance}
  main>.section h3{text-wrap:balance}
 }
+
+/* Keep short introductions comfortably spaced on mobile. */
+@media(max-width:760px){
+ #projects .projects-intro{text-align:start;letter-spacing:0;text-wrap:pretty}
+}
