@@ -19,6 +19,7 @@
 .teaching-section.field h2{color:#276c53}
 .teaching-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 41px}
 .teaching-course{min-width:0}
+.course-photo{margin:17px 0 19px}.course-photo img{display:block;width:100%;height:auto;border-radius:16px 22px 18px 14px}.course-photo figcaption{color:var(--soft);font-size:12px;line-height:1.6;margin-top:8px;text-align:right}
 .teaching-course.wide{grid-column:1/-1;max-width:none;width:100%}
 .teaching-course h3,.field-story h3{font:700 clamp(21px,2.6vw,29px)/1.5 var(--sans);color:var(--ink);margin:0 0 9px}
 .course-meta{display:inline-block;margin:0 0 7px;font:600 13px/1.5 var(--sans);color:var(--purple);letter-spacing:.035em;background:#fffefa;border-radius:999px;padding:4px 12px}
