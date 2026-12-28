@@ -35,3 +35,6 @@
 .about-learning-photo .seminar-photo-window img{position:absolute;display:block;max-width:none;max-height:none;width:113.78%;height:auto;aspect-ratio:auto;left:-8.33%;top:-14.81%;object-fit:initial;object-position:initial;border-radius:0}
 
 .about-signature{display:flex;gap:24px;align-items:center;justify-content:flex-end}.about-signature-portrait{width:83px;flex:0 0 83px;margin:0}.about-signature-portrait img{display:block;width:100%;height:auto;border-radius:46% 38% 35% 45% / 15% 17% 12% 15%}.about-signature p{margin:0}.about-portrait{width:min(100%,164px)}@media(max-width:480px){.about-portrait{width:115px}.about-signature{gap:14px}.about-signature-portrait{width:62px;flex-basis:62px}}
+
+/* Preserve the entire full-length Look Book portrait. */
+.about-portrait{width:min(100%,142px)}.about-portrait img{border-radius:42% 32% 30% 36% / 14% 14% 10% 11%}@media(max-width:480px){.about-portrait{width:112px}}
