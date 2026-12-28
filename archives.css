@@ -146,3 +146,6 @@ main h1,main h2,main h3,.about-tagline{text-wrap:balance}
  nav[aria-label="主要メニュー"] .nav-row a{flex:none;white-space:nowrap;padding:4px 0}
  nav[aria-label="主要メニュー"] .nav-row a.lang-link{font-size:clamp(10px,2.85vw,12px);padding:2px 7px}
 }
+
+/* Respect Japanese phrase boundaries and prohibit leading long-vowel marks. */
+html:lang(ja) main h1,html:lang(ja) main h2,html:lang(ja) main h3{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
