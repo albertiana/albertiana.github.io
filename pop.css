@@ -193,7 +193,7 @@ main{isolation:isolate}
 main>.section{position:relative;isolation:isolate;padding:62px 0 65px;margin:8px 0;border:0}
 main>.section::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;background:transparent;border-radius:50% / 3%}
 main>#research::before{background:#f4edff}
-main>#education::before{background:transparent}
+main>#education::before{background:#e5f4ec}
 main>#publications::before{background:#fff4dd}
 main>#notes::before{background:transparent}
 main>#projects::before{background:#eaf7ee}
