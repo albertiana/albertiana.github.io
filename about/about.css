@@ -49,3 +49,12 @@
 .about-portrait{width:min(100%,142px)}.about-portrait img{border-radius:42% 32% 30% 36% / 14% 14% 10% 11%}@media(max-width:480px){.about-portrait{width:112px}}
 
 .about-nagi-photo{margin:1.8rem 0 2.1rem}.about-nagi-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:20px 31px 17px 26px / 18px 25px 16px 24px}.about-nagi-photo figcaption{margin-top:6px;font-size:13px;color:var(--soft);text-align:right}
+
+/* The two sides of Alberti’s medal, shown without obscuring the object. */
+.about-medal{max-width:440px;width:100%;margin:24px auto 29px;text-align:center}
+.about-medal .medal-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}
+.about-medal img{display:block;width:100%;height:auto;clip-path:circle(46.3% at 50% 50%)}
+.about-medal figcaption{margin:6px auto 0;font:500 13px/1.75 var(--sans);color:var(--soft);text-wrap:pretty}
+.about-medal figcaption small{display:block;margin-top:4px;font-size:11px;line-height:1.65}
+.about-medal figcaption a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.about-medal{margin:18px auto 24px}.about-medal .medal-pair{gap:5px}.about-medal figcaption{font-size:12px}}
