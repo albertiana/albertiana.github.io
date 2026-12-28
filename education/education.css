@@ -52,3 +52,5 @@
 .notre-dame-photo-pair{grid-template-columns:minmax(0,1.41fr) minmax(0,1fr);margin-bottom:17px}
 .notre-dame-photo-pair .photo-license{font-size:11px;line-height:1.5;color:var(--soft)}
 .notre-dame-photo-pair figcaption a{text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+
+.notre-dame-photo-pair .photo-date{display:inline-block;white-space:nowrap}
