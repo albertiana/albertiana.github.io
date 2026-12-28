@@ -359,3 +359,11 @@ main>#research .research-keywords li{background:#fffefa}
 @media(max-width:760px){
  #projects .projects-intro{text-align:start;letter-spacing:0;text-wrap:pretty}
 }
+
+/* Practical information for visitors, kept with the contact details. */
+.lab-access{margin-top:23px;max-width:42rem}
+.lab-access h3{margin:0 0 5px;font:800 18px/1.45 var(--sans);color:var(--purple)}
+.lab-access p{margin:3px 0;font-size:14px;line-height:1.75;color:var(--ink)}
+.lab-access p.lab-room{font-weight:700;font-size:17px}
+.lab-access-links{display:flex;gap:8px 18px;align-items:baseline;flex-wrap:wrap;margin-top:9px;font-size:14px}
+@media(max-width:760px){.lab-access{margin-top:19px}.lab-access p{font-size:14px;text-align:start;letter-spacing:0}.lab-access p.lab-room{font-size:16px}}
