@@ -6,7 +6,7 @@
 .teaching-lead{font:700 clamp(20px,2.7vw,30px)/1.5 var(--sans);color:var(--purple);margin:0 0 20px}
 .teaching-hero p:last-child,.teaching-course p:not(.course-meta):not(.course-question),.field-story p,.field-intro{text-align:justify;text-justify:inter-character;text-align-last:start;font-size:16px;line-height:1.95}
 .teaching-hero figure,.field-photos figure{margin:0;min-width:0}
-.teaching-hero figure img{width:100%;height:auto;display:block;aspect-ratio:5/3;object-fit:cover;object-position:50% 48%;border-radius:9% 4% 7% 4% / 7% 4% 10% 5%}
+.teaching-hero figure img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:contain;object-position:center;border-radius:9% 4% 7% 4% / 7% 4% 10% 5%}
 .teaching-hero figcaption,.field-photos figcaption{color:var(--soft);font-size:12px;line-height:1.6;margin-top:8px;text-align:right}
 .teaching-jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 48px}
 .teaching-jumps a,.teaching-footer-links a{background:#fff4d6;border-radius:999px;color:var(--purple);padding:11px 24px;text-decoration:none;font-weight:700;font-size:14px}
