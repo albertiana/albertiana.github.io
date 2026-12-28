@@ -1,0 +1,38 @@
+/* Further reading: a compact editorial list, echoing the warm journal palette. */
+.related-notes {
+  margin: 3.3rem 0 0;
+  padding: 1.6rem 1.85rem 1.8rem;
+  background: #f4edff;
+  border-radius: 18px 27px 20px 16px / 17px 21px 24px 18px;
+}
+.related-notes h2 {
+  margin: 0 0 1rem;
+  font: 500 24px/1.5 var(--serif);
+  color: var(--purple, #633caa);
+  letter-spacing: .04em;
+}
+.related-notes ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+.related-notes li { min-width: 0; }
+.related-notes a {
+  display: block;
+  padding: .17rem 0;
+  text-decoration: none;
+  color: var(--ink);
+  font: 500 17px/1.65 var(--serif);
+  overflow-wrap: anywhere;
+}
+.related-meta {
+  display: block;
+  font: 12px/1.65 var(--sans);
+  color: var(--soft);
+  letter-spacing: .035em;
+  margin: 0 0 .2rem;
+}
+.related-title { text-decoration: underline; text-decoration-color: #aa90ce; text-underline-offset: 4px; }
+.related-notes a:hover .related-title { color: var(--purple, #633caa); text-decoration-color: currentColor; }
+.related-notes a:focus-visible { outline: 2px solid var(--purple, #633caa); outline-offset: 5px; }
+@media (max-width: 620px) {
+  .related-notes { margin-top: 2.6rem; padding: 1.25rem 1.1rem 1.4rem; border-radius: 14px 20px 17px 12px; }
+  .related-notes h2 { font-size: 22px; }
+  .related-notes a { font-size: 16px; }
+}
