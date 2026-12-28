@@ -14,7 +14,7 @@
 .student-section{padding:30px 28px 36px;margin:0 0 37px;scroll-margin-top:15px}
 .student-section h2{font:800 clamp(26px,3.6vw,39px)/1.4 var(--sans);letter-spacing:.02em;color:var(--purple);margin:0 0 20px}
 .student-section h3{font:700 22px/1.5 var(--sans);margin:0 0 14px;color:var(--ink)}
-.section-intro{max-width:850px}
+.section-intro{max-width:none}
 .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;margin:25px 0 22px}
 .student-theme{padding:22px 22px 12px;border-radius:25px 38px 23px 30px}
 .student-theme.lavender{background:#f0e8ff}.student-theme.mint{background:#dff2e9}.student-theme.yellow{background:#fff1ce}.student-theme.pink{background:#ffe2da}
