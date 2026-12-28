@@ -325,3 +325,9 @@ main>#research .research-keywords li{background:#fffefa}
 .lab-news a{text-decoration:underline;text-underline-offset:3px}
 .lab-news[hidden],.lab-news li[hidden]{display:none}
 @media(max-width:760px){.lab-news{padding:17px 18px;margin-top:27px;border-radius:20px}.lab-news-list{grid-template-columns:1fr;gap:17px}.lab-news h2{font-size:20px}}
+
+.lab-news .news-publication{grid-column:1/-1;display:grid;grid-template-columns:84px minmax(0,1fr);gap:15px;align-items:center;padding-bottom:10px}
+.news-publication figure{margin:0}
+.news-publication figure img{display:block;width:100%;height:auto;border-radius:3px}
+.news-publication .news-credit{display:block;font-size:10px;color:var(--soft);line-height:1.5;margin-top:4px}
+@media(max-width:760px){.lab-news .news-publication{grid-template-columns:72px minmax(0,1fr);gap:12px;padding-bottom:6px}}

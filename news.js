@@ -5,5 +5,5 @@
   const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   const events = Array.from(section.querySelectorAll('[data-end]'));
   for (const event of events) event.hidden = event.dataset.end < today;
-  section.hidden = events.every(event => event.hidden);
+  section.hidden = Array.from(section.querySelectorAll(".lab-news-list > li")).every(item => item.hidden);
 })();
