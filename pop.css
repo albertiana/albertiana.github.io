@@ -254,3 +254,10 @@ main>#research .research-keywords li{background:#fffefa}
 @media(max-width:620px){.project-list{gap:6px}.project-visual{margin:10px 0 12px}.project-visual img{aspect-ratio:5/3}}
 
 @media(min-width:901px){.project-entry--model{grid-row:span 2}}
+
+/* Field inquiry and seminar conversation, side by side. */
+.education{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.education-seminar img{aspect-ratio:5/3;object-position:center 48%;border-radius:4% 7% 4% 10% / 5% 8% 5% 10%}
+.education-seminar{margin-bottom:22px}
+.education-seminar+.course{padding-top:0}
+@media(max-width:760px){.education{grid-template-columns:1fr;gap:28px}.education-seminar img{object-position:center 48%}}
