@@ -77,3 +77,21 @@
 .graduate-application{background:#fffdf8;border-radius:20px 28px 18px 22px;padding:24px;margin-top:25px}
 .graduate-links{display:flex;flex-wrap:wrap;gap:10px 24px}
 @media(max-width:600px){.past-design .past-topics{grid-template-columns:1fr;gap:4px}.graduate-study-section{padding:25px 20px}.graduate-application{padding:19px}.past-grid article{padding-bottom:17px}}
+
+/* Community projects, introduced as part of seminar and lab life. */
+.community-section{background:#e5f4e9;border-radius:32px 44px 29px 37px;padding:34px}
+.community-section h2{color:#276c53}
+.community-section .project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 34px;margin-top:25px;align-items:start}
+.community-section .project-entry{min-width:0}
+.community-section .project-date{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:baseline;margin:0 0 5px;color:#276c53}
+.community-section .project-date time{font:800 16px/1.4 var(--sans);color:#563497}
+.community-section .project-date span{font-size:13px;font-weight:500;color:var(--soft)}
+.community-section .project-entry h3{font:750 20px/1.45 var(--sans);margin:0 0 10px}
+.community-section .project-visual{margin:0 0 12px}
+.community-section .project-visual img{width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:17px 24px 17px 23px;background:#fffdf8}
+.community-section .project-visual--newspaper img{object-position:center top}
+.community-section .project-entry p{font-size:15px;line-height:1.9;margin:0 0 10px}
+.community-section .project-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.community-section .project-links a{color:var(--purple);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:851px){.community-section .project-entry--model{grid-row:span 2}}
+@media(max-width:600px){.community-section{padding:25px 20px}.community-section .project-list{grid-template-columns:1fr;gap:24px}.community-section .project-entry h3{font-size:19px}.community-section .project-entry p{font-size:15px}}

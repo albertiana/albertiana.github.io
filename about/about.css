@@ -31,12 +31,19 @@
 .about-learning-photo .seminar-photo-window{position:relative;aspect-ratio:5/3;overflow:hidden;border-radius:25px 33px 23px 16px / 20px 30px 18px 25px}
 .about-learning-photo .seminar-photo-window img{position:absolute;display:block;max-width:none;max-height:none;width:113.78%;height:auto;aspect-ratio:auto;left:-8.33%;top:-14.81%;object-fit:initial;object-position:initial;border-radius:0}
 
-/* A portrait beside the closing invitation, rather than a separate signature. */
-.about-invitation{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:30px;margin-top:1.65rem}
-.about-invitation p{margin:0}
-.about-signature-portrait{width:100%;margin:0;align-self:center}
-.about-signature-portrait img{display:block;width:100%;height:auto;border-radius:46% 38% 35% 45% / 15% 17% 12% 15%}
-@media(max-width:480px){.about-invitation{grid-template-columns:minmax(0,1fr) 70px;gap:16px;margin-top:1.35rem}.about-invitation p{text-align:left}}
+/* The concluding message flows into one compact faculty profile. */
+.about-faculty{margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 116px;grid-template-areas:"heading portrait" "bio portrait";gap:10px 32px;align-items:start;scroll-margin-top:30px}
+.about-faculty-heading{grid-area:heading;align-self:end}
+.about-faculty-heading .faculty-role{display:block;color:var(--purple);font:700 12px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.about-faculty-heading h2{font:700 29px/1.4 var(--sans);color:var(--ink);margin:0 0 3px}
+.about-faculty-heading .faculty-name-en{font:600 17px/1.4 var(--sans);color:var(--purple)}
+.about-faculty .about-signature-portrait{grid-area:portrait;align-self:center;width:100%;margin:0}
+.about-faculty .about-signature-portrait img{display:block;width:100%;height:auto;border-radius:46% 38% 35% 45% / 15% 17% 12% 15%}
+.about-faculty-bio{grid-area:bio}
+.about-faculty-bio p{font-size:15px;line-height:1.9;margin:0 0 .85em}
+.about-faculty-bio .links{display:flex;flex-wrap:wrap;gap:7px 22px}
+.about-faculty-bio .links a{color:var(--purple);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:540px){.about-faculty{grid-template-columns:minmax(0,1fr) 70px;grid-template-areas:"heading portrait" "bio bio";gap:14px 18px;margin-top:2rem}.about-faculty-heading{align-self:center}.about-faculty-heading h2{font-size:25px}.about-faculty-bio p{font-size:15px}}
 
 /* Preserve the entire full-length Look Book portrait. */
 .about-portrait{width:min(100%,142px)}.about-portrait img{border-radius:42% 32% 30% 36% / 14% 14% 10% 11%}@media(max-width:480px){.about-portrait{width:112px}}
