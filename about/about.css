@@ -18,9 +18,6 @@
 .about-learning-photo { margin: 3.6rem 0 0; }
 .about-learning-photo img { width: 100%; display: block; max-height: 400px; aspect-ratio: 16/9; object-fit: cover; object-position: center; border-radius: 25px 33px 23px 16px / 20px 30px 18px 25px; }
 .about-learning-photo figcaption { margin: 6px 0 0; font-size: 13px; color: var(--soft); text-align: right; }
-.about-signature { margin: 2.5rem 0 0; }
-.about-signature p { text-align: right; font-size: 14px; color: var(--soft); }
-.about-signature strong { color: var(--ink); font: 500 22px/1.7 var(--serif); }
 .about-next { max-width: 780px; margin: 44px auto 58px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .about-next a { display: block; background: #fff5da; border-radius: 12px 20px 12px 16px; padding: 21px 22px; min-width: 0; color: var(--ink); text-decoration: none; }
 .about-next a:nth-child(even) { background: #f4edff; }
@@ -34,7 +31,12 @@
 .about-learning-photo .seminar-photo-window{position:relative;aspect-ratio:5/3;overflow:hidden;border-radius:25px 33px 23px 16px / 20px 30px 18px 25px}
 .about-learning-photo .seminar-photo-window img{position:absolute;display:block;max-width:none;max-height:none;width:113.78%;height:auto;aspect-ratio:auto;left:-8.33%;top:-14.81%;object-fit:initial;object-position:initial;border-radius:0}
 
-.about-signature{display:flex;gap:24px;align-items:center;justify-content:flex-end}.about-signature-portrait{width:83px;flex:0 0 83px;margin:0}.about-signature-portrait img{display:block;width:100%;height:auto;border-radius:46% 38% 35% 45% / 15% 17% 12% 15%}.about-signature p{margin:0}.about-portrait{width:min(100%,164px)}@media(max-width:480px){.about-portrait{width:115px}.about-signature{gap:14px}.about-signature-portrait{width:62px;flex-basis:62px}}
+/* A portrait beside the closing invitation, rather than a separate signature. */
+.about-invitation{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:30px;margin-top:1.65rem}
+.about-invitation p{margin:0}
+.about-signature-portrait{width:100%;margin:0;align-self:center}
+.about-signature-portrait img{display:block;width:100%;height:auto;border-radius:46% 38% 35% 45% / 15% 17% 12% 15%}
+@media(max-width:480px){.about-invitation{grid-template-columns:minmax(0,1fr) 70px;gap:16px;margin-top:1.35rem}.about-invitation p{text-align:left}}
 
 /* Preserve the entire full-length Look Book portrait. */
 .about-portrait{width:min(100%,142px)}.about-portrait img{border-radius:42% 32% 30% 36% / 14% 14% 10% 11%}@media(max-width:480px){.about-portrait{width:112px}}
