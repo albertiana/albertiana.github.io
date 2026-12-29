@@ -25,3 +25,5 @@
 @media(min-width:761px) and (max-width:1000px){.contact-page-details-row{grid-template-columns:minmax(0,1fr);gap:14px}.contact-page-portrait{width:112px;justify-self:end}}
 @media(max-width:760px){.contact-page-details-row{grid-template-columns:minmax(0,1fr) 100px;gap:12px}.contact-page-portrait{margin:1px 0 0;max-width:100px}}
 @media(max-width:380px){.contact-page-details-row{grid-template-columns:minmax(0,1fr);gap:12px}.contact-page-portrait{width:100px;justify-self:center}}
+
+.contact-page-details .contact-info-nowrap,.contact-page-details .ja-nowrap{display:inline-block;white-space:nowrap}
