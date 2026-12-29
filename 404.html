@@ -25,7 +25,7 @@ main{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:cla
 .number span:nth-child(1){background:var(--lav);color:#633caa;transform:rotate(-6deg) translateY(9px)}
 .number span:nth-child(2){background:var(--mint);color:#276c53;transform:rotate(4deg) translateY(-13px)}
 .number span:nth-child(3){background:var(--pink);color:#92513c;transform:rotate(-3deg) translateY(7px)}
-h1{font-size:clamp(24px,3.5vw,38px);font-weight:700;line-height:1.45;letter-spacing:.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(24px,3.5vw,38px);font-weight:700;line-height:1.45;letter-spacing:.025em;margin:0;word-break:normal}
 .en{font:600 15px/1.5 Arial,sans-serif;letter-spacing:.02em;color:var(--soft);margin:8px 0 23px}
 p{margin:0 0 22px;line-height:1.75}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -37,7 +37,7 @@ p{margin:0 0 22px;line-height:1.75}
 .journal{background:var(--blue);color:#395c93}
 .english{display:inline-block;color:var(--purple);font-size:13px;font-weight:700;margin-top:20px;text-decoration:underline;text-underline-offset:4px}
 footer{padding:16px 0 36px;color:var(--soft);font-size:12px}
-@media(max-width:720px){.wrap{width:calc(100% - 40px)}header{padding:20px 0 5px}.brand{gap:7px}.brand img{width:36px}.brand strong{font-size:19px}.brand small{font-size:10px;margin-left:5px}main{grid-template-columns:1fr;gap:29px;padding:35px 0 54px}.number{max-width:355px;width:100%;margin:auto;padding:15px 24px;font-size:clamp(70px,22vw,102px)}.number span{border-radius:19px}.content{margin:auto;width:100%;max-width:490px}h1{font-size:clamp(23px,6vw,30px)}.en{margin-bottom:18px}.links a{font-size:13px;padding:9px 12px}footer{padding:12px 0 24px}}
+@media(max-width:720px){.wrap{width:calc(100% - 40px)}header{padding:20px 0 5px}.brand{gap:7px}.brand img{width:36px}.brand strong{font-size:19px}.brand small{font-size:10px;margin-left:5px}main{grid-template-columns:1fr;gap:29px;padding:35px 0 54px}.number{max-width:355px;width:100%;margin:auto;padding:15px 24px;font-size:clamp(70px,22vw,102px)}.number span{border-radius:19px}.content{margin:auto;width:100%;max-width:490px}h1{font-size:clamp(20px,5.65vw,30px)}.en{margin-bottom:18px}.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.links a{font-size:13px;padding:9px 12px}footer{padding:12px 0 24px}}
 @media(prefers-reduced-motion:reduce){.links a{transition:none}}
 </style>
 </head>
@@ -47,7 +47,7 @@ footer{padding:16px 0 36px;color:var(--soft);font-size:12px}
 <main>
 <div class="number" aria-label="404"><span aria-hidden="true">4</span><span aria-hidden="true">0</span><span aria-hidden="true">4</span></div>
 <section class="content" aria-labelledby="page-title">
-<h1 id="page-title">ページが見つかりませんでした。</h1>
+<h1 id="page-title">ページが見つかりません。</h1>
 <p class="en" lang="en">Page not found.</p>
 <p>お探しのページは移動したか、なくなった可能性があります。こちらからお探しください。</p>
 <nav class="links" aria-label="主要ページ">
