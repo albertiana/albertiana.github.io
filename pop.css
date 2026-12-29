@@ -482,3 +482,15 @@ main>#education .section-title .en{background:none;color:#276c53}
 .book-art::after{content:"";position:absolute;z-index:-1;left:-5%;bottom:10px;width:clamp(34px,5vw,65px);aspect-ratio:1;border-radius:50%;background:var(--mint)}
 .historic-plate figcaption{background:none;display:block;padding:0;margin-top:24px;position:relative}
 @media(max-width:760px){.historic-plate .book-art{padding-top:35px}.historic-plate figcaption{margin-top:20px}.book-art::before{width:110%}}
+
+/* Dates and category pills precede titles in both homepage reading lists. */
+#publications .pub{grid-template-columns:105px 64px minmax(0,1fr);gap:16px;align-items:baseline}
+#notes .journal-entry{grid-template-columns:105px 144px minmax(0,1fr);gap:16px;align-items:baseline}
+#publications .pub>div,#notes .journal-entry>a{min-width:0}
+#publications .pub>.tag,#notes .journal-entry>.tag{display:inline-block;justify-self:start;align-self:baseline;width:max-content;max-width:100%;padding:4px 11px;border:0;border-radius:18px;background:var(--lav);color:var(--purple);font:500 13px/1.6 var(--sans);letter-spacing:0;text-align:center;white-space:nowrap}
+@media(max-width:760px){
+ #publications .pub,#notes .journal-entry{grid-template-columns:max-content max-content minmax(0,1fr);grid-template-rows:auto auto;gap:6px 12px;align-items:baseline}
+ #publications .pub>.year,#notes .journal-entry>time{grid-column:1;grid-row:1;font-size:15px}
+ #publications .pub>.tag,#notes .journal-entry>.tag{grid-column:2;grid-row:1;font-size:12px;padding:3px 10px}
+ #publications .pub>div,#notes .journal-entry>a{grid-column:1/-1;grid-row:2}
+}
