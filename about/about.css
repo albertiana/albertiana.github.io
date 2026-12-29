@@ -65,3 +65,11 @@
 
 /* Link cards use the identity colour of their destination. */
 .about-next a:nth-child(1) span{color:#633caa}.about-next a:nth-child(2) span{color:#276c53}.about-next a:nth-child(3) span{color:#985322}.about-next a:nth-child(4) span{color:#92513c}
+
+/* Built architecture in Pienza and architecture represented in a painting. */
+.about-architecture-pair{display:grid;grid-template-columns:minmax(0,2.193fr) minmax(0,1fr);gap:20px;align-items:start;margin:1.9rem 0 0}
+.about-architecture-pair figure{margin:0;min-width:0}
+.about-architecture-pair img{display:block;width:100%;height:auto;border-radius:3px}
+.about-architecture-pair figcaption{margin:7px 0 0;font:500 13px/1.65 var(--sans);color:var(--soft);text-align:left;overflow-wrap:anywhere;text-wrap:pretty}
+.about-architecture-pair figcaption .keep-tail{white-space:normal}
+@media(max-width:600px){.about-architecture-pair{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:1.5rem}.about-architecture-pair figure:nth-child(2){width:min(82%,320px);justify-self:center}.about-architecture-pair figcaption{font-size:12px}}
