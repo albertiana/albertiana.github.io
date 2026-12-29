@@ -494,3 +494,20 @@ main>#education .section-title .en{background:none;color:#276c53}
  #publications .pub>.tag,#notes .journal-entry>.tag{grid-column:2;grid-row:1;font-size:12px;padding:3px 10px}
  #publications .pub>div,#notes .journal-entry>a{grid-column:1/-1;grid-row:2}
 }
+
+/* Course links are actionable, with the four teaching-page colours and a directional cue. */
+#education .course-names{gap:10px 12px;font-size:15px}
+#education .course-names li{max-width:100%;--course-bg:#fff4dd;--course-ink:#985322;--course-border:#dfc393}
+#education .course-names .course-general{--course-bg:#ffe2da;--course-ink:#92513c;--course-border:#e6b6a7}
+#education .course-names .course-field{--course-bg:#e3eff9;--course-ink:#395c93;--course-border:#b4cbe3}
+#education .course-names .course-graduate{--course-bg:#f4edff;--course-ink:#633caa;--course-border:#d4c1ef}
+#education .course-names a{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:39px;padding:7px 12px;border:1px solid var(--course-border);border-radius:10px;background:var(--course-bg);color:var(--course-ink);font-weight:750;line-height:1.5;text-decoration:none}
+#education .course-arrow{flex:none;font-size:14px;line-height:1;opacity:.9}
+#education .course-label{min-width:0}
+#education .course-name-part{display:inline-block;white-space:nowrap}
+#education .course-names a:hover{filter:brightness(.96);text-decoration:underline;text-underline-offset:3px}
+#education .course-names a:focus-visible{outline:2px solid var(--course-ink);outline-offset:3px}
+@media(max-width:620px){#education .course-names{font-size:14px;gap:7px 9px}#education .course-names a{padding:7px 10px;gap:6px}}
+/* Classification labels are metadata, not buttons: quiet text plus a short marker. */
+#publications .pub>.tag,#notes .journal-entry>.tag{background:none;color:#695386;border:0;border-left:2px solid #b9a6d5;border-radius:0;padding:0 0 0 7px;line-height:1.4;text-align:left;cursor:default}
+@media(max-width:760px){#publications .pub>.tag,#notes .journal-entry>.tag{padding:0 0 0 6px}}
