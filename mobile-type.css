@@ -93,3 +93,8 @@ html:lang(ja) .contact-title-row .bilingual-heading .en{color:#92513c}
  html:lang(ja) .teaching-section-heading .bilingual-heading{margin-bottom:18px}
  html:lang(ja) .story-heading .bilingual-heading{margin-bottom:8px}
 }
+
+/* Optical baseline correction for the taller Japanese glyphs. */
+html:lang(ja) main :is(.bilingual-heading,.section-title)>.en{position:relative;top:2px}
+html:lang(ja) main .bilingual-heading:has(>h1)>.en,html:lang(ja) main .section-title>.en{top:4px}
+@media(max-width:760px){html:lang(ja) main .bilingual-heading:has(>h1)>.en,html:lang(ja) main .section-title>.en{top:2px}}
