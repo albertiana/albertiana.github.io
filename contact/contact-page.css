@@ -16,3 +16,12 @@
 .contact-page-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:15px 0 0;align-items:baseline}
 .contact-page-links a{color:var(--purple);font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 @media(max-width:760px){.contact-page-hero{margin:15px 0 26px;padding:25px 22px;border-radius:25px 22px 26px 20px}.contact-page-hero h1{font-size:clamp(33px,9vw,43px)}.contact-page-hero p{font-size:15px;line-height:1.85;margin-top:12px}.contact-page-grid{grid-template-columns:1fr;padding:0 2px 12px;gap:33px;margin-bottom:20px}.contact-page-grid h2{font-size:clamp(19px,5.5vw,25px);margin-bottom:13px}.contact-page-map{max-width:480px;margin:auto}.contact-page-links{gap:8px 13px}.contact-page-visit{font-size:14px}.contact-page-address{margin-bottom:18px}}
+
+/* A welcoming full-length portrait, from the selected original photograph. */
+.contact-page-details-row{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:14px 17px;align-items:start}
+.contact-page-details-info{min-width:0}
+.contact-page-portrait{margin:4px 0 0;width:100%;max-width:148px;justify-self:end}
+.contact-page-portrait img{width:100%;height:auto;display:block;border-radius:18px 22px 15px 20px}
+@media(min-width:761px) and (max-width:1000px){.contact-page-details-row{grid-template-columns:minmax(0,1fr);gap:14px}.contact-page-portrait{width:112px;justify-self:end}}
+@media(max-width:760px){.contact-page-details-row{grid-template-columns:minmax(0,1fr) 100px;gap:12px}.contact-page-portrait{margin:1px 0 0;max-width:100px}}
+@media(max-width:380px){.contact-page-details-row{grid-template-columns:minmax(0,1fr);gap:12px}.contact-page-portrait{width:100px;justify-self:center}}
