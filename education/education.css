@@ -89,3 +89,20 @@
 
 /* Keep the two overseas course names intact on narrow screens. */
 #field-title span{display:inline-block;white-space:nowrap}
+
+/* Graduate prose: avoid Safari stretching each Japanese glyph on small screens.
+   The desktop's justified composition is intentionally unchanged. */
+@media(max-width:760px){
+  .advanced-course>p,.advanced-reading>p,.advanced-past>p,.advanced-course .reading-list li{
+    text-align:start;
+    text-justify:auto;
+    text-align-last:auto;
+    letter-spacing:.015em;
+    word-spacing:normal;
+    line-break:strict;
+    word-break:normal;
+    overflow-wrap:break-word;
+    font-kerning:normal;
+    text-wrap:pretty;
+  }
+}
