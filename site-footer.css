@@ -17,3 +17,21 @@ body .site-footer .site-meta p{margin:0 0 4px;max-width:none;font:inherit;color:
 @media(max-width:760px){body .site-footer{padding:23px 0 23px}.site-footer-main{flex-direction:column;align-items:flex-start;gap:10px}.site-footer-brand strong{font-size:16px}.site-footer-links{gap:6px 12px}.site-meta{font-size:11px;margin-top:15px}}
 
 @media(max-width:760px){body .site-footer .site-footer-brand::before{width:28px;height:28px;flex-basis:28px}}
+
+/* Reusable email reveal, hidden until a visitor chooses to display it. */
+body .site-contact{max-width:100%;min-width:0}
+body .site-contact [hidden]{display:none!important}
+body .site-contact-toggle,body .site-contact-copy{display:inline-block;border:0;border-radius:999px;background:#633caa;color:white;font:700 13px/1.5 "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;padding:7px 13px;cursor:pointer;white-space:nowrap}
+body .site-contact-toggle:hover,body .site-contact-copy:hover{background:#4e2d92}
+body .site-contact-toggle:focus-visible,body .site-contact-copy:focus-visible{outline:2px solid #633caa;outline-offset:3px}
+body .site-contact-panel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;max-width:100%;min-width:0}
+body .site-contact-panel .site-contact-address{color:#633caa;font:650 13px/1.6 "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;white-space:normal;min-width:0}
+body .site-contact-copy{font-size:12px;padding:5px 10px}
+body .site-contact-status{font:12px/1.5 "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#59546a;flex-basis:100%}
+body .site-contact-status:empty{display:none}
+body .site-footer .site-footer-links{flex:0 1 auto;max-width:100%;justify-content:flex-end;align-items:center;gap:8px 16px}
+body .site-contact--footer .site-contact-panel{justify-content:flex-end}
+body .site-contact--inquiry{flex-basis:100%}
+body .site-contact--inquiry .site-contact-toggle{font-size:15px;padding:11px 20px}
+body .site-contact--inquiry .site-contact-address{font-size:15px}
+@media(max-width:760px){body .site-footer .site-footer-links,body .site-contact--footer .site-contact-panel{justify-content:flex-start}body .site-footer .site-footer-links{gap:8px 12px}}
