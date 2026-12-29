@@ -6,3 +6,10 @@ if git diff --cached --name-only | grep -Eq '^(journal/index\.html|journal/artic
   python3 tools/generate_rss.py --staged
   git add journal/feed.xml
 fi
+
+# Keep the shared update date current for public-site changes.
+if git diff --cached --name-only | grep -Eq '\.(html|css|js|svg|png|jpg|jpeg|webp|pdf|xml)$'; then
+  git diff --quiet -- site-footer.js || { echo 'Please stage changes to site-footer.js first.' >&2; exit 1; }
+  python3 tools/update_footer_date.py
+  git add site-footer.js
+fi

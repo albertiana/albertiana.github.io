@@ -43,7 +43,7 @@
 .education-photo-crop{aspect-ratio:5/3;position:relative;overflow:hidden}.education-photo-crop img{position:absolute;max-width:none;width:134.736842%;height:auto;aspect-ratio:auto;left:-16.447368%;top:-46.052632%;object-fit:initial}
 [hidden]{display:none!important}.contact-actions{max-width:100%;min-width:0}.contact-button,.contact-copy{font:500 15px/1.5 var(--sans);border:0;background:var(--ink);color:var(--paper);padding:11px 17px;cursor:pointer}.contact-button:hover,.contact-copy:hover{filter:brightness(1.15)}.contact-button:focus-visible,.contact-copy:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.contact-email{display:inline-block;overflow-wrap:anywhere;font-size:16px;text-decoration:underline;text-underline-offset:4px;margin:13px 12px 12px 0}.contact-copy{background:var(--accent);font-size:14px;padding:6px 12px}.copy-status{display:block;color:var(--soft);font-size:13px;margin:1px 0 4px}#email-panel{margin-top:2px}.contact-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.contact-title-row h2{margin:0}.contact-title-row .contact-button{flex-shrink:0}.contact-actions{align-self:flex-end}@media(max-width:620px){.contact-title-row{gap:10px}.contact-title-row h2{font-size:25px}.contact-title-row .contact-button{font-size:13px;padding:8px 12px}.contact-actions{align-self:flex-start}}@media(max-width:620px){.contact-actions{width:100%}.contact-email{display:block}}
 </style>
-<link rel="stylesheet" href="pop.css?v=20261229contactbalance">
+<link rel="stylesheet" href="pop.css?v=20261229bookcaption">
 <script>
 /* Keep links to the two former homepage sections working. */
 (() => {
@@ -74,8 +74,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://albertiana.github.io/#website","url":"https://albertiana.github.io/","name":"岡北研究室","alternateName":"OKAKITA LAB","inLanguage":["ja","en"],"publisher":{"@id":"https://albertiana.github.io/#ikko-okakita"}},{"@type":"Person","@id":"https://albertiana.github.io/#ikko-okakita","name":"岡北一孝","alternateName":"Ikko Okakita","url":"https://albertiana.github.io/en/","jobTitle":"准教授 / Associate Professor","worksFor":{"@type":"CollegeOrUniversity","name":"岡山県立大学","alternateName":"Okayama Prefectural University","url":"https://www.oka-pu.ac.jp/"},"sameAs":["https://researchmap.jp/albertiana","https://nrid.nii.ac.jp/ja/nrid/1000000781080/","https://www.oka-pu.ac.jp/faculty/design/architecture/page-18278/page-64645/"],"image":"https://albertiana.github.io/images/ikko-hero.jpg"}]}</script>
 <link rel="alternate" type="application/rss+xml" title="岡北研究室｜研究ノート" href="https://albertiana.github.io/journal/feed.xml">
 <link rel="stylesheet" href="mobile-type.css?v=20261229optical">
-<link rel="stylesheet" href="analytics.css?v=20261229">
-<script defer src="analytics.js?v=20261229cf"></script>
+<link rel="stylesheet" href="./site-footer.css?v=20261229">
+<script defer src="./site-footer.js"></script>
 </head>
 <body>
 <a href="#main" class="skip">コンテンツへ</a>
@@ -93,10 +93,10 @@
 <p class="discipline">西洋建築史・建築理論</p><p class="welcome-line">建築史って面白い！</p>
 <p class="intro-text">建築は、建てた人よりもずっと長く生きます。何百年ものあいだ、人々が直し、つけ加え、使い続けてきたからこそ、いまもそこに建っています。次に手を加えるのは、わたしたちかもしれません。古い建築とこれからの建築について、一緒に考えてみましょう！</p><p class="about-intro-link student-entry-links"><a href="about/index.html">ごあいさつ</a><a href="students/index.html">学生のみなさんへ</a></p>
 </div></div><div class="pop-plate"><figure class="historic-plate">
-<div class="book-spread">
+<div class="book-art"><div class="book-spread">
 <a href="https://www.e-rara.ch/zut/content/pageview/211891" aria-label="アルベルティ建築論 290頁の原資料"><img src="images/alberti-bartoli-1550-p290.jpg" width="1101" height="1599" alt="アルベルティ建築論1550年版290頁、列柱で囲まれた矩形広場の平面図"></a>
 <a href="https://www.e-rara.ch/zut/content/pageview/211892" aria-label="アルベルティ建築論 291頁の原資料"><img src="images/alberti-bartoli-1550-p291.jpg" width="1101" height="1599" alt="アルベルティ建築論1550年版291頁、柱廊の断面と立面図"></a>
-</div>
+</div></div>
 <figcaption><span class="plate-title">L. B. Alberti, <i>L’architettura</i></span><br>Cosimo Bartoli 訳、Firenze, 1550, pp. 290–291.<br><span>ETH-Bibliothek Zürich, Rar 9906. Public Domain Mark.</span><br><a href="https://doi.org/10.3931/e-rara-770">原資料：e-rara&nbsp;<span class="external-arrow" aria-hidden="true">↗</span></a></figcaption>
 </figure></div></div>
 <section class="lab-news" id="news" aria-labelledby="news-title">
@@ -165,7 +165,7 @@
 </section>
 <section class="section contactline" id="contact"><div><div class="contact-title-row"><div class="bilingual-heading"><h2>研究室への問い合わせ</h2><span class="en" lang="en">Contact</span></div><button type="button" id="email-toggle" class="contact-button" aria-expanded="false" aria-controls="email-panel">メールアドレスを表示</button></div><div id="email-panel" hidden><a id="contact-email" class="contact-email"></a><button type="button" id="email-copy" class="contact-copy">コピー</button><span id="copy-status" class="copy-status" aria-live="polite"></span></div><p class="subtle">岡山県立大学 デザイン学部 建築学科<br>〒719-1197 岡山県総社市窪木111</p><div class="lab-access" id="access"><h3>アクセスと研究室（3401）の場所</h3><p>研究室を訪問される際は、事前にご連絡ください。</p></div></div><div class="contact-actions"><figure class="lab-access-map"><img src="images/access-map-v6.svg" width="592" height="423" alt="JR桃太郎線の服部駅から大学まで徒歩約5分。西門を通り、デザイン学部棟4階・3401研究室へ向かう案内略図" loading="lazy" decoding="async"></figure><div class="lab-access-links"><a class="link" href="https://www.oka-pu.ac.jp/guide/page-392/">大学へのアクセス&nbsp;<span class="external-arrow" aria-hidden="true">↗</span></a><a class="link" href="https://www.oka-pu.ac.jp/guide/page-397/">キャンパスマップ&nbsp;<span class="external-arrow" aria-hidden="true">↗</span></a><a class="link" href="https://www.oka-pu.ac.jp/faculty/design/architecture/">建築学科ウェブサイト&nbsp;<span class="external-arrow" aria-hidden="true">↗</span></a></div><noscript><p><a class="link" href="https://www.oka-pu.ac.jp/faculty/design/architecture/page-18278/page-64645/">大学の教員紹介で連絡先を確認&nbsp;<span class="external-arrow" aria-hidden="true">↗</span></a></p></noscript></div></section>
 </main>
-<footer class="footer"><div><strong>岡北研究室　OKAKITA LAB</strong><br>Architectural History and Theory, Okayama Prefectural University</div><a href="#top">ページの先頭へ</a></footer>
+<footer class="footer"><div><strong>岡北研究室　OKAKITA LAB</strong><br>Architectural History and Theory, Okayama Prefectural University</div><a href="#top">ページの先頭へ</a></footer><div class="site-meta"><p class="site-updated" hidden>サイト最終更新日：<time></time></p><p>このサイトでは、Cookieを使わないCloudflare Web Analyticsで閲覧状況を集計しています。</p></div>
 </div>
 <script src="contact.js" defer></script>
 <script src="news.js?v=20261228b" defer></script>

@@ -471,3 +471,11 @@ main>#education .section-title .en{background:none;color:#276c53}
  #contact .contact-actions{gap:13px}
  #contact .contact-actions .lab-access-links{justify-content:flex-start;gap:9px 16px}
 }
+
+/* The decorative colour belongs to the book, not to its bibliographic caption. */
+.pop-plate::before,.pop-plate::after{display:none}
+.historic-plate .book-art{position:relative;isolation:isolate;padding-top:clamp(26px,4.2vw,52px)}
+.book-art::before{content:"";position:absolute;z-index:-2;left:50%;bottom:0;width:111%;max-width:510px;aspect-ratio:1.18;border-radius:50%;background:var(--yellow);transform:translateX(-50%)}
+.book-art::after{content:"";position:absolute;z-index:-1;left:-5%;bottom:10px;width:clamp(34px,5vw,65px);aspect-ratio:1;border-radius:50%;background:var(--mint)}
+.historic-plate figcaption{background:none;display:block;padding:0;margin-top:24px;position:relative}
+@media(max-width:760px){.historic-plate .book-art{padding-top:35px}.historic-plate figcaption{margin-top:20px}.book-art::before{width:110%}}

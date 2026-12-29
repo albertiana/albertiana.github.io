@@ -13,7 +13,7 @@
 研究ノートの記事一覧を更新すると、コミット時にRSSも自動生成されます。別のPCにリポジトリをクローンした場合は、最初に `git config core.hooksPath .githooks` を実行してください。手動でRSSを再生成する場合は `python3 tools/generate_rss.py` を実行し、変更された `journal/feed.xml` をコミットしてください。記事一覧に掲載された情報のみを使用しています。
 
 
-## アクセス解析
-Google Analytics 4（研究室サイト専用）。全HTMLページのheadに analytics.css と analytics.js を相対パスで読み込みます。新規ページにも同じ2行を追加してください。閲覧者が明示的に許可するまで Google タグは読み込まれません。設定は各ページ末尾から変更できます。広告用データの収集は無効にしています。
+## アクセス解析・最終更新日
+Cloudflare Web Analyticsのみで、Cookieを使わずに閲覧状況を集計します。新しい通常HTMLページにはCloudflareのbeaconタグを閉じbodyの直前に一度だけ追加してください（404は計測対象外）。Google Analyticsのタグ・設定画面は研究室サイトで使用しません。
 
-Cloudflare Web Analyticsも併用しています（Cookieを用いない集計）。新しいHTMLページでは、同じCloudflareのbeaconタグを閉じbodyタグの直前に一度だけ追加してください。Google Analyticsの許可・不許可とは独立した計測です。
+すべてのページの末尾にはアクセス解析の短い説明とサイト最終更新日を表示します。既存ページと同じsite-meta、site-footer.css、site-footer.jsを使用してください。サイト最終更新日は公開用データ変更時にコミットフックで日本時間の日付に自動更新されます。手動更新は `python3 tools/update_footer_date.py` を実行してください。

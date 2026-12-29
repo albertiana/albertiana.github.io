@@ -1,0 +1,6 @@
+/* Quiet final site-wide information, independent of article publication dates. */
+body footer{padding-bottom:12px}
+.site-meta{font:12px/1.65 "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;letter-spacing:.015em;color:#59546a;text-align:left;padding:0 0 28px;max-width:100%;overflow-wrap:anywhere}
+.site-meta p{margin:0 0 4px;max-width:none;font:inherit;color:inherit;text-align:left}
+.site-meta .site-updated[hidden]{display:none}
+@media(max-width:760px){.site-meta{font-size:11px;padding-bottom:23px}}
