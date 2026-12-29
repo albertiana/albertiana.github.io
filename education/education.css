@@ -86,3 +86,6 @@
 @media(max-width:760px){.teaching-level{margin-bottom:31px}.teaching-level-heading{margin-bottom:13px}.teaching-level-heading h2{font-size:31px}.teaching-level-heading h2::after{margin-top:8px;height:5px}.teaching-subjumps{margin-bottom:18px;gap:7px}.teaching-subjumps a,.teaching-seminar-link a{font-size:13px;padding:7px 12px}.teaching-section-heading h3{margin-bottom:18px}.teaching-subtitle{margin-top:-4px}.advanced-course>p,.advanced-reading>p,.advanced-past>p{font-size:15px;line-height:1.95}.advanced-photo-pair{grid-template-columns:1fr;gap:15px}.reading-list{padding:16px 18px}.reading-list ul{font-size:14px;line-height:1.85}.teaching-seminar-link{padding:21px 20px}}
 
 .teaching-main h4,.teaching-main h5{text-wrap:balance;line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
+
+/* Keep the two overseas course names intact on narrow screens. */
+#field-title span{display:inline-block;white-space:nowrap}
