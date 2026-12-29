@@ -442,3 +442,9 @@ nav[aria-label="主要メニュー"] .nav-row a:focus-visible{outline:2px solid 
 
 /* Dates and publication years are interface metadata, not literary titles. */
 .pub .year,.journal-entry time,.front-index time{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.015em}
+
+/* English section labels sit naturally on the same coloured field. */
+main>#research .section-title .en{background:none;color:#633caa}
+main>#publications .section-title .en{background:none;color:#985322}
+main>#notes .section-title .en{background:none;color:#395c93}
+main>#education .section-title .en{background:none;color:#276c53}

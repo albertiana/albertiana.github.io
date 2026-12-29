@@ -54,3 +54,11 @@
 .notre-dame-photo-pair figcaption a{text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 
 .notre-dame-photo-pair .photo-date{display:inline-block;white-space:nowrap}
+
+/* Colours echo the education entrance and the three page sections. */
+.teaching-hero .en,.teaching-hero h1,.teaching-lead{color:#276c53}
+.teaching-section.lectures{background:#fff4dd}.teaching-section.lectures h2,.teaching-section.lectures .en{color:#985322}
+.teaching-section.graduated h2,.teaching-section.graduated .en{color:#633caa}
+.teaching-section.field h2,.teaching-section.field .en,.field-story h3{color:#395c93}
+.teaching-jumps a:nth-child(1){background:#fff4dd;color:#985322}.teaching-jumps a:nth-child(2){background:#f4edff;color:#633caa}.teaching-jumps a:nth-child(3){background:#e3eff9;color:#395c93}
+.teaching-footer-links a:nth-child(1){background:#fff4dd;color:#985322}.teaching-footer-links a:nth-child(2){background:#ffe2da;color:#92513c}.teaching-footer-links a:nth-child(3){background:#e5f4ec;color:#276c53}.teaching-footer-links a:nth-child(4){background:#f2eee9;color:#633caa}
