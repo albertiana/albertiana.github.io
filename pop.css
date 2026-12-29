@@ -452,3 +452,22 @@ main>#education .section-title .en{background:none;color:#276c53}
 /* Map comes first; official reference links follow at the same width. */
 #contact .contact-actions .lab-access-links{width:min(100%,450px);margin:0 auto;justify-content:flex-start}
 @media(max-width:900px){#contact .contact-actions .lab-access-links{max-width:360px}}
+
+/* A balanced two-column contact panel on desktop, natural reading order on phones. */
+@media(min-width:901px){
+ #contact{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:42px;align-items:center}
+ #contact>div:first-child{width:100%;min-width:0}
+ #contact .contact-title-row{display:flex;flex-direction:column;align-items:flex-start;gap:17px}
+ #contact .contact-title-row h2{font-size:clamp(28px,3.1vw,40px);line-height:1.35;letter-spacing:0}
+ #contact .contact-title-row .contact-button{font-size:16px;padding:12px 21px}
+ #contact>div:first-child>.subtle{font-size:16px;line-height:1.85;margin:22px 0 0}
+ #contact .lab-access{margin-top:32px}
+ #contact .lab-access h3{font-size:22px;line-height:1.45;margin:0 0 9px}
+ #contact .lab-access p{font-size:16px;line-height:1.75}
+ #contact .contact-actions .lab-access-links{gap:8px 12px;font-size:13px;justify-content:space-between}
+ #contact .contact-actions .lab-access-links .link{font-size:13px;white-space:nowrap}
+}
+@media(max-width:900px){
+ #contact .contact-actions{gap:13px}
+ #contact .contact-actions .lab-access-links{justify-content:flex-start;gap:9px 16px}
+}
