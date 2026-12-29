@@ -56,7 +56,7 @@
 .year-flow li:nth-child(2n){background:#e2f4e9}.year-flow li span{display:block;font-size:12px;color:var(--purple);font-weight:700;margin-bottom:7px}.year-flow li strong{display:block;font-size:15px;margin-bottom:8px}.year-flow li small{display:block;font-size:12px;color:var(--soft)}
 .past-section{background:#f0ebff;border-radius:35px 28px 43px 30px;padding:34px}.past-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
 .past-grid article{padding:18px 20px 4px;background:#fffdf8;border-radius:18px 25px 18px 22px}.past-grid article:nth-child(2){background:#e3f5e9}.past-grid article:nth-child(3){background:#fff0cd}.past-grid article:nth-child(4){background:#ffe2d9}.past-grid h3{font-size:20px}
-.after-section{padding:29px 35px 22px;background:#fff5df;border-radius:26px 35px 30px 21px}
+.after-section{padding:29px 35px 22px;background:#e3eff9;border-radius:26px 35px 30px 21px}
 @media(max-width:850px){.year-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.past-section,.after-section{padding:25px 20px}.past-grid,.year-flow{grid-template-columns:1fr}.graduate-year{padding:19px}.year-flow li{display:grid;grid-template-columns:90px 1fr;gap:4px 8px}.year-flow li span{grid-row:span 2}.year-flow li strong,.year-flow li span{margin:0}.year-flow li small{grid-column:2}}
 

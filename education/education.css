@@ -1,6 +1,6 @@
 /* A teaching page built as an inviting reading guide, using the lab's palette. */
 .teaching-main{max-width:1080px;margin:0 auto}
-.teaching-hero{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:38px;align-items:center;background:#f4edff;border-radius:48px 28px 50px 35px / 36px 48px 34px 48px;padding:38px 42px;margin:25px 0 26px}
+.teaching-hero{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:38px;align-items:center;background:#e5f4ec;border-radius:48px 28px 50px 35px / 36px 48px 34px 48px;padding:38px 42px;margin:25px 0 26px}
 .teaching-hero .en{color:var(--purple);margin:0 0 5px}
 .teaching-hero h1{font:800 clamp(40px,6.6vw,72px)/1.15 var(--sans);color:var(--purple);margin:0 0 13px;letter-spacing:.04em}
 .teaching-lead{font:700 clamp(20px,2.7vw,30px)/1.5 var(--sans);color:var(--purple);margin:0 0 20px}
@@ -10,10 +10,10 @@
 .teaching-hero figcaption,.field-photos figcaption{color:var(--soft);font-size:12px;line-height:1.6;margin-top:8px;text-align:right}
 .teaching-jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 48px}
 .teaching-jumps a,.teaching-footer-links a{background:#fff4d6;border-radius:999px;color:var(--purple);padding:11px 24px;text-decoration:none;font-weight:700;font-size:14px}
-.teaching-jumps a:nth-child(2){background:#f1e7ff}.teaching-jumps a:nth-child(3){background:#e5f4e9}
+.teaching-jumps a:nth-child(2){background:#f1e7ff}.teaching-jumps a:nth-child(3){background:#e3eff9}
 .teaching-jumps a:hover,.teaching-footer-links a:hover{text-decoration:underline}
 .teaching-section{margin:0 0 54px;padding:35px 34px 37px;border-radius:35px 47px 25px 44px / 24px 27px 22px 35px;background:#fff7e6;scroll-margin-top:10px}
-.teaching-section.graduated{background:#f4edff}.teaching-section.field{background:#e8f5ec}
+.teaching-section.graduated{background:#f4edff}.teaching-section.field{background:#e3eff9}
 .teaching-section-heading .en{color:var(--soft);margin:0 0 5px}
 .teaching-section-heading h2{font:750 clamp(28px,3.6vw,42px)/1.35 var(--sans);color:var(--purple);letter-spacing:.02em;margin:0 0 30px}
 .teaching-section.field h2{color:#276c53}

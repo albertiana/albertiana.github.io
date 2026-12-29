@@ -1,4 +1,4 @@
-:root{--paper:#fffdf8;--ink:#272346;--soft:#59546a;--accent:#6342a8;--line:#cfc8df;--blue:#f1e8ff;--lav:#e7d8ff;--yellow:#ffdf62;--mint:#d4f0e3;--pink:#ffd8cb;--purple:#563497;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--sans:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif}
+:root{--paper:#fffdf8;--ink:#272346;--soft:#59546a;--accent:#6342a8;--line:#cfc8df;--blue:#e3eff9;--lav:#e7d8ff;--yellow:#ffdf62;--mint:#d4f0e3;--pink:#ffd8cb;--purple:#563497;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--sans:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif}
 body{background:var(--paper);font-feature-settings:normal;letter-spacing:.025em}
 .wrap{max-width:1240px;padding:0 54px}
 .draft{background:#282447;color:#fffdf8;font-size:13px}.draft a{display:inline-block;margin-left:12px;color:#ffe27b;text-decoration:underline;text-underline-offset:3px}
@@ -195,14 +195,14 @@ main>.section::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-in
 main>#research::before{background:#f4edff}
 main>#education::before{background:#e5f4ec}
 main>#publications::before{background:#fff4dd}
-main>#notes::before{background:transparent}
+main>#notes::before{background:#e3eff9}
 main>#projects::before{background:#eaf7ee}
 main>#profile::before{background:transparent}
-main>#contact::before{background:#f7f0ff}
-main>#education .section-title h2{color:#603982}
+main>#contact::before{background:#ffe2da}
+main>#education .section-title h2{color:#276c53}
 main>#publications .section-title h2{color:#a45c1f}
 main>#projects .section-title h2{color:#276c53}
-main>#notes .section-title h2{color:#6b429d}
+main>#notes .section-title h2{color:#395c93}
 main>#profile .section-title h2{color:var(--purple)}
 main>.section .section-title{margin-bottom:28px}
 main>#research .research-keywords li{background:#fffefa}
@@ -416,3 +416,9 @@ main h1,main h2,main h3,.about-tagline{text-wrap:balance}
 
 /* Respect Japanese phrase boundaries and prohibit leading long-vowel marks. */
 html:lang(ja) main h1,html:lang(ja) main h2,html:lang(ja) main h3{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
+
+/* Five soft colour families: keep the purple identity, tint each major area. */
+main>#notes .section-title .en{background:#d0e1f5;color:#395c93}
+main>#education .section-title .en{background:#cfe9db;color:#276c53}
+main>#publications .section-title .en{background:#ffedb9;color:#985322}
+#contact .contactline h2,#contact h2{color:#92513c}

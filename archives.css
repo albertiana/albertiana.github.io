@@ -71,9 +71,9 @@ body { overflow-x: clip; font-feature-settings: normal; }
   z-index: -1;
   border-radius: 50% / 4%;
 }
-.archive-head::before { background: #f4edff; }
+.archive-head::before { background: #e3eff9; }
 .lab-publications .intro::before { background: #fff4dd; }
-.archive-head h1 { color: #6b429d; }
+.archive-head h1 { color: #395c93; }
 .lab-publications .intro h1 { color: #a45c1f; }
 .archive-head p, .lab-publications .intro p:not(.source) {
   text-align: justify;
@@ -149,3 +149,7 @@ main h1,main h2,main h3,.about-tagline{text-wrap:balance}
 
 /* Respect Japanese phrase boundaries and prohibit leading long-vowel marks. */
 html:lang(ja) main h1,html:lang(ja) main h2,html:lang(ja) main h3{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
+
+/* Reading pages carry the sky-blue journal identity. */
+.lab-journal .article-top{background:#e3eff9}
+.lab-journal .article-top .en,.lab-journal .article-top h1{color:#395c93}
