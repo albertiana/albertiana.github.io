@@ -511,3 +511,12 @@ main>#education .section-title .en{background:none;color:#276c53}
 /* Classification labels are metadata, not buttons: quiet text plus a short marker. */
 #publications .pub>.tag,#notes .journal-entry>.tag{background:none;color:#695386;border:0;border-left:2px solid #b9a6d5;border-radius:0;padding:0 0 0 7px;line-height:1.4;text-align:left;cursor:default}
 @media(max-width:760px){#publications .pub>.tag,#notes .journal-entry>.tag{padding:0 0 0 6px}}
+
+/* Welcome links share the course-link treatment and match their destination pages. */
+.about-intro-link.student-entry-links{gap:9px 12px;align-items:center}
+.about-intro-link a{display:inline-flex;align-items:center;gap:8px;min-height:39px;padding:7px 12px;border:1px solid var(--intro-border);border-radius:10px;background:var(--intro-bg);color:var(--intro-ink);font:750 15px/1.5 var(--sans);text-decoration:none;white-space:nowrap}
+.about-intro-link .intro-about{--intro-bg:#ffe2da;--intro-ink:#92513c;--intro-border:#e6b6a7}
+.about-intro-link .intro-students{--intro-bg:#fff4dd;--intro-ink:#985322;--intro-border:#dfc393}
+.about-intro-link a:hover{color:var(--intro-ink);filter:brightness(.96);text-decoration:underline;text-underline-offset:3px}
+.about-intro-link a:focus-visible{outline:2px solid var(--intro-ink);outline-offset:3px}
+@media(max-width:620px){.about-intro-link.student-entry-links{gap:7px 9px}.about-intro-link a{font-size:14px;padding:7px 10px;gap:6px}}
