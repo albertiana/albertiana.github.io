@@ -327,6 +327,7 @@ main>#research .research-keywords li{background:#fffefa}
 @media(max-width:760px){.lab-news{padding:17px 18px;margin-top:27px;border-radius:20px}.lab-news-list{grid-template-columns:1fr;gap:17px}.lab-news h2{font-size:20px}}
 
 .lab-news .news-publication{grid-column:1/-1;display:grid;grid-template-columns:var(--news-thumb-width) minmax(0,1fr);gap:15px;align-items:start;padding-bottom:10px}
+@media(min-width:900px){.lab-news-list{grid-template-columns:repeat(6,minmax(0,1fr))}.lab-news-list>li{grid-column:span 2}.lab-news .news-publication{grid-column:span 3}}
 .news-publication figure{margin:0}
 .news-publication figure img,.news-flyer>img{display:block;width:100%;height:var(--news-thumb-height);object-fit:contain;object-position:center top;border-radius:3px}
 .news-publication .news-credit{display:block;font-size:10px;color:var(--soft);line-height:1.5;margin-top:4px}
