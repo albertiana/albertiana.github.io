@@ -439,3 +439,6 @@ nav[aria-label="主要メニュー"] .nav-row a:hover{filter:brightness(.96);tex
 nav[aria-label="主要メニュー"] .nav-row a:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 @media(max-width:760px){nav[aria-label="主要メニュー"]{gap:5px}nav[aria-label="主要メニュー"] .nav-row{gap:5px}nav[aria-label="主要メニュー"] .nav-row a{padding:6px 9px;min-height:30px;border-radius:9px}nav[aria-label="主要メニュー"] .nav-row a.lang-link{padding:6px 8px;border-radius:9px}}
 @media(max-width:360px){nav[aria-label="主要メニュー"] .nav-row{gap:4px}nav[aria-label="主要メニュー"] .nav-row a{padding:6px 6px}nav[aria-label="主要メニュー"] .nav-row a.lang-link{padding:6px 5px}}
+
+/* Dates and publication years are interface metadata, not literary titles. */
+.pub .year,.journal-entry time,.front-index time{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.015em}

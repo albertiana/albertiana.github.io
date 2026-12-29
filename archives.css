@@ -170,3 +170,9 @@ nav[aria-label="主要メニュー"] .nav-row a:hover{filter:brightness(.96);tex
 nav[aria-label="主要メニュー"] .nav-row a:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 @media(max-width:760px){nav[aria-label="主要メニュー"]{gap:5px}nav[aria-label="主要メニュー"] .nav-row{gap:5px}nav[aria-label="主要メニュー"] .nav-row a{padding:6px 9px;min-height:30px;border-radius:9px}nav[aria-label="主要メニュー"] .nav-row a.lang-link{padding:6px 8px;border-radius:9px}}
 @media(max-width:360px){nav[aria-label="主要メニュー"] .nav-row{gap:4px}nav[aria-label="主要メニュー"] .nav-row a{padding:6px 6px}nav[aria-label="主要メニュー"] .nav-row a.lang-link{padding:6px 5px}}
+
+/* Section names and bibliographic metadata are sans-serif; work and article titles remain serif. */
+.archive-head h1,.lab-publications .intro h1{font-family:var(--sans);font-weight:800;font-size:clamp(39px,5.5vw,62px);line-height:1.25;letter-spacing:.035em}
+.lab-publications .group h2{font-family:var(--sans);font-weight:750}
+.lab-journal time,.lab-publications .work time{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:.015em}
+@media(max-width:760px){.archive-head h1,.lab-publications .intro h1{font-size:clamp(32px,10vw,43px)}}
