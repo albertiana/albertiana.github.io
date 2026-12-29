@@ -69,3 +69,27 @@ html:lang(ja) :is(.masthead,.lab-header) .brand{align-items:baseline}
 html:lang(ja) :is(.masthead,.lab-header) .brand>img{transform:translateY(2px)}
 #lab-heading .pop-en{align-items:baseline}
 #lab-heading .hero-glasses{transform:translateY(2px)}
+
+
+/* Bilingual heading system: Japanese first, English at the same baseline.
+   If there is not enough room, wrap the English label beneath the Japanese
+   without introducing an indent or squeezing either title. */
+html:lang(ja) main .bilingual-heading{display:flex;align-items:baseline;align-items:last baseline;justify-content:flex-start;flex-wrap:wrap;text-align:left;gap:5px 16px;min-width:0;margin:0 0 18px}
+html:lang(ja) main .bilingual-heading>:is(h1,h2,h3){flex:0 1 auto;min-width:0;max-width:100%;margin:0;text-align:left}
+html:lang(ja) main :is(.bilingual-heading,.section-title)>.en{display:inline-block;flex:0 1 auto;max-width:100%;margin:0;padding:0;background:none;font:700 13px/1.4 Arial,sans-serif;letter-spacing:.055em;text-transform:uppercase;text-align:left;white-space:normal}
+html:lang(ja) main .section-title{align-items:baseline;align-items:last baseline;justify-content:flex-start}
+html:lang(ja) .story-heading>div{min-width:0}
+html:lang(ja) .story-heading .bilingual-heading{margin-bottom:8px}
+html:lang(ja) .about-heading .bilingual-heading{margin-bottom:15px}
+html:lang(ja) :is(.research-hero,.teaching-hero) .bilingual-heading{margin-bottom:13px}
+html:lang(ja) .teaching-level-heading .bilingual-heading{margin-bottom:0}
+html:lang(ja) .teaching-section-heading .bilingual-heading{margin-bottom:23px}
+html:lang(ja) .archive-head .bilingual-heading{margin-bottom:0}
+html:lang(ja) .contact-title-row .bilingual-heading{margin:0}
+html:lang(ja) .contact-title-row .bilingual-heading .en{color:#92513c}
+@media(max-width:760px){
+ html:lang(ja) main .bilingual-heading{gap:4px 11px}
+ html:lang(ja) main :is(.bilingual-heading,.section-title)>.en{font-size:11px;letter-spacing:.045em}
+ html:lang(ja) .teaching-section-heading .bilingual-heading{margin-bottom:18px}
+ html:lang(ja) .story-heading .bilingual-heading{margin-bottom:8px}
+}
