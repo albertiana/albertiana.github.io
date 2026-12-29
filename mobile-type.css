@@ -41,3 +41,24 @@
     text-justify: auto;
   }
 }
+
+
+/* One horizontal wordmark across the Japanese pages. */
+html:lang(ja) :is(.masthead,.lab-header) .brand{gap:11px;flex:none;max-width:100%}
+html:lang(ja) :is(.masthead,.lab-header) .brand>span{display:flex;align-items:baseline;gap:9px;flex-wrap:nowrap;white-space:nowrap}
+html:lang(ja) :is(.masthead,.lab-header) .brand strong{display:inline-block;font:700 22px/1.35 var(--sans);letter-spacing:.035em}
+html:lang(ja) :is(.masthead,.lab-header) .brand small{display:inline-block;font:650 10px/1.4 Arial,sans-serif;letter-spacing:.11em;color:var(--purple)}
+@media(max-width:1050px) and (min-width:761px){
+ html:lang(ja) :is(.masthead,.lab-header){flex-wrap:wrap;gap:12px}
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"]{justify-content:flex-start}
+}
+@media(max-width:760px){
+ html:lang(ja) :is(.masthead,.lab-header){flex-direction:column;align-items:flex-start;gap:12px}
+ html:lang(ja) :is(.masthead,.lab-header) .brand{gap:9px}
+ html:lang(ja) :is(.masthead,.lab-header) .brand strong{font-size:clamp(18px,5.3vw,21px)}
+ html:lang(ja) :is(.masthead,.lab-header) .brand small{font-size:10px;letter-spacing:.08em}
+}
+/* The English name and tiny glasses mark are a supporting signature. */
+#lab-heading .pop-en{display:flex;align-items:center;gap:9px;max-width:none;width:max-content;font:650 clamp(16px,2.3vw,28px)/1.2 Arial,sans-serif;letter-spacing:.07em;color:var(--purple);margin-top:10px;white-space:nowrap}
+#lab-heading .hero-glasses{width:clamp(31px,3.5vw,43px);height:auto;object-fit:contain;mix-blend-mode:multiply;flex:none}
+@media(max-width:760px){#lab-heading .pop-en{font-size:clamp(15px,4.4vw,22px);gap:6px;margin-top:7px}#lab-heading .hero-glasses{width:33px}}
