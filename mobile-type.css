@@ -62,3 +62,10 @@ html:lang(ja) :is(.masthead,.lab-header) .brand small{display:inline-block;font:
 #lab-heading .pop-en{display:flex;align-items:center;gap:9px;max-width:none;width:max-content;font:650 clamp(16px,2.3vw,28px)/1.2 Arial,sans-serif;letter-spacing:.07em;color:var(--purple);margin-top:10px;white-space:nowrap}
 #lab-heading .hero-glasses{width:clamp(31px,3.5vw,43px);height:auto;object-fit:contain;mix-blend-mode:multiply;flex:none}
 @media(max-width:760px){#lab-heading .pop-en{font-size:clamp(15px,4.4vw,22px);gap:6px;margin-top:7px}#lab-heading .hero-glasses{width:33px}}
+
+
+/* Align the optical baseline, accounting for the original PNG's 4.6% bottom margin. */
+html:lang(ja) :is(.masthead,.lab-header) .brand{align-items:baseline}
+html:lang(ja) :is(.masthead,.lab-header) .brand>img{transform:translateY(2px)}
+#lab-heading .pop-en{align-items:baseline}
+#lab-heading .hero-glasses{transform:translateY(2px)}
