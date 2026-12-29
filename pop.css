@@ -347,6 +347,8 @@ main>#research .research-keywords li{background:#fffefa}
 
 .news-lecture-body{display:grid;grid-template-columns:var(--news-thumb-width) minmax(0,1fr);gap:12px;align-items:start;margin-top:8px}
 .news-flyer{display:block;color:var(--purple);text-align:center}
+.news-publication figure a,.news-flyer{display:block;border-radius:3px}
+.news-publication figure a:hover,.news-flyer:hover,.news-publication figure a:focus-visible,.news-flyer:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 .news-flyer img{display:block;border-radius:3px}
 .news-flyer span{display:block;margin-top:4px;font-size:11px;line-height:1.45;font-weight:600}
 /* Display only the poster artwork of the university’s mobile announcement. */
