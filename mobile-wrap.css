@@ -1,0 +1,9 @@
+/* A wbr marks a preferred Japanese word boundary; a long term may still wrap
+   if it is wider than the entire available line. Desktop remains unchanged. */
+@media(max-width:760px){
+  html:lang(ja) .ja-phrase-wrap {
+    word-break:keep-all !important;
+    overflow-wrap:anywhere !important;
+    line-break:strict;
+  }
+}
