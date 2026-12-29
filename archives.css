@@ -165,7 +165,7 @@ nav[aria-label="主要メニュー"] .nav-row:nth-child(2) a:nth-child(2){backgr
 nav[aria-label="主要メニュー"] .nav-row:nth-child(2) a:nth-child(3){background:#fff1ce}
 nav[aria-label="主要メニュー"] .nav-row:nth-child(2) a:nth-child(4){background:#ffe2da}
 nav[aria-label="主要メニュー"] .nav-row a.lang-link{background:#f4edff;color:var(--purple);padding:6px 10px;border-radius:10px;line-height:1.45}
-nav[aria-label="主要メニュー"] .nav-row a[aria-current="page"]{background:var(--purple);color:#fff}
+nav[aria-label="主要メニュー"] .nav-row a[aria-current="page"].active{background:var(--purple);color:#fff}
 nav[aria-label="主要メニュー"] .nav-row a:hover{filter:brightness(.96);text-decoration:none}
 nav[aria-label="主要メニュー"] .nav-row a:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 @media(max-width:760px){nav[aria-label="主要メニュー"]{gap:5px}nav[aria-label="主要メニュー"] .nav-row{gap:5px}nav[aria-label="主要メニュー"] .nav-row a{padding:6px 9px;min-height:30px;border-radius:9px}nav[aria-label="主要メニュー"] .nav-row a.lang-link{padding:6px 8px;border-radius:9px}}
