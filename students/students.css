@@ -140,3 +140,5 @@
 .students-related a:nth-child(2){background:var(--s-mint)}
 .students-related a:nth-child(3){background:var(--s-lav)}
 .students-related a:nth-child(4){background:var(--s-blue)}
+
+@media(max-width:600px){.student-hero h1{font-size:clamp(23px,7.4vw,30px)}}
