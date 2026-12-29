@@ -3,6 +3,8 @@ body .site-footer{display:block;box-sizing:border-box;background:transparent;bor
 .site-footer-main{display:flex;align-items:center;justify-content:space-between;gap:16px 28px}
 .site-footer-identity{min-width:0}
 body .site-footer .site-footer-brand{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;border:0;color:#272346;line-height:1.45}
+/* Decorative mark uses the same artwork as the header; optical bottom aligns with the wordmark. */
+body .site-footer .site-footer-brand::before{content:"";display:block;width:30px;height:30px;flex:0 0 30px;background:url("./okakita-icon.png") center/contain no-repeat;mix-blend-mode:multiply;transform:translateY(1px)}
 body .site-footer .site-footer-brand strong{font:700 17px/1.45 "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;color:#272346;letter-spacing:.04em}
 body .site-footer .site-footer-brand small{font:700 11px/1.45 Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#563497;letter-spacing:.075em}
 body .site-footer .site-footer-affiliation{margin:4px 0 0;padding:0;font:inherit;color:inherit;text-align:left}
@@ -13,3 +15,5 @@ body .site-footer .site-footer-links a:hover,.site-footer-brand:hover{color:#563
 body .site-footer .site-meta p{margin:0 0 4px;max-width:none;font:inherit;color:inherit;text-align:left;padding:0}
 .site-meta .site-updated[hidden]{display:none}
 @media(max-width:760px){body .site-footer{padding:23px 0 23px}.site-footer-main{flex-direction:column;align-items:flex-start;gap:10px}.site-footer-brand strong{font-size:16px}.site-footer-links{gap:6px 12px}.site-meta{font-size:11px;margin-top:15px}}
+
+@media(max-width:760px){body .site-footer .site-footer-brand::before{width:28px;height:28px;flex-basis:28px}}
