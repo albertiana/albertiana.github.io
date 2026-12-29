@@ -314,7 +314,7 @@ main>#research .research-keywords li{background:#fffefa}
 .student-entry-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
 
 /* Upcoming public events: a compact, borderless row beneath the front index. */
-.lab-news{--news-thumb-width:108px;--news-thumb-height:160px;margin:32px 0 0;padding:18px 22px 20px;border-radius:24px;background:#e5f4ec}
+.lab-news{--news-thumb-width:108px;--news-thumb-height:153px;margin:32px 0 0;padding:18px 22px 20px;border-radius:24px;background:#e5f4ec}
 .lab-news h2{margin:0 0 13px;font:800 21px/1.4 var(--sans);color:var(--purple);letter-spacing:0}
 .lab-news-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 26px;padding:0;margin:0}
 .lab-news li{min-width:0}
@@ -328,6 +328,18 @@ main>#research .research-keywords li{background:#fffefa}
 
 .lab-news .news-publication{grid-column:1/-1;display:grid;grid-template-columns:var(--news-thumb-width) minmax(0,1fr);gap:15px;align-items:start;padding-bottom:10px}
 @media(min-width:900px){.lab-news-list{grid-template-columns:repeat(6,minmax(0,1fr))}.lab-news-list>li{grid-column:span 2}.lab-news .news-publication{grid-column:span 3}}
+/* Align the event dates, headings, artwork and captions even when one heading wraps. */
+@media(min-width:761px){
+ .lab-news-list{row-gap:0}
+ .lab-news .news-publication{padding-bottom:26px}
+ .lab-news-list>li[data-end]:not([hidden]){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-items:start}
+}
+@supports not (grid-template-rows:subgrid){
+ @media(min-width:761px){
+  .lab-news-list>li[data-end]:not([hidden]){display:block;grid-row:auto}
+  .lab-news-list>li[data-end] h3{min-height:3em}
+ }
+}
 .news-publication figure{margin:0}
 .news-publication figure img,.news-flyer>img{display:block;width:100%;height:var(--news-thumb-height);object-fit:contain;object-position:center top;border-radius:3px}
 .news-publication .news-credit{display:block;font-size:10px;color:var(--soft);line-height:1.5;margin-top:4px}
@@ -338,7 +350,7 @@ main>#research .research-keywords li{background:#fffefa}
 .news-flyer img{display:block;border-radius:3px}
 .news-flyer span{display:block;margin-top:4px;font-size:11px;line-height:1.45;font-weight:600}
 /* Display only the poster artwork of the university’s mobile announcement. */
-.news-exhibition-art{width:100%;height:var(--news-thumb-height);overflow:hidden;border-radius:3px;position:relative}
+.news-exhibition-art{width:calc(var(--news-thumb-height) * 543 / 802);max-width:100%;margin-inline:auto;height:var(--news-thumb-height);overflow:hidden;border-radius:3px;position:relative}
 .news-exhibition-art img{position:absolute;top:0;left:0;width:101.105%;max-width:none;height:auto;border-radius:0;transform:translate(-.546%,-.403%)}
 @media(max-width:760px){.news-lecture-body{grid-template-columns:var(--news-thumb-width) minmax(0,1fr);gap:14px}}
 
