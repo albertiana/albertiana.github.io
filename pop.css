@@ -520,3 +520,12 @@ main>#education .section-title .en{background:none;color:#276c53}
 .about-intro-link a:hover{color:var(--intro-ink);filter:brightness(.96);text-decoration:underline;text-underline-offset:3px}
 .about-intro-link a:focus-visible{outline:2px solid var(--intro-ink);outline-offset:3px}
 @media(max-width:620px){.about-intro-link.student-entry-links{gap:7px 9px}.about-intro-link a{font-size:14px;padding:7px 10px;gap:6px}}
+
+/* The full contact and access information now lives on its own page. */
+main>#contact.contact-brief{display:flex;justify-content:space-between;align-items:center;gap:14px 26px;padding:27px 0 29px}
+main>#contact.contact-brief .bilingual-heading{width:auto;min-width:0}
+main>#contact.contact-brief h2{font:800 clamp(29px,4vw,45px)/1.35 var(--sans);margin:0;color:#92513c}
+main>#contact.contact-brief .en{color:#92513c}
+.contact-brief-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;background:#633caa;color:#fff;border-radius:10px;font:700 15px/1.55 var(--sans);padding:10px 15px;text-decoration:none}
+.contact-brief-link:hover{background:#4e2d92;color:#fff;text-decoration:underline}
+@media(max-width:760px){main>#contact.contact-brief{flex-wrap:wrap;gap:14px 22px;padding:23px 0 25px}.contact-brief-link{font-size:14px;padding:8px 12px}}

@@ -1,0 +1,18 @@
+/* A dedicated contact page in the lab's rose and cream palette. */
+.contact-page-main{max-width:1072px;margin:0 auto}
+.contact-page-hero{background:#ffe2da;border-radius:35px 47px 25px 44px / 24px 27px 22px 35px;margin:25px 0 35px;padding:34px 38px 32px}
+.contact-page-hero h1{font:800 clamp(39px,6vw,62px)/1.25 var(--sans);letter-spacing:.035em;color:#92513c;margin:0}
+.contact-page-hero .en{color:#92513c}
+.contact-page-hero p{font:16px/1.85 var(--sans);color:var(--ink);margin:16px 0 0;max-width:100%}
+.contact-page-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:35px 56px;align-items:start;margin:0 0 40px;padding:8px 12px 24px}
+.contact-page-grid section{min-width:0}
+.contact-page-grid h2{font:750 clamp(21px,2.5vw,29px)/1.4 var(--sans);color:#92513c;margin:0 0 18px;letter-spacing:.02em;text-wrap:balance}
+.contact-page-affiliation{font:700 17px/1.85 var(--sans);color:var(--ink);margin:0 0 16px}
+.contact-page-address{color:var(--soft);font-size:15px;margin:0 0 25px}
+.contact-page-details .site-contact{margin:0 0 25px}
+.contact-page-visit{font-size:15px;line-height:1.9;margin:0;color:var(--soft)}
+.contact-page-map{margin:0;max-width:100%;width:100%}
+.contact-page-map img{display:block;width:100%;height:auto}
+.contact-page-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:15px 0 0;align-items:baseline}
+.contact-page-links a{color:var(--purple);font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media(max-width:760px){.contact-page-hero{margin:15px 0 26px;padding:25px 22px;border-radius:25px 22px 26px 20px}.contact-page-hero h1{font-size:clamp(33px,9vw,43px)}.contact-page-hero p{font-size:15px;line-height:1.85;margin-top:12px}.contact-page-grid{grid-template-columns:1fr;padding:0 2px 12px;gap:33px;margin-bottom:20px}.contact-page-grid h2{font-size:clamp(19px,5.5vw,25px);margin-bottom:13px}.contact-page-map{max-width:480px;margin:auto}.contact-page-links{gap:8px 13px}.contact-page-visit{font-size:14px}.contact-page-address{margin-bottom:18px}}
