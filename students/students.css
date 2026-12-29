@@ -164,3 +164,9 @@
 .seminar-photos figure{width:100%;max-width:none}
 @media(min-width:601px) and (max-width:850px){.seminar-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}}
 @media(max-width:600px){.seminar-photos{gap:20px}}
+
+/* The landscape survey introduces the regional research projects. */
+.community-intro{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:30px;align-items:center;margin:0 0 12px}
+.community-intro p{margin-bottom:0!important}
+.community-intro figure img{aspect-ratio:3/2;object-fit:cover}
+@media(max-width:760px){.community-intro{grid-template-columns:minmax(0,1fr);gap:18px}}
