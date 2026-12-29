@@ -153,3 +153,20 @@ html:lang(ja) main h1,html:lang(ja) main h2,html:lang(ja) main h3{line-break:str
 /* Reading pages carry the sky-blue journal identity. */
 .lab-journal .article-top{background:#e3eff9}
 .lab-journal .article-top .en,.lab-journal .article-top h1{color:#395c93}
+
+/* The shared menu uses compact, touch-friendly colour buttons. */
+nav[aria-label="主要メニュー"]{gap:7px}
+nav[aria-label="主要メニュー"] .nav-row a{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:10px;background:#f2eee9;color:var(--ink);font-weight:700;line-height:1.45;text-decoration:none;white-space:nowrap;min-height:32px;box-sizing:border-box}
+nav[aria-label="主要メニュー"] .nav-row:first-child a:nth-child(2){background:#ffe2da}
+nav[aria-label="主要メニュー"] .nav-row:first-child a:nth-child(3){background:#f4edff}
+nav[aria-label="主要メニュー"] .nav-row:first-child a:nth-child(4){background:#fff4dd}
+nav[aria-label="主要メニュー"] .nav-row:nth-child(2) a:nth-child(1){background:#e3eff9}
+nav[aria-label="主要メニュー"] .nav-row:nth-child(2) a:nth-child(2){background:#e5f4ec}
+nav[aria-label="主要メニュー"] .nav-row:nth-child(2) a:nth-child(3){background:#fff1ce}
+nav[aria-label="主要メニュー"] .nav-row:nth-child(2) a:nth-child(4){background:#ffe2da}
+nav[aria-label="主要メニュー"] .nav-row a.lang-link{background:#f4edff;color:var(--purple);padding:6px 10px;border-radius:10px;line-height:1.45}
+nav[aria-label="主要メニュー"] .nav-row a[aria-current="page"]{background:var(--purple);color:#fff}
+nav[aria-label="主要メニュー"] .nav-row a:hover{filter:brightness(.96);text-decoration:none}
+nav[aria-label="主要メニュー"] .nav-row a:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+@media(max-width:760px){nav[aria-label="主要メニュー"]{gap:5px}nav[aria-label="主要メニュー"] .nav-row{gap:5px}nav[aria-label="主要メニュー"] .nav-row a{padding:6px 9px;min-height:30px;border-radius:9px}nav[aria-label="主要メニュー"] .nav-row a.lang-link{padding:6px 8px;border-radius:9px}}
+@media(max-width:360px){nav[aria-label="主要メニュー"] .nav-row{gap:4px}nav[aria-label="主要メニュー"] .nav-row a{padding:6px 6px}nav[aria-label="主要メニュー"] .nav-row a.lang-link{padding:6px 5px}}
