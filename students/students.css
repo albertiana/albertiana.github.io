@@ -94,7 +94,7 @@
 .community-section .project-entry p{font-size:15px;line-height:1.9;margin:0 0 10px}
 .community-section .project-links{display:flex;flex-wrap:wrap;gap:6px 16px}
 .community-section .project-links a{color:var(--purple);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-@media(min-width:851px){.community-section .project-entry--model{grid-row:span 2}}
+@media(min-width:1000px){.community-section .project-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}.community-section .project-entry h3{min-height:2.9em}.community-section .project-visual figcaption{min-height:3em}}
 @media(max-width:600px){.community-section{padding:25px 20px}.community-section .project-list{grid-template-columns:1fr;gap:24px}.community-section .project-entry h3{font-size:19px}.community-section .project-entry p{font-size:15px}}
 
 /* Five-colour storytelling: repeat tones deliberately, without adjacent heavy blocks. */
