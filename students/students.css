@@ -149,3 +149,8 @@
   .students-main :is(h1,h2,h3,h4) .ja-nowrap{display:inline;white-space:nowrap}
   .students-main :is(h1,h2,h3,h4):has(.ja-nowrap){word-break:keep-all;overflow-wrap:normal;line-break:strict;text-wrap:wrap}
 }
+/* The longest protected headings also need to fit very small phones. */
+@media(max-width:350px){
+  .students-main .past-design h3{font-size:18px}
+  .students-main #inquiry-title{font-size:21px}
+}
