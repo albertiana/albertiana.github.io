@@ -92,3 +92,9 @@
 .research-jumps a:nth-child(1),.research-jumps a:nth-child(6){background:#fff4dd;color:#985322}.research-jumps a:nth-child(2){background:#e5f4ec;color:#276c53}.research-jumps a:nth-child(3){background:#f4edff;color:#633caa}.research-jumps a:nth-child(4){background:#ffe2da;color:#92513c}.research-jumps a:nth-child(5){background:#e3eff9;color:#395c93}
 .current-research{background:#fff4dd}.current-research h2,.current-research h3,.current-research .en{color:#985322}
 .end-note a:nth-child(1){background:#fff4dd;color:#985322}.end-note a:nth-child(2){background:#e3eff9;color:#395c93}.end-note a:nth-child(3){background:#ffe2da;color:#92513c}
+
+/* Connect formal publications to the reading notes for each theme. */
+.related-reading{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.related-group{min-width:0}
+.related-reading a{overflow-wrap:anywhere;text-wrap:pretty;line-break:strict}
+@media(min-width:920px){.related-reading{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}}
