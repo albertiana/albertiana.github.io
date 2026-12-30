@@ -73,3 +73,10 @@
 .about-architecture-pair figcaption{margin:7px 0 0;font:500 13px/1.65 var(--sans);color:var(--soft);text-align:left;overflow-wrap:anywhere;text-wrap:pretty}
 .about-architecture-pair figcaption .keep-tail{white-space:normal}
 @media(max-width:600px){.about-architecture-pair{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:1.5rem}.about-architecture-pair figure:nth-child(2){width:min(82%,320px);justify-self:center}.about-architecture-pair figcaption{font-size:12px}}
+
+/* Centre the full-length portrait beneath the greeting on phones only. */
+@media(max-width:480px){
+ .about-hero{gap:10px;padding-bottom:32px}
+ .about-heading .about-tagline{margin-bottom:8px}
+ .about-portrait{justify-self:center;margin:0;width:112px}
+}

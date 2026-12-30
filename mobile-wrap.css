@@ -7,3 +7,8 @@
     line-break:strict;
   }
 }
+
+/* Short names and numeric references remain together on narrow displays. */
+@media(max-width:760px){
+ html:lang(ja) .ja-nowrap{display:inline!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;font-variant-numeric:inherit!important;white-space:nowrap;overflow-wrap:normal;word-break:normal;margin:0!important;padding:0!important;border:0!important;background:transparent!important;text-align:inherit!important}
+}

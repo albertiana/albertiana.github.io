@@ -21,7 +21,10 @@
   const compoundEnd = /^(?:建築|都市|美術|芸術|文化|歴史|建築史|建築論|教会堂|建築家)$/u;
   const target = 'h1,h2,h3,h4,h5,h6,p,li,figcaption,dd,dt,td,th,blockquote,a,.entry-title,.related-title,.work-title,.site-meta';
   const excluded = 'script,style,svg,math,pre,code,textarea,input,button,select,nav,[contenteditable],.keep-tail,.news-nowrap,.news-title-phrase,.ja-nowrap,[lang]:not([lang^="ja"])';
-  let breaks = [], parents = new Set(), active = false;
+  // Keep short numeric citations, lifespan ranges and name components intact.
+  // Long multi-part names can still break at a middle dot.
+  const protectedPattern = /(?:[（(]\d{3,4}[–—−-]\d{2,4}[）)]|\bpp?\.\s*\d+(?:\s*[–—−-]\s*\d+)?|\d+\s*[–—−-]\s*\d+\s*(?:頁|ページ)?|\d{4}\.\d{1,2}(?:\.\d{1,2})?|[\p{Script=Katakana}ー]{2,9}(?:・[\p{Script=Katakana}ー]{1,9}){1,2})/gu;
+  let breaks = [], atoms = [], parents = new Set(), active = false;
 
   function groups(text) {
     const result = [];
@@ -46,6 +49,34 @@
     return result;
   }
 
+  function chunksFor(text, parent) {
+    const result = [];
+    let at = 0;
+    const plain = value => groups(value).forEach(part => result.push({text:part,protected:false}));
+    for (const match of text.matchAll(protectedPattern)) {
+      plain(text.slice(at,match.index));
+      const value = match[0];
+      // Limit protected name length so that even 320px screens can accommodate it.
+      const isName = /[\p{Script=Katakana}]/u.test(value);
+      const maxName = parent.closest('h1,h2,h3,h4') ? 8 : 12;
+      if (isName && value.length > maxName) {
+        const parts = value.match(/[^・]+・?/gu) || [value];
+        let name = '';
+        for (const part of parts) {
+          if (name && name.length + part.length > maxName) {
+            result.push({text:name,protected:true});
+            name = '';
+          }
+          name += part;
+        }
+        if (name) result.push({text:name,protected:name.length<=maxName});
+      } else result.push({text:value,protected:true});
+      at = match.index + value.length;
+    }
+    plain(text.slice(at));
+    return result;
+  }
+
   function addBreaks() {
     if (active) return;
     active = true;
@@ -54,7 +85,7 @@
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           const p = node.parentElement;
-          if (!p || !japanese.test(node.data) || !p.closest(target) || p.closest(excluded))
+          if (!p || (!japanese.test(node.data) && !Array.from(node.data.matchAll(protectedPattern)).length) || !p.closest(target) || p.closest(excluded))
             return NodeFilter.FILTER_REJECT;
           if (/^(?:nowrap|pre)$/.test(getComputedStyle(p).whiteSpace))
             return NodeFilter.FILTER_REJECT;
@@ -66,17 +97,23 @@
 
     for (const node of nodes) {
       const p = node.parentElement;
-      const chunks = groups(node.data);
-      if (!chunks.length || chunks.join('') !== node.data) continue;
+      const chunks = chunksFor(node.data,p);
+      if (!chunks.length || chunks.map(c=>c.text).join('') !== node.data) continue;
       const fragment = document.createDocumentFragment();
       chunks.forEach((chunk,i) => {
-        if (i > 0 && !/\s$/u.test(chunks[i-1]) && !/^\s/u.test(chunk)) {
+        if (i > 0 && !/\s$/u.test(chunks[i-1].text) && !/^\s/u.test(chunk.text)) {
           const wbr = document.createElement('wbr');
           wbr.dataset.jaBreak = '';
           fragment.append(wbr);
           breaks.push(wbr);
         }
-        fragment.append(document.createTextNode(chunk));
+        if (chunk.protected) {
+          const span = document.createElement('span');
+          span.className = 'ja-nowrap';
+          span.textContent = chunk.text;
+          fragment.append(span);
+          atoms.push(span);
+        } else fragment.append(document.createTextNode(chunk.text));
       });
       p.classList.add('ja-phrase-wrap');
       parents.add(p);
@@ -86,8 +123,9 @@
   function removeBreaks() {
     if (!active) return;
     breaks.forEach(b => b.remove());
+    atoms.forEach(a => a.replaceWith(document.createTextNode(a.textContent)));
     parents.forEach(p => {p.classList.remove('ja-phrase-wrap');p.normalize();});
-    breaks = []; parents = new Set(); active = false;
+    breaks = []; atoms = []; parents = new Set(); active = false;
   }
   const refresh = () => narrow.matches ? addBreaks() : removeBreaks();
   refresh();

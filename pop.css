@@ -544,3 +544,9 @@ main>#contact.contact-brief .en{color:#92513c}
 .contact-brief-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;background:#633caa;color:#fff;border-radius:10px;font:700 15px/1.55 var(--sans);padding:10px 15px;text-decoration:none}
 .contact-brief-link:hover{background:#4e2d92;color:#fff;text-decoration:underline}
 @media(max-width:760px){main>#contact.contact-brief{flex-wrap:wrap;gap:14px 22px;padding:23px 0 25px}.contact-brief-link{font-size:14px;padding:8px 12px}}
+
+/* Bibliographic and journal metadata follow their section identities. */
+#publications .pub>.year{color:#a45c1f}
+#notes .journal-entry>time{color:#395c93}
+#publications .pub>.tag{color:#875525;border-left-color:#d5ab75}
+#notes .journal-entry>.tag{color:#395c93;border-left-color:#9bb9d8}

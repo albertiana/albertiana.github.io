@@ -184,3 +184,9 @@ nav[aria-label="主要メニュー"] .nav-row a:focus-visible{outline:2px solid 
 /* The archive categories and bibliographic descriptors use the same non-interactive marker. */
 .lab-journal-archive .entry>.category,.lab-publications .badge{background:none;color:#695386;border:0;border-left:2px solid #b9a6d5;border-radius:0;padding:0 0 0 7px;line-height:1.4;text-align:left;cursor:default}
 @media(max-width:620px){.lab-journal-archive .entry>.category,.lab-publications .badge{padding:0 0 0 6px}}
+
+/* Match dates and quiet metadata markers to the archive's own title colour. */
+.lab-publications .work time{color:#a45c1f}
+.lab-publications .badge{color:#875525;border-left-color:#d5ab75}
+.lab-journal time{color:#395c93}
+.lab-journal-archive .entry>.category{color:#395c93;border-left-color:#9bb9d8}
