@@ -1,6 +1,6 @@
 /* The pre-commit hook updates the site date for public content changes. */
 (() => {
-  const updated = '2026-12-29';
+  const updated = '2026-12-30';
   const date = new Date(updated + 'T00:00:00+09:00');
   const english = document.documentElement.lang.toLowerCase().startsWith('en');
   const formatted = new Intl.DateTimeFormat(english ? 'en-GB' : 'ja-JP', {
