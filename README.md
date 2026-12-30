@@ -20,3 +20,10 @@ Cloudflare Web Analyticsのみで、Cookieを使わずに閲覧状況を集計�
 
 ## スマートフォンの日本語組版
 日本語のHTMLページでは mobile-wrap.css と mobile-wrap.js を相対パスで読み込みます。Intl.Segmenter を利用し、狭い画面で単語・助詞などの意味のまとまりを優先した折り返しにします。本文やリンクの文字列は変更しません。
+
+## 研究ノートの編集画面
+専用URL: https://okakita-journal-editor.ikko0707.workers.dev/
+
+GitHubで岡北本人のアカウントを認証し、記事のタイトル・本文・図版キャプションを修正できます。公開時は記事本体・研究ノート一覧・検索データ・RSS・関連リンク・最終更新日が一つのGitコミットで更新されます。専用GitHub Appの権限は研究室リポジトリのContentsのみ（Metadataは必須の読み取り）。Cloudflare Workerのシークレットはリポジトリに含めないでください。
+
+PC側でサイトを更新する前には `git fetch origin main` と `git pull --ff-only` でWeb編集のコミットを取り込んでください。研究ノートや関連リンクを追加した場合は `python3 tools/generate_editor_references.py` を実行し、`journal/editor/references.json` もコミットしてください。Worker本体のソースは `tools/journal-editor-worker.mjs` です。
