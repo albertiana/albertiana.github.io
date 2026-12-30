@@ -1,5 +1,5 @@
 /* A quiet common footer for the entire site, aligned to content edges. */
-body .site-footer{display:block;box-sizing:border-box;background:#eeedeb;box-shadow:0 0 0 100vmax #eeedeb;clip-path:inset(0 -100vmax);border:0;border-radius:0;width:100%;max-width:none;margin:0;padding:30px 0 25px;color:#59546a;font:13px/1.65 "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;letter-spacing:.015em;text-align:left}
+body .site-footer{display:block;box-sizing:border-box;background:#eeedeb;box-shadow:0 0 0 100vmax #eeedeb;clip-path:inset(0 -100vmax);border:0;border-radius:0;width:100%;max-width:none;margin:0;padding:22px 0 19px;color:#59546a;font:13px/1.65 "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;letter-spacing:.015em;text-align:left}
 .site-footer-main{display:flex;align-items:center;justify-content:space-between;gap:16px 28px}
 .site-footer-identity{min-width:0}
 body .site-footer .site-footer-brand{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;border:0;color:#272346;line-height:1.45}
@@ -11,10 +11,10 @@ body .site-footer .site-footer-affiliation{margin:4px 0 0;padding:0;font:inherit
 .site-footer-links{display:flex;flex-wrap:wrap;align-items:baseline;flex:none;gap:6px 16px}
 body .site-footer .site-footer-links a{border:0;font:inherit;color:#59546a;text-decoration:underline;text-decoration-color:#bbb6c9;text-underline-offset:5px;white-space:nowrap}
 body .site-footer .site-footer-links a:hover,.site-footer-brand:hover{color:#563497}
-.site-meta{font-size:12px;line-height:1.65;letter-spacing:.015em;color:#59546a;text-align:left;padding:0;margin-top:16px;max-width:100%;overflow-wrap:anywhere}
+.site-meta{font-size:12px;line-height:1.65;letter-spacing:.015em;color:#59546a;text-align:left;padding:0;margin-top:12px;max-width:100%;overflow-wrap:anywhere}
 body .site-footer .site-meta p{margin:0 0 4px;max-width:none;font:inherit;color:inherit;text-align:left;padding:0}
 .site-meta .site-updated[hidden]{display:none}
-@media(max-width:760px){body .site-footer{padding:23px 0 23px}.site-footer-main{flex-direction:column;align-items:flex-start;gap:10px}.site-footer-brand strong{font-size:16px}.site-footer-links{gap:6px 12px}.site-meta{font-size:11px;margin-top:15px}}
+@media(max-width:760px){body .site-footer{padding:17px 0 17px}.site-footer-main{flex-direction:column;align-items:flex-start;gap:10px}.site-footer-brand strong{font-size:16px}.site-footer-links{gap:6px 12px}.site-meta{font-size:11px;margin-top:11px}}
 
 @media(max-width:760px){body .site-footer .site-footer-brand::before{width:28px;height:28px;flex-basis:28px}}
 
