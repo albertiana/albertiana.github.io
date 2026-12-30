@@ -188,3 +188,143 @@
 @media(min-width:621px){
  .lab-journal-archive[data-archive-view="tiles"] .entry>.journal-tile-image{aspect-ratio:16/9}
 }
+
+/* Equal-size reading cards. Photographs use part of the surface; text-only
+   cards use that same area for a larger excerpt. */
+#notes .home-note-excerpt{
+ grid-column:1/-1;margin:0;font:400 13px/1.7 var(--sans);color:var(--soft);
+ text-align:left;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;
+}
+#notes .journal-entry>a{grid-row:2;align-self:start}
+#notes .journal-entry:has(>.journal-tile-image)>a{grid-row:3}
+#notes .journal-entry:not(:has(>.journal-tile-image)){grid-template-rows:auto auto 1fr}
+#notes .journal-entry:has(>.journal-tile-image){grid-template-rows:auto auto auto 1fr}
+#notes .journal-entry:not(:has(>.journal-tile-image))>.home-note-excerpt{grid-row:3;-webkit-line-clamp:6}
+#notes .journal-entry:has(>.journal-tile-image)>.home-note-excerpt{grid-row:4;-webkit-line-clamp:2}
+#notes .journal-entry>.journal-tile-image{height:128px;aspect-ratio:auto}
+#notes .journal-entry>a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#notes .journal-entry{height:295px;align-self:stretch;gap:8px 10px}
+#publications .pub-list{grid-auto-rows:1fr}
+.lab-journal-archive[data-archive-view="tiles"] .entry{
+ height:370px;align-self:stretch;grid-template-rows:auto minmax(0,1fr);
+}
+.lab-journal-archive[data-archive-view="tiles"] .entry:has(>.journal-tile-image){
+ grid-template-rows:auto 132px minmax(0,1fr)
+}
+.lab-journal-archive[data-archive-view="tiles"] .entry>.journal-tile-image{height:132px;aspect-ratio:auto}
+.lab-journal-archive[data-archive-view="tiles"] .entry>.content{min-height:0;overflow:hidden}
+.lab-journal-archive[data-archive-view="tiles"] .entry h2{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden
+}
+.lab-journal-archive[data-archive-view="tiles"] .entry:not(:has(>.journal-tile-image)) p{-webkit-line-clamp:9}
+.lab-journal-archive[data-archive-view="tiles"] .entry:has(>.journal-tile-image) p{-webkit-line-clamp:3}
+
+/* A compact table of contents opens the actual news list; no duplicated
+   publication or event details. The controls only appear on phones. */
+.compact-news-summary,.compact-toggle,.work-expand{display:none}
+.compact-toggle[hidden]{display:none!important}
+.compact-chevron{display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 4px 2px;flex:none}
+[aria-expanded="true"]>.compact-chevron{transform:rotate(225deg);margin-bottom:-3px}
+@media(max-width:760px){
+ .compact-toggle:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px;min-height:38px;
+  color:#633caa;background:#fff8;border:1px solid #d8c9eb;border-radius:10px;padding:8px 12px;
+  font:750 14px/1.4 var(--sans);cursor:pointer;margin:10px 0 17px}
+ #news .compact-toggle:not([hidden]){color:#276c53;border-color:#b4d5c5;margin:9px 0 0}
+ #publications .compact-toggle:not([hidden]){color:#a45c1f;border-color:#e3c69c}
+ #notes .compact-toggle:not([hidden]){color:#395c93;border-color:#b8cfe5}
+ .lab-news.is-compact-section .lab-news-list{display:none}
+ .lab-news.is-compact-section{padding:14px 16px;margin-top:20px}
+ .lab-news.is-compact-section h2{margin-bottom:8px;font-size:18px}
+ .lab-news.is-compact-section .compact-news-summary{display:grid;list-style:none;padding:0;margin:0;gap:5px}
+ .compact-news-summary li{display:grid;grid-template-columns:minmax(0,116px) minmax(0,1fr);gap:5px;align-items:baseline;line-height:1.4}
+ .compact-news-date{color:#276c53;font:700 11px/1.4 var(--sans)}
+ .compact-news-title{font:650 12px/1.4 var(--sans);overflow-wrap:anywhere}
+ #publications.is-compact-section .pub-list>.pub:nth-child(n+3),
+ #notes.is-compact-section .journal-entries>.journal-entry:nth-child(n+3){display:none}
+ #publications .pub-list,#notes .journal-entries{margin-bottom:8px}
+ #publications .pub-list .pub{height:205px;overflow:hidden;grid-template-rows:auto auto minmax(0,1fr)}
+ #publications .pub h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+ #publications .pub p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ #notes .journal-entry{height:210px;grid-template-rows:auto auto auto minmax(0,1fr);gap:3px}
+ #notes .journal-entry:not(:has(>.journal-tile-image)){grid-template-rows:auto auto auto minmax(0,1fr)}
+ #notes .journal-entry:has(>.journal-tile-image){grid-template-rows:auto auto 64px minmax(0,1fr)}
+ #notes .journal-entry>a{grid-area:3/1/4/-1;-webkit-line-clamp:3}
+ #notes .journal-entry:has(>.journal-tile-image)>a{grid-area:4/1/5/-1}
+ #notes .journal-entry>.journal-tile-image{grid-area:3/1/4/-1;height:64px}
+ #notes .journal-entry:not(:has(>.journal-tile-image))>.home-note-excerpt{grid-row:4;font-size:12px;-webkit-line-clamp:3}
+ #notes .journal-entry:has(>.journal-tile-image)>.home-note-excerpt{display:none}
+ .lab-journal-archive[data-archive-view="tiles"] .entry{height:225px;grid-template-rows:auto auto minmax(0,1fr)}
+ .lab-journal-archive[data-archive-view="tiles"] .entry:has(>.journal-tile-image){grid-template-rows:auto auto 68px minmax(0,1fr)}
+ .lab-journal-archive[data-archive-view="tiles"] .entry>.journal-tile-image{height:68px;grid-area:3/1/4/-1}
+ .lab-journal-archive[data-archive-view="tiles"] .entry:has(>.journal-tile-image)>.content{grid-area:4/1/5/-1}
+ .lab-journal-archive[data-archive-view="tiles"] .entry h2{-webkit-line-clamp:3;margin-bottom:5px}
+ .lab-journal-archive[data-archive-view="tiles"] .entry:not(:has(>.journal-tile-image)) p{-webkit-line-clamp:5}
+ .lab-journal-archive[data-archive-view="tiles"] .entry:has(>.journal-tile-image) p{display:none}
+}
+
+/* Publication cards have equal collapsed dimensions in both viewports.
+   A button expands the complete, original bibliographic data and links. */
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded){height:355px;overflow:hidden}
+.lab-publications[data-archive-view="tiles"] .work.can-expand>div{min-height:0;gap:3px}
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) h3,
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .translation,
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .detail{
+ display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:3
+}
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .translation{-webkit-line-clamp:2}
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .badges,
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .refs{display:none}
+.lab-publications[data-archive-view="tiles"] .work.can-expand .work-expand{
+ display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;
+ color:#985322;background:#fff8;border:1px solid #e1c69e;border-radius:8px;
+ padding:5px 8px;font:700 12px/1.4 var(--sans);margin-top:auto;cursor:pointer;flex:none;
+}
+.lab-publications[data-archive-view="tiles"] .work.can-expand.is-expanded{height:auto;min-height:355px}
+.lab-publications[data-archive-view="tiles"] .work.can-expand.is-expanded .work-expand{margin-top:12px}
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded){align-self:start}
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded)>div>*:not(.work-expand){flex-shrink:0}
+@media(max-width:760px){
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded){height:225px}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand.is-expanded{min-height:225px}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .translation,
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .author{display:none}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) h3{-webkit-line-clamp:4}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .detail{-webkit-line-clamp:2}
+}
+@media(max-width:359px){
+ .compact-news-summary li{grid-template-columns:minmax(0,102px) minmax(0,1fr)}
+ #notes .journal-entry{height:190px}
+ #publications .pub-list .pub{height:170px}
+ .lab-journal-archive[data-archive-view="tiles"] .entry{height:210px}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded){height:205px}
+}
+
+/* The disclosure is always visible at the bottom of a collapsed card,
+   even when a long title and translated bibliographic fields use the space. */
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded){position:relative}
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded)>div{
+ overflow:hidden;margin-bottom:44px;min-height:0
+}
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .work-expand{
+ position:absolute;left:20px;right:20px;bottom:19px;margin:0;
+}
+.compact-news-title{text-wrap:pretty}
+@media(max-width:760px){
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .work-expand{
+  left:11px;right:11px;bottom:12px;
+ }
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) h3{-webkit-line-clamp:3}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .detail{-webkit-line-clamp:2}
+}
+/* Size the actual excerpt to the available lines, rather than clipping half
+   a line. The list retains its original two-line preview. */
+.lab-journal-archive[data-archive-view="tiles"] .entry>.content p{
+ -webkit-line-clamp:var(--excerpt-lines,3)
+}
+.lab-journal-archive[data-archive-view="tiles"] .entry:not(:has(>.journal-tile-image))>.content p{
+ -webkit-line-clamp:var(--excerpt-lines,7)
+}
+/* The excerpt occupies the entire remaining grid track before measuring
+   how many complete lines it can hold. */
+.lab-journal-archive[data-archive-view="tiles"] .entry>.content{align-self:stretch}
+#notes .journal-entry,#publications .pub,.lab-journal-archive[data-archive-view="tiles"] .entry{cursor:pointer}
