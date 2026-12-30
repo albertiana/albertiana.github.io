@@ -13,6 +13,8 @@
 .contact-page-visit{font-size:15px;line-height:1.9;margin:0;color:var(--soft)}
 .contact-page-map{margin:0;max-width:100%;width:100%}
 .contact-page-map img{display:block;width:100%;height:auto}
+.contact-page-car{font:14px/1.85 var(--sans);color:var(--soft);margin:14px 0 0;text-align:left;line-break:strict;overflow-wrap:break-word}
+.contact-page-car strong{color:var(--ink);font-weight:700}
 .contact-page-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:15px 0 0;align-items:baseline}
 .contact-page-links a{color:var(--purple);font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 @media(max-width:760px){.contact-page-hero{margin:15px 0 26px;padding:25px 22px;border-radius:25px 22px 26px 20px}.contact-page-hero h1{font-size:clamp(33px,9vw,43px)}.contact-page-hero p{font-size:15px;line-height:1.85;margin-top:12px}.contact-page-grid{grid-template-columns:1fr;padding:0 2px 12px;gap:33px;margin-bottom:20px}.contact-page-grid h2{font-size:clamp(19px,5.5vw,25px);margin-bottom:13px}.contact-page-map{max-width:480px;margin:auto}.contact-page-links{gap:8px 13px}.contact-page-visit{font-size:14px}.contact-page-address{margin-bottom:18px}}
