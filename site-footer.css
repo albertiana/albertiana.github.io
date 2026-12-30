@@ -1,5 +1,5 @@
 /* A quiet common footer for the entire site, aligned to content edges. */
-body .site-footer{display:block;box-sizing:border-box;background:transparent;border:0;border-radius:0;width:100%;max-width:none;margin:0;padding:30px 0 25px;color:#59546a;font:13px/1.65 "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;letter-spacing:.015em;text-align:left}
+body .site-footer{display:block;box-sizing:border-box;background:#eeedeb;box-shadow:0 0 0 100vmax #eeedeb;clip-path:inset(0 -100vmax);border:0;border-radius:0;width:100%;max-width:none;margin:0;padding:30px 0 25px;color:#59546a;font:13px/1.65 "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;letter-spacing:.015em;text-align:left}
 .site-footer-main{display:flex;align-items:center;justify-content:space-between;gap:16px 28px}
 .site-footer-identity{min-width:0}
 body .site-footer .site-footer-brand{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;text-decoration:none;border:0;color:#272346;line-height:1.45}
