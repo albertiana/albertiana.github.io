@@ -328,3 +328,24 @@
    how many complete lines it can hold. */
 .lab-journal-archive[data-archive-view="tiles"] .entry>.content{align-self:stretch}
 #notes .journal-entry,#publications .pub,.lab-journal-archive[data-archive-view="tiles"] .entry{cursor:pointer}
+
+
+/* Keep the original disclosure layout on phones and in the expanded/list views.
+   Desktop collapsed tiles expose their existing PDF link without expansion. */
+.work-quick-actions{display:contents}
+.work-quick-pdf{display:none}
+@media(min-width:761px){
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .work-quick-actions{
+  display:flex;position:absolute;left:20px;right:20px;bottom:19px;gap:8px;align-items:stretch
+ }
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .work-expand{
+  position:static;flex:1;min-width:0;margin:0
+ }
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .work-quick-pdf{
+  display:flex;align-items:center;justify-content:center;gap:4px;flex:none;
+  min-height:36px;padding:5px 12px;border:1px solid #e1c69e;border-radius:8px;
+  background:#f8e8c9;color:#985322;font:700 12px/1.4 var(--sans);text-decoration:none
+ }
+ .lab-publications[data-archive-view="tiles"] .work-quick-pdf:hover{background:#eed7ad}
+ .lab-publications .work-quick-pdf:focus-visible{outline:2px solid #985322;outline-offset:2px}
+}

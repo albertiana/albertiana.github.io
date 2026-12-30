@@ -74,7 +74,25 @@
      button.type='button';button.className='work-expand';
      const label=document.createElement('span'),icon=document.createElement('span');
      icon.setAttribute('aria-hidden','true');icon.className='compact-chevron';
-     button.append(label,icon);content.append(button);
+     button.append(label,icon);
+     const actions=document.createElement('div');
+     actions.className='work-quick-actions';
+     actions.append(button);
+     const pdfs=[...content.querySelectorAll('.refs a[href]')].filter(a=>/\.pdf$/i.test(new URL(a.href,location.href).pathname));
+     const source=pdfs.find(a=>new URL(a.href,location.href).origin===location.origin)||pdfs[0];
+     if(source){
+       const pdf=source.cloneNode(true);
+       pdf.classList.add('work-quick-pdf');
+       pdf.textContent='PDF';
+       pdf.setAttribute('aria-label', 'PDFを開く：'+(content.querySelector('h3')?.textContent.trim()||'著作'));
+       if(new URL(source.href,location.href).origin!==location.origin){
+         const arrow=document.createElement('span');
+         arrow.className='external-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+         pdf.append(' ',arrow);
+       }
+       actions.append(pdf);
+     }
+     content.append(actions);
      const apply=(expanded)=>{
        work.classList.toggle('is-expanded',expanded);
        button.setAttribute('aria-expanded',String(expanded));
