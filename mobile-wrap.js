@@ -3,8 +3,20 @@
    No external service, and ordinary wrapping remains the fallback. */
 (() => {
   'use strict';
-  if (!document.documentElement.lang.toLowerCase().startsWith('ja') ||
-      typeof Intl.Segmenter !== 'function') return;
+  if (!document.documentElement.lang.toLowerCase().startsWith('ja')) return;
+  // Prose is normally wrapped by the browser. Only brief title-like leads
+  // and headings receive extra phrase-level break opportunities.
+  const leadCopy = '.intro-text,.research-intro,.projects-intro,.projects-note,.section-intro,.field-intro,.student-hero p:not(.en),.research-hero p:not(.en):not(.research-lead),.teaching-hero p:not(.en):not(.teaching-lead),.about-intro p,.end-note p,.archive-head p,.lab-publications .intro p:not(.source),.article-top .article-intro';
+  const titleLike = 'h1,h2,h3,h4,h5,h6,.research-lead,.teaching-lead,.student-lead,.essay-subtitle,.about-tagline,.entry-title,.related-title,.work-title';
+  const proseExclude = 'figure,nav,header,footer,.en,.source,.meta,.crumb,.course-meta,.course-question,.photo-credit,.figure-credit,.eyebrow,.grant-source,.student-link,.research-essay-link';
+  for (const el of document.querySelectorAll('main p,main .article-body li,main .article-body blockquote')) {
+    if (el.closest(proseExclude) || el.closest(titleLike)) continue;
+    el.classList.add('prose-copy');
+    const length = Array.from(el.textContent.trim()).length;
+    if (el.matches(leadCopy) || (el.matches('p') && length > 0 && length <= 110))
+      el.classList.add('prose-left');
+  }
+  if (typeof Intl.Segmenter !== 'function') return;
   const narrow = matchMedia('(max-width: 760px)');
   const segmenter = new Intl.Segmenter('ja', {granularity: 'word'});
   const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
@@ -19,7 +31,7 @@
   const verbNext = /^(?:組|組み|込|込み|込む|込ま|合|合わ|合わせ|上げ|直し|出し|継ぎ|続け|返し|取|戻し|換え|加え|つけ|受け|起こし|立て|建て)/u;
   const compoundStart = /(?:ルネサンス|イタリア|ヨーロッパ|近代|古代|西洋|中世|現代|日本|初期近代)$/u;
   const compoundEnd = /^(?:建築|都市|美術|芸術|文化|歴史|建築史|建築論|教会堂|建築家)$/u;
-  const target = 'h1,h2,h3,h4,h5,h6,p,li,figcaption,dd,dt,td,th,blockquote,a,.entry-title,.related-title,.work-title,.site-meta';
+  const target = titleLike;
   const excluded = 'script,style,svg,math,pre,code,textarea,input,button,select,nav,[contenteditable],.keep-tail,.news-nowrap,.news-title-phrase,.ja-nowrap,[lang]:not([lang^="ja"])';
   // Keep short numeric citations, lifespan ranges and name components intact.
   // Long multi-part names can still break at a middle dot.
@@ -81,7 +93,7 @@
     if (active) return;
     active = true;
     const nodes = [];
-    for (const root of document.querySelectorAll('main,.site-meta')) {
+    for (const root of document.querySelectorAll('main')) {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           const p = node.parentElement;

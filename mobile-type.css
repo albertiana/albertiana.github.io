@@ -98,3 +98,32 @@ html:lang(ja) .contact-title-row .bilingual-heading .en{color:#92513c}
 html:lang(ja) main :is(.bilingual-heading,.section-title)>.en{position:relative;top:2px}
 html:lang(ja) main .bilingual-heading:has(>h1)>.en,html:lang(ja) main .section-title>.en{top:4px}
 @media(max-width:760px){html:lang(ja) main .bilingual-heading:has(>h1)>.en,html:lang(ja) main .section-title>.en{top:2px}}
+
+
+/* Reading rhythm: full-length prose may remain justified on desktop, but
+   introductions and short paragraphs should not stretch their glyphs. */
+html:lang(ja) main :is(.intro-text,.research-intro,.projects-intro,.projects-note,.section-intro,.field-intro,.student-hero p:not(.en),.research-hero p:not(.en):not(.research-lead),.teaching-hero p:not(.en):not(.teaching-lead),.about-intro p,.end-note p,.archive-head p,.lab-publications .intro p:not(.source),.article-top .article-intro,p.prose-left){
+  text-align:start!important;
+  text-justify:auto!important;
+  text-align-last:auto!important;
+}
+/* Ordinary prose: keep standard Japanese kinsoku, but do not treat every
+   grammatical phrase or sentence ending as an unbreakable unit. */
+html:lang(ja) main .prose-copy{
+  word-break:normal!important;
+  line-break:strict;
+  overflow-wrap:break-word!important;
+  text-wrap:pretty!important;
+}
+html:lang(ja) main .prose-copy :is(.keep-tail,.ja-nowrap){
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+}
+@media(max-width:760px){
+  html:lang(ja) main p.prose-copy{
+    text-align:start!important;
+    text-justify:auto!important;
+    text-align-last:auto!important;
+  }
+}
