@@ -118,3 +118,11 @@
 
 /* Let the detailed historical plate use the available space on wider screens. */
 @media(min-width:761px){#theme-1 .story-visuals img{max-height:470px}}
+
+@media(min-width:761px) and (max-width:900px){
+  .research-hero,.essay-hero,.story-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .research-hero figure,.essay-hero figure{max-width:510px;margin-inline:auto}
+  .research-hero figure img,.essay-hero figure img{max-height:430px;object-fit:contain}
+  .story-visuals{width:100%;max-width:620px;margin-inline:auto}
+  .story-visuals img{max-height:400px}
+}

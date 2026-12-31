@@ -127,3 +127,9 @@ html:lang(ja) main .prose-copy :is(.keep-tail,.ja-nowrap){
     text-align-last:auto!important;
   }
 }
+
+/* Small, human-selected reading units in headlines, leads and captions. */
+html:lang(ja) main .read-unit{display:inline-block;white-space:nowrap;word-break:normal;line-break:strict;max-width:100%}
+html:lang(ja) main figcaption{line-break:strict;text-wrap:balance}
+html:lang(ja) main :is(.question,.course-question){line-break:strict;text-wrap:balance!important}
+html:lang(ja) main .intro-text{line-break:strict;text-wrap:pretty}

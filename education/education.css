@@ -129,3 +129,12 @@
 .graduate-obelisk figcaption,.graduate-figure-pair figcaption{font-size:12px;line-height:1.65;color:var(--soft);margin-top:8px;text-align:center}
 @media(max-width:760px){.graduate-figure-pair{gap:12px;margin:18px auto 12px}.graduate-figure-pair img{width:100%;height:auto}.graduate-obelisk{margin:17px auto 19px}.graduate-obelisk figcaption,.graduate-figure-pair figcaption{font-size:11px}}
 @media(max-width:540px){.graduate-figure-pair{grid-template-columns:1fr;gap:18px}.graduate-figure-pair img{max-height:440px;width:auto;max-width:100%}}
+
+@media(min-width:761px) and (max-width:900px){
+  .teaching-hero,.teaching-courses{grid-template-columns:minmax(0,1fr);gap:24px}
+  .teaching-hero figure{max-width:550px;margin-inline:auto}
+  .teaching-course>.course-photo{max-width:580px;margin-inline:auto}
+}
+@media(max-width:360px){.teaching-course .course-photo-pair{grid-template-columns:1fr;gap:12px}}
+
+.notre-dame-photo-pair .photo-license a{display:inline-block;white-space:nowrap}
