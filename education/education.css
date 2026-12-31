@@ -118,3 +118,14 @@
 .teaching-jumps a.jump-specialist{background:#fff4dd;color:#985322}.teaching-jumps a.jump-general{background:#ffe2da;color:#92513c}.teaching-jumps a.jump-field{background:#e3eff9;color:#395c93}.teaching-jumps a.jump-graduate{background:#f4edff;color:#633caa}.teaching-jumps a.jump-seminar{background:#e5f4ec;color:#276c53}
 
 .advanced-course details.reading-list summary{cursor:pointer;font:750 16px/1.6 var(--sans);color:#633caa}.advanced-course details.reading-list[open] summary{margin-bottom:8px}
+
+/* Graduate teaching: original pictorial and architectural research materials. */
+.graduate-obelisk{max-width:680px;margin:22px auto 24px;text-align:center}
+.graduate-figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:820px;margin:24px auto 17px;align-items:start}
+.graduate-figure-pair figure{margin:0;min-width:0;text-align:center}
+.graduate-obelisk img,.graduate-figure-pair img{display:block;max-width:100%;height:auto;margin:auto;border-radius:15px 19px 16px 18px}
+.graduate-obelisk img{width:100%}
+.graduate-figure-pair img{width:auto;height:435px;object-fit:contain}
+.graduate-obelisk figcaption,.graduate-figure-pair figcaption{font-size:12px;line-height:1.65;color:var(--soft);margin-top:8px;text-align:center}
+@media(max-width:760px){.graduate-figure-pair{gap:12px;margin:18px auto 12px}.graduate-figure-pair img{width:100%;height:auto}.graduate-obelisk{margin:17px auto 19px}.graduate-obelisk figcaption,.graduate-figure-pair figcaption{font-size:11px}}
+@media(max-width:540px){.graduate-figure-pair{grid-template-columns:1fr;gap:18px}.graduate-figure-pair img{max-height:440px;width:auto;max-width:100%}}
