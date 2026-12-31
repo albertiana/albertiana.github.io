@@ -102,3 +102,16 @@
 /* Keep the research essay lead and main title in natural Japanese phrases at all viewport widths. */
 .essay-hero h1,.essay-hero .essay-subtitle,.essay-body h2{line-break:strict;word-break:normal;overflow-wrap:normal}
 .essay-hero .essay-phrase{white-space:nowrap;display:inline-block;line-break:strict;max-width:100%}
+
+/* On phones, each theme's two related-reading lists expand independently. */
+.related-disclosure > summary{display:none}
+@media(max-width:760px){
+  .related-reading{gap:5px;padding:8px 15px}
+  .related-reading .related-group > h3{display:none}
+  .related-disclosure > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:6px 0;box-sizing:border-box;list-style:none;cursor:pointer;color:var(--theme);font:750 15px/1.5 var(--sans);line-break:strict}
+  .related-disclosure > summary::-webkit-details-marker{display:none}
+  .related-disclosure > summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px;margin-top:-4px}
+  .related-disclosure[open] > summary::after{transform:rotate(225deg);margin-top:4px}
+  .related-disclosure[open] > ul{padding:3px 0 11px}
+  .related-disclosure > summary:focus-visible{outline:2px solid var(--theme);outline-offset:2px;border-radius:5px}
+}
