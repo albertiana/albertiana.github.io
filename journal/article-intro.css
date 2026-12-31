@@ -1,0 +1,31 @@
+/* The article's editable introductory text belongs to its blue title panel. */
+.lab-article .article-top .article-intro {
+  color: #253e57;
+  font-family: var(--sans);
+  font-size: clamp(15px, 1.55vw, 17px);
+  line-height: 1.9;
+  letter-spacing: .025em;
+  text-align: justify;
+  text-justify: inter-character;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  line-break: strict;
+  word-break: auto-phrase;
+  margin: 1.2rem 0 0;
+}
+@media (max-width: 760px) {
+  .lab-article .article-top .article-intro {
+    font-size: 15px;
+    line-height: 1.85;
+    text-align: start;
+    text-justify: auto;
+    letter-spacing: .015em;
+    margin-top: .9rem;
+  }
+}
+
+/* The breadcrumb links use the same blue as journal headings. */
+.lab-article .article-top .crumb a {
+  color: #395c93;
+  border-bottom-color: #93afd0;
+}
