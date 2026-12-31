@@ -133,3 +133,22 @@ html:lang(ja) main .read-unit{display:inline-block;white-space:nowrap;word-break
 html:lang(ja) main figcaption{line-break:strict;text-wrap:balance}
 html:lang(ja) main :is(.question,.course-question){line-break:strict;text-wrap:balance!important}
 html:lang(ja) main .intro-text{line-break:strict;text-wrap:pretty}
+
+/* A compact bilingual wordmark: English above Japanese, aligned at the left.
+   Align the bottom of the glasses with the Japanese name. */
+html:lang(ja) :is(.masthead,.lab-header) .brand{align-items:flex-end}
+html:lang(ja) :is(.masthead,.lab-header) .brand>img{transform:translateY(-4px)}
+html:lang(ja) :is(.masthead,.lab-header) .brand>span{flex-direction:column-reverse;align-items:flex-start;gap:1px}
+html:lang(ja) :is(.masthead,.lab-header) .brand>span>strong,html:lang(ja) :is(.masthead,.lab-header) .brand>span>small{margin:0}
+/* Fit all nine links in one row on iPad mini and other tablets.
+   Phones retain the established two-row arrangement. */
+@media(min-width:700px) and (max-width:1050px){
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"]{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px;max-width:100%;flex:0 0 auto;font-size:13px}
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row{display:contents}
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row a{padding:6px 9px;min-height:32px;flex:none}
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row a.lang-link{padding:6px 8px}
+}
+@media(min-width:700px) and (max-width:900px){
+ html:lang(ja) :is(.masthead,.lab-header){flex-direction:column;align-items:flex-start}
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"]{width:100%;justify-content:space-between}
+}
