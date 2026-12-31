@@ -1,0 +1,49 @@
+/* Return to the existing page contents, not the site-wide home page. */
+#page-toc{scroll-margin-top:20px}
+#page-toc:focus-visible{outline:2px solid var(--page-ink,var(--purple));outline-offset:5px;border-radius:8px}
+.toc-return{
+ position:fixed;
+ z-index:20;
+ right:max(12px,env(safe-area-inset-right));
+ bottom:calc(12px + env(safe-area-inset-bottom,0px));
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ min-width:86px;
+ min-height:44px;
+ padding:8px 13px;
+ border:1px solid var(--page-ink,var(--purple));
+ border-radius:999px;
+ background:var(--paper,#fffefa);
+ color:var(--page-ink,var(--purple));
+ box-shadow:0 2px 8px rgba(39,35,70,.12);
+ font:700 13px/1.4 var(--sans);
+ letter-spacing:0;
+ white-space:nowrap;
+ text-decoration:none;
+}
+.toc-return[hidden]{display:none!important}
+.toc-return-arrow{font-size:18px;line-height:1}
+.toc-return:hover{background:var(--page-ink,var(--purple));color:#fff;text-decoration:none}
+.toc-return:focus-visible{outline:2px solid var(--page-ink,var(--purple));outline-offset:3px}
+html:has(.toc-return:not([hidden])){scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media(min-width:1320px){
+ .toc-return{right:max(14px,calc((100vw - 1080px)/2 - 110px))}
+}
+/* On narrow screens, a vertical edge tab sits in the page/card gutter,
+   rather than putting a horizontal pill over the reading column. */
+@media(max-width:1319px){
+ .toc-return{
+  right:max(3px,env(safe-area-inset-right));
+  flex-direction:column;
+  gap:5px;
+  width:34px;min-width:34px;min-height:82px;
+  padding:8px 4px;
+  font-size:12px;
+ }
+ .toc-return-label{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.04em}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(.toc-return){scroll-behavior:auto}
+}

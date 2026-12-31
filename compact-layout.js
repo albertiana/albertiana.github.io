@@ -1,6 +1,47 @@
 /* Compact mobile homepage sections and expandable full bibliographic records. */
 (() => {
  const phone=matchMedia('(max-width:760px)');
+ // Keep short Japanese words intact in title cards at all viewport widths.
+ // Work on rendered text only: the GitHub editor retains plain title strings.
+ const titleWords=/ノーベル賞|受賞|スピーチ|現代建築|ルネサンス建築|建築史|建築論|[\p{Script=Katakana}ー]{3,}/gu;
+ const titleSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'word'}):null;
+ const partsFor=value=>{
+   const parts=[];
+   const segment=(text,base)=>{
+     if(!titleSegmenter)return;
+     for(const chunk of titleSegmenter.segment(text)){
+       if(chunk.isWordLike&&/[\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}]/u.test(chunk.segment)&&chunk.segment.length>=2&&chunk.segment.length<=8)
+         parts.push({text:chunk.segment,index:base+chunk.index});
+     }
+   };
+   let end=0;
+   for(const m of value.matchAll(titleWords)){
+     segment(value.slice(end,m.index),end);
+     if(m[0].length<=8)parts.push({text:m[0],index:m.index});else segment(m[0],m.index);
+     end=m.index+m[0].length;
+   }
+   segment(value.slice(end),end);
+   return parts;
+ };
+ for(const title of document.querySelectorAll('#notes .journal-entry>a,.lab-journal-archive .entry h2 a,#publications .pub h3 a,.lab-publications .work h3')){
+   const nodes=[],walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+   while(walker.nextNode()){
+     const node=walker.currentNode;
+     if(!node.parentElement.closest('.keep-tail,.ja-nowrap,.title-word'))nodes.push(node);
+   }
+   for(const node of nodes){
+     const matches=partsFor(node.data);
+     if(!matches.length)continue;
+     const fragment=document.createDocumentFragment();let offset=0;
+     for(const m of matches){
+       fragment.append(node.data.slice(offset,m.index));
+       const span=document.createElement('span');span.className='title-word keep-tail';span.textContent=m.text;
+       fragment.append(span);offset=m.index+m.text.length;
+     }
+     fragment.append(node.data.slice(offset));node.replaceWith(fragment);
+   }
+ }
+
  const addToggle=(section, list, options)=>{
    if(!section||!list)return;
    list.id ||= options.id;
@@ -50,19 +91,33 @@
      card.querySelector('a[href]')?.click();
    });
  }
+ // Fit an integral number of lines in the remaining space of home cards.
+ if('ResizeObserver' in window){
+   const adjustHome=card=>{
+     const p=card.querySelector('.home-note-excerpt');
+     if(!p||!card.getClientRects().length)return;
+     const line=parseFloat(getComputedStyle(p).lineHeight)||22;
+     const available=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom)-p.getBoundingClientRect().top;
+     const cap=card.querySelector('.journal-tile-image')?2:(phone.matches?6:8);
+     p.style.setProperty('--home-excerpt-lines',String(Math.max(1,Math.min(cap,Math.floor((available-.5)/line)))));
+   };
+   const observer=new ResizeObserver(entries=>entries.forEach(e=>adjustHome(e.target)));
+   document.querySelectorAll('#notes .journal-entry').forEach(c=>observer.observe(c));
+ }
  if(document.body.classList.contains('lab-journal-archive')){
    const adjust=content=>{
      if(document.body.dataset.archiveView!=='tiles')return;
      const h=content.querySelector('h2'),p=content.querySelector('p');
      if(!h||!p||!content.clientHeight||getComputedStyle(p).display==='none')return;
      const line=parseFloat(getComputedStyle(p).lineHeight)||24;
-     const space=content.clientHeight-h.offsetHeight-parseFloat(getComputedStyle(h).marginBottom||0);
-     const cap=phone.matches?6:10;
+     const card=content.closest('.entry');
+     const space=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom)-p.getBoundingClientRect().top;
+     const cap=card.querySelector('.journal-tile-image')?(phone.matches?3:4):(phone.matches?6:10);
      content.style.setProperty('--excerpt-lines',String(Math.max(1,Math.min(cap,Math.floor((space-2)/line)))));
    };
    if('ResizeObserver' in window){
-     const observer=new ResizeObserver(entries=>entries.forEach(e=>adjust(e.target)));
-     document.querySelectorAll('.entry>.content').forEach(c=>observer.observe(c));
+     const observer=new ResizeObserver(entries=>entries.forEach(e=>adjust(e.target.closest('.content'))));
+     document.querySelectorAll('.entry>.content').forEach(c=>{observer.observe(c);const title=c.querySelector('h2');if(title)observer.observe(title)});
    }
  }
  if(document.body.classList.contains('lab-publications')){
