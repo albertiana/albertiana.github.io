@@ -98,3 +98,7 @@
 .related-group{min-width:0}
 .related-reading a{overflow-wrap:anywhere;text-wrap:pretty;line-break:strict}
 @media(min-width:920px){.related-reading{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}}
+
+/* Keep the research essay lead and main title in natural Japanese phrases at all viewport widths. */
+.essay-hero h1,.essay-hero .essay-subtitle,.essay-body h2{line-break:strict;word-break:normal;overflow-wrap:normal}
+.essay-hero .essay-phrase{white-space:nowrap;display:inline-block;line-break:strict;max-width:100%}
