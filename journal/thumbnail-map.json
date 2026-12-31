@@ -374,5 +374,21 @@
     "height": 454,
     "fit": "cover",
     "alt": "ピエンツァの大聖堂"
+  },
+  "a815444e8586": {
+    "source": "d5b216548edeb4825b35d534.jpg",
+    "thumb": "a815444e8586.jpg",
+    "width": 680,
+    "height": 510,
+    "fit": "cover",
+    "alt": "アル・ウラー旧市街（Wikipedia）"
+  },
+  "e69d7c2d765b": {
+    "source": "10cba1fb6f9d313718b100ce.jpg",
+    "thumb": "e69d7c2d765b.jpg",
+    "width": 680,
+    "height": 454,
+    "fit": "cover",
+    "alt": "サン・ロレンツォ聖堂の新聖具室"
   }
 }
