@@ -113,3 +113,8 @@
 .undergraduate-level .teaching-level-heading .en{color:#276c53}
 .graduate-level .teaching-level-heading h2,
 .graduate-level .teaching-level-heading .en{color:#633caa}
+
+/* Individual course links follow the course colours. */
+.teaching-jumps a.jump-specialist{background:#fff4dd;color:#985322}.teaching-jumps a.jump-general{background:#ffe2da;color:#92513c}.teaching-jumps a.jump-field{background:#e3eff9;color:#395c93}.teaching-jumps a.jump-graduate{background:#f4edff;color:#633caa}.teaching-jumps a.jump-seminar{background:#e5f4ec;color:#276c53}
+
+.advanced-course details.reading-list summary{cursor:pointer;font:750 16px/1.6 var(--sans);color:#633caa}.advanced-course details.reading-list[open] summary{margin-bottom:8px}

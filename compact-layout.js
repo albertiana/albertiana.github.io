@@ -75,6 +75,14 @@
      d.className='compact-news-date';t.className='compact-news-title';
      d.textContent=date.textContent.replace(/（[月火水木金土日]）/g,'').replace(/\s*(刊行|発行)$/,'').replace(/\s*〜\s*/g,'〜').trim();
      t.textContent=title.textContent.replace(/↗/g,'').trim();
+     const when=item.querySelector('.news-when'),room=item.querySelector('.news-room');
+     if(when&&room){
+       const details=document.createElement('small');
+       details.className='compact-news-meta';
+       details.textContent=when.textContent+' ／ '+room.textContent;
+       details.style.cssText='display:block;font-weight:500;font-size:11px;color:#276c53;margin-top:2px';
+       t.append(details);
+     }
      row.append(d,t);summaries.append(row);
    }
    newsList.before(summaries);

@@ -29,3 +29,7 @@
   color: #395c93;
   border-bottom-color: #93afd0;
 }
+
+/* Long bibliographic titles retain the usual design with a slightly smaller size. */
+.lab-article .article-top[data-long-title] h1{font-size:clamp(28px,3.6vw,41px);line-height:1.48;line-break:strict}
+@media(max-width:760px){.lab-article .article-top[data-long-title] h1{font-size:clamp(26px,6.8vw,32px)}}
