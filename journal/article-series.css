@@ -1,0 +1,62 @@
+/* A short reading trail for articles belonging to the same book or series. */
+.lab-article .article-series {
+  margin: -12px 0 32px;
+  padding: 0;
+  font-family: var(--sans);
+  color: #395c93;
+}
+.lab-article .article-series-label {
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 700;
+  letter-spacing: .02em;
+  margin: 0 0 9px;
+}
+.lab-article .article-series-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-article .article-series-list li {margin:0;padding:0}
+.lab-article .article-series-list :is(a,span) {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 15px;
+  border-radius: 9px;
+  background: #e3eff9;
+  color: #395c93;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: .015em;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lab-article .article-series-list a:hover {
+  background: #d4e6f8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lab-article .article-series-list a:focus-visible {
+  outline: 2px solid #395c93;
+  outline-offset: 3px;
+}
+.lab-article .article-series-list [aria-current="page"] {
+  color: #fff;
+  background: #395c93;
+}
+@media(max-width: 760px) {
+  .lab-article .article-series {margin: -4px 0 24px}
+  .lab-article .article-series-label {font-size: 13px}
+  .lab-article .article-series-list {gap: 6px}
+  .lab-article .article-series-list :is(a,span) {
+    min-height: 44px;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}

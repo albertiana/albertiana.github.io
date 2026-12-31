@@ -426,3 +426,34 @@
 /* Some engines include an extra line box when clamping Japanese wbr runs. */
 .lab-journal-archive[data-archive-view="tiles"] .entry>.content p{max-height:calc(var(--excerpt-lines,3) * 1lh);overflow:hidden}
 #notes .home-note-excerpt{max-height:calc(var(--home-excerpt-lines,4) * 1lh);overflow:hidden}
+
+/* Journal cards on narrow screens give the full title first claim on the
+   available space, with the excerpt adapting to the remaining whole lines.
+   The desktop composition, publication cards, and list mode are unchanged. */
+@media(max-width:760px){
+ #notes .journal-entry>a,
+ .lab-journal-archive[data-archive-view="tiles"] .entry h2{
+  -webkit-line-clamp:var(--phone-title-lines,5);
+  max-height:calc(var(--phone-title-lines,5) * 1lh);
+  overflow:hidden
+ }
+}
+/* Add a modest amount of space to the full mobile archive: the much shorter
+   homepage stays at its compact height. */
+@media(max-width:620px){
+ .lab-journal-archive[data-archive-view="tiles"] .entry{height:340px}
+}
+@media(max-width:389px){
+ .lab-journal-archive[data-archive-view="tiles"] .entry{height:360px}
+}
+@media(min-width:430px) and (max-width:620px){
+ .lab-journal-archive[data-archive-view="tiles"] .entry{height:320px}
+}
+@media(min-width:360px) and (max-width:620px){
+ .lab-journal-archive[data-archive-view="tiles"] .entry h2.title-dense{font-size:15px;line-height:1.5}
+ .lab-journal-archive[data-archive-view="tiles"] .entry:has(>.journal-tile-image){grid-template-rows:auto auto var(--phone-photo-height,60px) minmax(0,1fr)}
+ .lab-journal-archive[data-archive-view="tiles"] .entry>.journal-tile-image{height:var(--phone-photo-height,60px)}
+}
+@media(min-width:360px) and (max-width:389px){
+ .lab-journal-archive[data-archive-view="tiles"] .entry{height:385px}
+}

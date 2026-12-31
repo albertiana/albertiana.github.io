@@ -91,29 +91,70 @@
      card.querySelector('a[href]')?.click();
    });
  }
+ // On narrow journal tiles the title comes first. Give it the whole usable
+ // surface if needed, then fill the remaining height with complete excerpt lines.
+ const titleWidths=new WeakMap();
+ const fitPhoneTitle=(card,title)=>{
+   if(!phone.matches){
+     title.style.removeProperty('--phone-title-lines');
+     title.classList.remove('title-dense');
+     card.style.removeProperty('--phone-photo-height');
+     titleWidths.delete(card);
+     return;
+   }
+   const width=card.getBoundingClientRect().width;
+   if(titleWidths.get(card)!==width){
+     title.classList.remove('title-dense');
+     card.style.removeProperty('--phone-photo-height');
+     titleWidths.set(card,width);
+   }
+   const fit=()=>{
+     const style=getComputedStyle(title),line=parseFloat(style.lineHeight)||24;
+     const bottom=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom);
+     const gap=card.matches('.entry')?parseFloat(style.marginBottom)||0:parseFloat(getComputedStyle(card).rowGap)||0;
+     const available=bottom-title.getBoundingClientRect().top-gap;
+     const rows=Math.max(1,Math.floor((available-2)/line));
+     title.style.setProperty('--phone-title-lines',String(rows));
+   };
+   fit();
+   // Only the exceptionally long entries in a paired archive use a slightly
+   // tighter title and, when necessary, a little less photographic height.
+   if(card.matches('.entry')&&width<205&&title.scrollHeight>title.clientHeight+2){
+     if(!title.classList.contains('title-dense')){
+       title.classList.add('title-dense');
+       fit();
+     }
+     if(card.querySelector('.journal-tile-image')&&title.scrollHeight>title.clientHeight+2){
+       card.style.setProperty('--phone-photo-height','44px');
+       fit();
+     }
+   }
+ };
  // Fit an integral number of lines in the remaining space of home cards.
  if('ResizeObserver' in window){
    const adjustHome=card=>{
-     const p=card.querySelector('.home-note-excerpt');
-     if(!p||!card.getClientRects().length)return;
+     const p=card.querySelector('.home-note-excerpt'),title=card.querySelector(':scope > a');
+     if(!p||!title||!card.getClientRects().length)return;
+     fitPhoneTitle(card,title);
      const line=parseFloat(getComputedStyle(p).lineHeight)||22;
      const available=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom)-p.getBoundingClientRect().top;
      const cap=card.querySelector('.journal-tile-image')?2:(phone.matches?6:8);
-     p.style.setProperty('--home-excerpt-lines',String(Math.max(1,Math.min(cap,Math.floor((available-.5)/line)))));
+     p.style.setProperty('--home-excerpt-lines',String(Math.max(phone.matches?0:1,Math.min(cap,Math.floor((available-.5)/line)))));
    };
    const observer=new ResizeObserver(entries=>entries.forEach(e=>adjustHome(e.target)));
-   document.querySelectorAll('#notes .journal-entry').forEach(c=>observer.observe(c));
+   document.querySelectorAll('#notes .journal-entry').forEach(c=>{observer.observe(c)});
  }
  if(document.body.classList.contains('lab-journal-archive')){
    const adjust=content=>{
      if(document.body.dataset.archiveView!=='tiles')return;
      const h=content.querySelector('h2'),p=content.querySelector('p');
      if(!h||!p||!content.clientHeight||getComputedStyle(p).display==='none')return;
-     const line=parseFloat(getComputedStyle(p).lineHeight)||24;
      const card=content.closest('.entry');
+     fitPhoneTitle(card,h);
+     const line=parseFloat(getComputedStyle(p).lineHeight)||24;
      const space=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom)-p.getBoundingClientRect().top;
-     const cap=card.querySelector('.journal-tile-image')?(phone.matches?3:4):(phone.matches?6:10);
-     content.style.setProperty('--excerpt-lines',String(Math.max(1,Math.min(cap,Math.floor((space-2)/line)))));
+     const cap=card.querySelector('.journal-tile-image')?(phone.matches?5:4):(phone.matches?9:10);
+     content.style.setProperty('--excerpt-lines',String(Math.max(phone.matches?0:1,Math.min(cap,Math.floor((space-2)/line)))));
    };
    if('ResizeObserver' in window){
      const observer=new ResizeObserver(entries=>entries.forEach(e=>adjust(e.target.closest('.content'))));

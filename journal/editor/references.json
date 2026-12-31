@@ -3,19 +3,22 @@
     "index.html",
     "journal/articles/889395f204a0.html",
     "journal/articles/e69d7c2d765b.html",
-    "journal/index.html"
+    "journal/index.html",
+    "research/index.html"
   ],
   "889395f204a0": [
     "index.html",
     "journal/articles/a815444e8586.html",
     "journal/articles/a99a5c9d60ff.html",
-    "journal/index.html"
+    "journal/index.html",
+    "research/index.html"
   ],
   "a99a5c9d60ff": [
     "index.html",
     "journal/articles/889395f204a0.html",
     "journal/articles/feef1c03b0f4.html",
-    "journal/index.html"
+    "journal/index.html",
+    "research/index.html"
   ],
   "feef1c03b0f4": [
     "index.html",
@@ -76,18 +79,30 @@
     "journal/index.html"
   ],
   "c3d41f5d617b": [
+    "journal/articles/067b1620fca7.html",
     "journal/articles/202227f598f9.html",
+    "journal/articles/a96007250c66.html",
     "journal/articles/b5f6a4dd4c29.html",
+    "journal/articles/cf27c9ebc98d.html",
     "journal/articles/d85db376671b.html",
+    "journal/articles/fc1868821523.html",
     "journal/index.html"
   ],
   "b5f6a4dd4c29": [
+    "journal/articles/067b1620fca7.html",
+    "journal/articles/202227f598f9.html",
+    "journal/articles/a96007250c66.html",
     "journal/articles/c3d41f5d617b.html",
+    "journal/articles/cf27c9ebc98d.html",
     "journal/articles/fc1868821523.html",
     "journal/index.html"
   ],
   "fc1868821523": [
+    "journal/articles/067b1620fca7.html",
+    "journal/articles/202227f598f9.html",
+    "journal/articles/a96007250c66.html",
     "journal/articles/b5f6a4dd4c29.html",
+    "journal/articles/c3d41f5d617b.html",
     "journal/articles/cf27c9ebc98d.html",
     "journal/articles/ec03ba24ccfb.html",
     "journal/index.html"
@@ -95,18 +110,30 @@
   "cf27c9ebc98d": [
     "journal/articles/0446d1db5370.html",
     "journal/articles/067b1620fca7.html",
+    "journal/articles/202227f598f9.html",
+    "journal/articles/a96007250c66.html",
+    "journal/articles/b5f6a4dd4c29.html",
+    "journal/articles/c3d41f5d617b.html",
     "journal/articles/fc1868821523.html",
     "journal/index.html"
   ],
   "067b1620fca7": [
+    "journal/articles/202227f598f9.html",
     "journal/articles/a96007250c66.html",
+    "journal/articles/b5f6a4dd4c29.html",
+    "journal/articles/c3d41f5d617b.html",
     "journal/articles/cf27c9ebc98d.html",
+    "journal/articles/fc1868821523.html",
     "journal/index.html"
   ],
   "a96007250c66": [
     "journal/articles/067b1620fca7.html",
     "journal/articles/202227f598f9.html",
     "journal/articles/53bdb2ebc4f5.html",
+    "journal/articles/b5f6a4dd4c29.html",
+    "journal/articles/c3d41f5d617b.html",
+    "journal/articles/cf27c9ebc98d.html",
+    "journal/articles/fc1868821523.html",
     "journal/index.html"
   ],
   "53bdb2ebc4f5": [
@@ -134,12 +161,16 @@
   ],
   "202227f598f9": [
     "journal/articles/034f72d870ad.html",
+    "journal/articles/067b1620fca7.html",
     "journal/articles/62f52f3f3fa4.html",
     "journal/articles/8072f089e9d6.html",
     "journal/articles/85941daa18da.html",
     "journal/articles/a96007250c66.html",
+    "journal/articles/b5f6a4dd4c29.html",
     "journal/articles/c3d41f5d617b.html",
+    "journal/articles/cf27c9ebc98d.html",
     "journal/articles/f5459fa83864.html",
+    "journal/articles/fc1868821523.html",
     "journal/index.html"
   ],
   "034f72d870ad": [
