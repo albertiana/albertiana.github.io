@@ -4,7 +4,6 @@
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
  margin:0 0 25px;padding:0;list-style:none;
 }
-#notes .journal-entries{grid-template-columns:repeat(2,minmax(0,1fr))}
 #publications .pub,#notes .journal-entry{
  display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto 1fr;
  gap:12px 10px;align-items:start;align-content:start;
@@ -21,7 +20,7 @@
 #publications .pub:focus-within,#notes .journal-entry:focus-within{outline:2px solid currentColor;outline-offset:3px}
 #publications .pub h3 a:focus-visible,#notes .journal-entry>a:focus-visible{outline:none}
 #publications .pub h3 a:hover,#notes .journal-entry>a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:950px){#publications .pub-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px){#publications .pub-list,#notes .journal-entries{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
  #publications .pub-list,#notes .journal-entries{grid-template-columns:minmax(0,1fr);gap:11px}
  #publications .pub,#notes .journal-entry{padding:15px 17px;gap:7px 10px;border-radius:13px}
