@@ -2,3 +2,13 @@
 
 /* Prevent long bibliographic titles from widening the phone grid. */
 @media(max-width:480px){.lab-publications .work{grid-template-columns:minmax(0,1fr)}.lab-publications .work>div{min-width:0}.lab-publications .work h3,.lab-publications .work .translation{overflow-wrap:anywhere;word-break:normal}}
+
+/* Keep each source or download link intact, with its own visible action. */
+.lab-publications .intro .publication-source-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 12px;margin:16px 0 0}
+.lab-publications .intro .publication-source-actions .publication-source-action{display:inline-flex;align-items:center;justify-content:space-between;gap:9px;min-height:44px;max-width:100%;padding:10px 14px;border:1px solid #d9b783;border-radius:13px 16px 13px 16px;background:#ffebc7;color:#814519;font:700 13px/1.5 var(--sans);white-space:nowrap;text-decoration:none}
+.lab-publications .intro .publication-source-action:hover{background:#ffe1a7;text-decoration:underline;text-underline-offset:3px}
+.lab-publications .intro .publication-source-action:focus-visible{outline:2px solid #985322;outline-offset:3px}
+.publication-source-action span{flex:none;font-size:15px;line-height:1}
+.publication-download{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.publication-download .pdf-date{font:500 12px/1.5 var(--sans);white-space:nowrap;color:var(--soft)}
+@media(max-width:380px){.lab-publications .intro .publication-source-actions .publication-source-action{padding:10px 12px;font-size:12px}}

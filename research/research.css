@@ -126,3 +126,19 @@
   .story-visuals{width:100%;max-width:620px;margin-inline:auto}
   .story-visuals img{max-height:400px}
 }
+
+/* Further reading and the compact table of contents in the research essay. */
+.research-hero .research-essay-link .research-action{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;max-width:100%;min-height:44px;padding:10px 16px;border:1px solid #c5afe9;border-radius:13px 16px 13px 16px;background:#e6d8ff;color:#563497;font:700 14px/1.5 var(--sans);text-decoration:none;white-space:nowrap}
+.research-hero .research-essay-link .research-action:hover{background:#d9c4fa;text-decoration:underline;text-underline-offset:3px}
+.research-action span{flex:none;font-size:16px}
+.research-action:focus-visible,.essay-toc summary:focus-visible,.essay-toc a:focus-visible{outline:2px solid #633caa;outline-offset:3px}
+.essay-toc{max-width:820px;margin:0 auto 32px;background:#f4edff;border-radius:18px 24px 17px 23px;color:#563497;overflow-wrap:break-word}
+.essay-toc summary{padding:13px 20px;cursor:pointer;font:700 16px/1.5 var(--sans);color:#563497;border-radius:inherit}
+.essay-toc[open] summary{padding-bottom:8px}
+.essay-toc nav{padding:0 20px 17px}
+.essay-toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px;margin:0;padding-left:24px;font:600 14px/1.65 var(--sans)}
+.essay-toc li{padding:3px 0}
+.essay-toc a{color:#563497;text-decoration:underline;text-underline-offset:4px}
+.essay-body h2[id]{scroll-margin-top:20px}
+@media(max-width:760px){.essay-toc{margin-bottom:24px}.essay-toc ol{grid-template-columns:1fr;gap:3px}.essay-toc a{display:inline-block;min-height:36px;padding:7px 0}.essay-toc nav{padding-bottom:12px}}
+@media(max-width:380px){.research-hero .research-essay-link .research-action{font-size:13px;padding:10px 12px;gap:7px}}

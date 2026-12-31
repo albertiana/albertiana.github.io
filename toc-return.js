@@ -27,6 +27,7 @@
  }
  // Native fragment links preserve history and keyboard navigation.
  control.addEventListener('click',()=>{
+  if(toc.tagName==="DETAILS")toc.open=true;
   toc.focus({preventScroll:true});
  });
  schedule();
