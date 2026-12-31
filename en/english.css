@@ -3,3 +3,6 @@
 
 /* The English profile uses the same palette as the Japanese site. */
 .hero{background:#f4edff}.themes article:nth-child(1){background:#fff4dd}.themes article:nth-child(2){background:#e5f4ec}.themes article:nth-child(3){background:#f4edff}.themes article:nth-child(4){background:#ffe2da}.themes article:nth-child(5){background:#e3eff9;grid-column:1/-1}.themes article:nth-child(5) p{max-width:780px}.publications{background:#fff4dd}.bio{background:#e5f4ec}.contact{background:#ffe2da}.contact h2{color:#92513c}
+
+/* Contact controls and link spacing for the English profile. */
+.en-email-widget{margin:16px 0}.en-email-button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:14px;padding:10px 17px;background:#92513c;color:white;cursor:pointer}.en-email-button:hover{background:#773f2e}.en-email-button:focus-visible{outline:2px solid #92513c;outline-offset:3px}.en-email-panel:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0}.en-email-panel a{color:#773f2e;overflow-wrap:anywhere}.en-email-copy{padding:7px 12px}.en-email-panel [data-email-status]{font-size:13px}.publication-links{display:flex;flex-wrap:wrap;gap:10px 22px}.grant-list .external-arrow{display:inline;white-space:nowrap}.grant-list a .external-arrow{font-size:inherit;color:inherit}
