@@ -80,3 +80,6 @@
  .about-heading .about-tagline{margin-bottom:8px}
  .about-portrait{justify-self:center;margin:0;width:112px}
 }
+
+/* Match the English faculty name to the greeting panel's accent. */
+.about-faculty-heading .faculty-name-en{color:#92513c}

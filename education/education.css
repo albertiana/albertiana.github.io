@@ -107,3 +107,9 @@
     text-wrap:pretty;
   }
 }
+
+/* Match heading translations to the corresponding level and jump-link colour. */
+.undergraduate-level .teaching-level-heading h2,
+.undergraduate-level .teaching-level-heading .en{color:#276c53}
+.graduate-level .teaching-level-heading h2,
+.graduate-level .teaching-level-heading .en{color:#633caa}

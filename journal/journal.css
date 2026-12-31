@@ -5,3 +5,11 @@
 /* The editor is accessible only after the owner signs in to GitHub. */
 .journal-admin-edit{display:inline-block;margin-left:1em;color:#667b99;font:600 12px/1.6 var(--sans);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:480px){.journal-admin-edit{margin-left:0;margin-top:10px;display:block;width:max-content}}
+
+
+/* A route from each reading note back to the laboratory's research. */
+.article-research-route{margin:2.2rem 0 0;padding:1.1rem 1.5rem;background:#f1eafa;border-radius:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem}
+.article-research-label{font:600 13px/1.65 var(--sans);color:#65409a}
+.article-research-route a{color:#543184;font:600 15px/1.8 var(--sans);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.article-research-route a:focus-visible{outline:2px solid #65409a;outline-offset:4px}
+@media(max-width:620px){.article-research-route{margin-top:1.6rem;padding:.9rem 1.1rem;gap:.25rem .75rem}.article-research-route a{font-size:14px}}

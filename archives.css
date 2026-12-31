@@ -190,3 +190,32 @@ nav[aria-label="主要メニュー"] .nav-row a:focus-visible{outline:2px solid 
 .lab-publications .badge{color:#875525;border-left-color:#d5ab75}
 .lab-journal time{color:#395c93}
 .lab-journal-archive .entry>.category{color:#395c93;border-left-color:#9bb9d8}
+
+/* The selected navigation item keeps the page's own colour, including the
+   parent section when reading an individual note or research essay. */
+.lab-about,.lab-contact{--page-ink:#92513c}
+.lab-research{--page-ink:#633caa}
+.lab-publications,.lab-students{--page-ink:#985322}
+.lab-journal{--page-ink:#395c93}
+.lab-education{--page-ink:#276c53}
+body nav[aria-label="主要メニュー"] .nav-row a[href].active,
+body nav[aria-label="主要メニュー"] .nav-row a[aria-current="page"].active{
+  background:var(--page-ink,var(--purple));color:#fff
+}
+body nav[aria-label="主要メニュー"] .nav-row a.active:focus-visible{
+  outline-color:var(--page-ink,var(--purple))
+}
+/* Heading translations and archive selection controls follow the archive's colour. */
+.lab-publications .intro .en,
+.lab-publications .intro .source a{color:var(--page-ink)}
+.lab-journal-archive .archive-head .en,
+.lab-journal-archive .archive-head .textlink,
+.lab-journal-archive .reset,
+.lab-journal .article-top .en,
+.lab-journal .article-bottom .en{color:var(--page-ink)}
+.lab-publications .tabs button[aria-pressed=true]{
+  background:var(--page-ink);border-color:var(--page-ink);color:#fff
+}
+.lab-publications .tabs button:hover,.lab-publications #clear:hover{
+  border-color:var(--page-ink)
+}

@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>研究ノート編集 | 岡北研究室</title>
 <link rel="icon" href="https://albertiana.github.io/okakita-icon.png">
-<link rel="stylesheet" href="https://albertiana.github.io/journal/journal.css"><link rel="stylesheet" href="https://albertiana.github.io/archives.css?v=20261230theme">
+<link rel="stylesheet" href="https://albertiana.github.io/journal/journal.css?v=20261231palette"><link rel="stylesheet" href="https://albertiana.github.io/archives.css?v=20261231palette">
 <link rel="stylesheet" href="https://albertiana.github.io/mobile-type.css?v=20261229optical">
 <link rel="stylesheet" href="/assets/editor.css">
 <script defer src="/assets/editor.js"></script>
@@ -21,6 +21,13 @@
 <h2>文章をその場で修正できます。</h2>
 <p>記事を選び、青い点線で囲まれた文字をタップして修正してください。プレビューを確認してから保存・公開できます。</p>
 <label class="article-select">編集する記事<select id="article-select"></select></label><div class="editor-meta"><span id="status" role="status" aria-live="polite">記事を読み込んでいます…</span><span class="draft-tag">GitHub本人認証済み</span></div>
+<section class="intro-editor" id="intro-editor" hidden aria-label="一覧用の紹介文">
+<label for="article-intro">一覧用の紹介文（任意）</label>
+<p>研究ノート一覧とトップページに掲載する短い紹介文です。記事本文には追加されません。空欄の場合は本文の冒頭から自動で抜粋します。</p>
+<textarea id="article-intro" rows="4" maxlength="300" placeholder="記事の読みどころを2〜3文で"></textarea>
+<div class="intro-count"><span id="intro-count">0 / 300文字</span></div>
+<div class="intro-preview" hidden id="intro-preview"><small>一覧での紹介文</small><p id="intro-preview-text"></p></div>
+</section>
 </div>
 <section id="article" class="article-wrap" aria-label="編集対象の記事" aria-busy="true"></section>
 <div class="editor-bottom">

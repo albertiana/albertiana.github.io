@@ -164,3 +164,8 @@
 .seminar-photos figure{width:100%;max-width:none}
 @media(min-width:601px) and (max-width:850px){.seminar-photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}}
 @media(max-width:600px){.seminar-photos{gap:20px}}
+
+/* The seminar's yellow entrance and lavender research sections retain
+   their distinct tones, with matching bilingual labels. */
+.student-hero h1,.student-hero .en{color:var(--s-yellow-ink)}
+#themes h2,#themes .en,.past-section h2,.past-section .en{color:var(--s-lav-ink)}

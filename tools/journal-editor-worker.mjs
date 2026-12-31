@@ -37,7 +37,7 @@ function article(source,patches=null,marked=false){
    const content=patch?esc(patch.after):raw;
    return marked?'<span class="editable-segment" data-edit-index="'+i+'">'+content+'</span>':content;
  }
- const rewrittenTop=m[2].replace(tm[0],"<h1>"+segment(tm[1])+"</h1>");
+ const rewrittenTop=m[2].replace(tm[0],()=>"<h1>"+segment(tm[1])+"</h1>");
  const stack=[], voids=new Set(["img","br","hr","wbr","input","source","area","meta","link","col"]), eligible=new Set(["p","li","h2","h3","h4","blockquote","figcaption"]);
  const rx=/<!--[\s\S]*?-->|<(?:[^"'<>]|"[^"]*"|'[^']*')*>|[^<]+|</g;
  const newBody=m[4].replace(rx,t=>{
@@ -60,13 +60,19 @@ function replaceNotesLinks(source,id,oldTitle,title){
 }
 const paragraphs=body=>[...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m=>plain(m[1])).filter(Boolean);
 const summarize=(body,n)=>{const p=paragraphs(body).join("　");const chars=Array.from(p);return chars.length>n?chars.slice(0,n).join("")+"…":p};
-function updateCardExcerpt(snippet,body){return snippet.replace(/(<p(?: class="home-note-excerpt")?>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+esc(summarize(body,500))+b)}
+const introOf=source=>unescape(source.match(/<meta name="journal-intro" content="([^"]*)"\s*\/?>/)?.[1]||"");
+function setIntro(source,intro){
+ const tag=intro?'<meta name="journal-intro" content="'+attr(intro)+'">':'';
+ const rx=/<meta name="journal-intro" content="[^"]*"\s*\/?>/;
+ return rx.test(source)?source.replace(rx,()=>tag):tag?source.replace("</head>",()=>tag+"\n</head>"):source;
+}
+function updateCardExcerpt(snippet,body,intro=""){return snippet.replace(/(<p(?: class="home-note-excerpt")?>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+esc(intro||summarize(body,500))+b)}
 function updateArchive(source,id,info,excerpt,oldExcerpt){
  const re=new RegExp('<li\\b[^>]*data-id="'+id+'"[\\s\\S]*?<\\/li>');
  const m=source.match(re);if(!m)throw Error("研究ノート一覧に記事がありません");
  let x=m[0].replace(/data-title="[^"]*"/,()=> 'data-title="'+attr(info.title)+'"').replace(/data-excerpt="[^"]*"/,()=> 'data-excerpt="'+attr(excerpt)+'"');
  x=replaceNotesLinks(x,id,info.oldTitle,info.title);
- if(info.body!==info.oldBody)x=updateCardExcerpt(x,info.body);
+ if(info.body!==info.oldBody||info.intro!==info.oldIntro)x=updateCardExcerpt(x,info.body,info.intro);
  return source.replace(m[0],()=>x);
 }
 function updateRSS(source,id,title,excerpt){
@@ -75,25 +81,34 @@ function updateRSS(source,id,title,excerpt){
  let s=m[0].replace(/<title>[\s\S]*?<\/title>/,()=>"<title>"+esc(title)+"</title>").replace(/<description>[\s\S]*?<\/description>/,()=>"<description>"+esc(excerpt)+"</description>");
  return source.replace(m[0],()=>s);
 }
-function updateHome(source,id,info){return source.replace(/<li class="journal-entry">[\s\S]*?<\/li>/g,m=>m.includes(id+".html")?updateCardExcerpt(replaceNotesLinks(m,id,info.oldTitle,info.title),info.body):m)}
+function updateHome(source,id,info){return source.replace(/<li class="journal-entry">[\s\S]*?<\/li>/g,m=>{
+ if(!m.includes(id+".html"))return m;
+ const linked=replaceNotesLinks(m,id,info.oldTitle,info.title);
+ return info.body!==info.oldBody||info.intro!==info.oldIntro?updateCardExcerpt(linked,info.body,info.intro):linked;
+})}
 function validateChanges(changes){
- if(!Array.isArray(changes)||!changes.length||changes.length>1000)throw Error("修正がありません");
+ if(!Array.isArray(changes)||changes.length>1000)throw Error("修正内容を確認してください");
  const indices=new Set();let size=0;
  for(const p of changes){if(!Number.isInteger(p.index)||p.index<0||indices.has(p.index)||typeof p.before!=="string"||typeof p.after!=="string"||p.after.length>30000||!p.after.trim()||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(p.after))throw Error("修正内容を確認してください");indices.add(p.index);size+=p.after.length}
  if(size>200000)throw Error("一度に変更できる文章量を超えています");
 }
 async function publish(token,payload){
- const {id,base,changes}=payload;if(!validId(id)||!(/^[0-9a-f]{40}$/.test(base||"")))throw Error("記事を確認できません");validateChanges(changes);
+ const {id,base,changes,intro:patchIntro}=payload;if(!validId(id)||!(/^[0-9a-f]{40}$/.test(base||"")))throw Error("記事を確認できません");validateChanges(changes);
+ if(patchIntro!==undefined&&(!patchIntro||typeof patchIntro.before!=="string"||typeof patchIntro.after!=="string"||Array.from(patchIntro.after).length>300||/[\u0000-\u001f]/.test(patchIntro.after)))throw Error("紹介文は300文字以内で入力してください");
+ if(!changes.length&&(!patchIntro||patchIntro.before===patchIntro.after))throw Error("修正がありません");
  const current=await head(token);if(current!==base)throw Error("サイトが更新されました。下書きを保存し、最新の記事を読み込み直してください");
  const path="journal/articles/"+id+".html", paths=[path,"journal/index.html","journal/catalog.json","journal/search-index.json","journal/feed.xml","site-footer.js","journal/editor/references.json"];
  const texts=await Promise.all(paths.map(p=>file(token,p,base)));const files=Object.fromEntries(paths.map((p,i)=>[p,texts[i]]));
  const info=article(files[path],changes);
+ info.oldIntro=introOf(files[path]);info.intro=info.oldIntro;
+ if(patchIntro){if(patchIntro.before!==info.oldIntro)throw Error("紹介文が更新されています。読み込み直してください");info.intro=patchIntro.after.trim();}
+ if(info.intro!==info.oldIntro)info.source=setIntro(info.source,info.intro);
  const catalog=JSON.parse(files["journal/catalog.json"]);const rec=catalog.find(x=>x.id===id);if(!rec)throw Error("記事が登録されていません");
  const entry=files["journal/index.html"].match(new RegExp('<li\\b[^>]*data-id="'+id+'"[^>]*>'))?.[0];
  if(!entry)throw Error("記事一覧を確認できません");
  const oldExcerpt=unescape(entry.match(/data-excerpt="([^"]*)"/)?.[1]||"");
  const oldFirst=paragraphs(info.oldBody)[0],newFirst=paragraphs(info.body)[0];
- const excerpt=oldFirst===newFirst?oldExcerpt:Array.from(newFirst||"").slice(0,180).join("")+(Array.from(newFirst||"").length>180?"…":"");
+ const excerpt=info.intro||(info.oldIntro!==info.intro||oldFirst!==newFirst?summarize(info.body,180):oldExcerpt);
  const updates={};
  updates[path]=updateMeta(info.source,info.title,info.oldTitle,excerpt,oldExcerpt);
  updates["journal/index.html"]=updateArchive(files["journal/index.html"],id,info,excerpt,oldExcerpt);
@@ -148,7 +163,7 @@ export default {async fetch(req,env){
   }
   await user(session.token);
   if(url.pathname==="/api/catalog"&&req.method==="GET"){const base=await head(session.token);return json(JSON.parse(await file(session.token,"journal/catalog.json",base)))}
-  if(url.pathname==="/api/article"&&req.method==="GET"){const id=url.searchParams.get("id");if(!validId(id))return json({error:"記事が見つかりません"},404);const base=await head(session.token);const info=article(await file(session.token,"journal/articles/"+id+".html",base),null,true);return json({base,markup:info.markup,original:info.original})}
+  if(url.pathname==="/api/article"&&req.method==="GET"){const id=url.searchParams.get("id");if(!validId(id))return json({error:"記事が見つかりません"},404);const base=await head(session.token);const info=article(await file(session.token,"journal/articles/"+id+".html",base),null,true);return json({base,markup:info.markup,original:info.original,intro:introOf(info.source),autoIntro:summarize(info.body,180)})}
   if(url.pathname==="/api/publish"&&req.method==="POST"){
    if(req.headers.get("Origin")!==ORIGIN||!req.headers.get("Content-Type")?.startsWith("application/json"))return json({error:"保存元を確認できません"},403);
    const body=await req.text();if(body.length>450000)return json({error:"修正内容が大きすぎます"},400);
@@ -157,4 +172,4 @@ export default {async fetch(req,env){
   return json({error:"Not found"},404);
  }catch(e){return json({error:e.message||"処理に失敗しました"},400)}
 }};
-export {article,updateMeta,updateArchive,updateRSS,updateHome,replaceNotesLinks,validateChanges,publish};
+export {article,updateMeta,updateArchive,updateRSS,updateHome,replaceNotesLinks,validateChanges,publish,introOf,setIntro};

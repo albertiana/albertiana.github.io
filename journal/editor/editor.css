@@ -12,3 +12,12 @@
 @media(max-width:650px){.editor-bar{display:block;padding:10px 12px}.editor-brand{margin-bottom:7px}.editor-brand img{height:30px;width:30px}.editor-toolbar{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:6px}.editor-page button{min-height:44px;padding:8px 6px;font-size:12px}.editor-main{padding:16px 15px 30px}.editor-info{padding:16px 16px;border-radius:15px}.editor-info h2{font-size:19px}.editor-info p{font-size:13px}.editor-page .article-wrap{padding-top:24px}.editor-page .article-top h1{font-size:31px;line-height:1.45}.editor-page .article-body{font-size:15px;line-height:1.9}.editor-meta{gap:6px}.draft-tag{font-size:10px}}
 
 .article-select{display:block;font-weight:700;font-size:13px;margin-top:14px}.article-select select{display:block;width:100%;margin-top:4px;border:1px solid #b8cce5;border-radius:8px;padding:10px;color:#253b61;background:#fff;font-size:16px}.editor-bottom form{margin:0}@media(max-width:650px){.editor-toolbar{grid-template-columns:1fr 1.2fr 1.2fr 1.35fr}.editor-toolbar button{font-size:11px;padding:5px 3px}}
+
+/* Optional publicly displayed list introduction, independent of article body. */
+.intro-editor{margin-top:18px;padding:16px 18px;border:1px solid #bfd1e7;border-radius:12px;background:#fff9}
+.intro-editor[hidden],.intro-editor [hidden]{display:none!important}
+.intro-editor label{display:block;font-weight:700;font-size:14px;color:#294c7a}
+.intro-editor textarea{display:block;width:100%;min-height:92px;padding:10px 12px;border:1px solid #a7bdd8;border-radius:8px;resize:vertical;font:16px/1.75 var(--sans);color:#263b59;background:white}
+.intro-count{text-align:right;font-size:12px;color:#556d90;margin-top:4px}
+.intro-preview{padding:12px;background:#e1eef9;border-radius:9px}.intro-preview small{font-weight:700;color:#31578c}.intro-preview p{margin:6px 0 0}
+@media(max-width:650px){.intro-editor{padding:12px}.intro-editor textarea{font-size:16px}}
