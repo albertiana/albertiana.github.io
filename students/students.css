@@ -169,3 +169,16 @@
    their distinct tones, with matching bilingual labels. */
 .student-hero h1,.student-hero .en{color:var(--s-yellow-ink)}
 #themes h2,#themes .en,.past-section h2,.past-section .en{color:var(--s-lav-ink)}
+
+/* A Gothic example introduces the range of architectural history before the four research themes. */
+.theme-intro-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:28px;margin-bottom:8px}
+.students-main .theme-intro-layout .section-intro{margin:0}
+.theme-intro-photo img{aspect-ratio:3/2;object-fit:cover;object-position:center}
+.theme-intro-photo figcaption{text-align:left}
+.student-theme.pink figure img{object-position:center}
+@media(max-width:600px){.theme-intro-layout{grid-template-columns:minmax(0,1fr);gap:15px}.theme-intro-photo{max-width:100%}}
+
+/* Two architectural examples from the 2026 Greek research visit. */
+.past-intro-layout{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:22px}
+.past-intro-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:600px){.past-intro-photos{grid-template-columns:minmax(0,1fr);gap:16px}}
