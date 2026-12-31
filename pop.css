@@ -568,3 +568,11 @@ main>#contact.contact-brief .en{color:#92513c}
  #research .research article{grid-template-columns:64px minmax(0,1fr);gap:15px;margin:0;padding-block:12px}
  #research .research .icon,#research .research .icon svg{width:64px;height:64px}
 }
+
+/* The two research destinations use the same lavender action styling. */
+#research .research-detail-link{gap:8px 12px;align-items:center}
+#research .research-detail-link .link{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;max-width:100%;min-height:44px;padding:10px 16px;border:1px solid #c5afe9;border-radius:13px 16px 13px 16px;background:#e6d8ff;color:#563497;font:700 14px/1.5 var(--sans);text-decoration:none;white-space:nowrap}
+#research .research-detail-link .link span{flex:none;font-size:16px;line-height:1}
+#research .research-detail-link .link:hover{background:#d9c4fa;text-decoration:underline;text-underline-offset:3px}
+#research .research-detail-link .link:focus-visible{outline:2px solid #633caa;outline-offset:3px}
+@media(max-width:380px){#research .research-detail-link .link{font-size:13px;padding:10px 12px;gap:7px}}
