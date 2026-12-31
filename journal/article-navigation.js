@@ -36,7 +36,7 @@
   const dest=new URL(link.href);
   if(dest.origin===archive.origin&&dest.pathname===archive.pathname&&!dest.search&&!dest.hash)link.href=archive.href;
  }
- for(const link of document.querySelectorAll('.article-series a,.related-notes a,.article-bottom a')){
+ for(const link of document.querySelectorAll('.article-series a,.related-notes a,.article-bottom a,.article-body a')){
   const dest=new URL(link.href);
   if(dest.origin===articleDir.origin&&dest.pathname.startsWith(articleDir.pathname)&&/^[0-9a-f]+\.html$/.test(dest.pathname.slice(articleDir.pathname.length))){
    dest.searchParams.set('journalReturn',filters);
