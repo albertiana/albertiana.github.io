@@ -52,3 +52,7 @@ body.lab-contact .contact-page-address a{color:#92513c}
 .contact-page-map .journal-figure-trigger:focus-visible{outline:2px solid #92513c;outline-offset:4px}
 .contact-page-map .journal-figure-hint{color:#92513c;background:#fff8f4}
 .lab-contact .journal-figure-viewer .journal-figure-scale,.lab-contact .journal-figure-viewer .journal-figure-close{color:#92513c}
+
+/* Keep the zoom affordance immediately above the map, so it cannot cover any labels or routes. */
+.contact-page-map .journal-figure-trigger{display:flex;flex-direction:column;align-items:flex-end}
+.contact-page-map .journal-figure-hint{position:static;order:-1;margin:0 0 5px auto;box-shadow:none;border:1px solid #d3b0a1;border-radius:7px;font-size:12px;line-height:1.35;padding:5px 9px}

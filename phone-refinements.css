@@ -1,0 +1,27 @@
+/* Compact, readable contents and detail disclosure on narrow phone screens. */
+.phone-detail-toggle[hidden],.phone-fold-content[hidden]{display:none!important}
+.advanced-past .education-past-details p{font:16px/1.95 var(--sans);margin:0 0 1.2em;text-align:start;text-wrap:wrap}
+.education-past-details{margin-top:20px}
+@media(max-width:699px){
+ html:lang(ja) main :is(.teaching-jumps,.student-jumps).phone-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ html:lang(ja) main :is(.teaching-jumps,.student-jumps).phone-toc::before{grid-column:1/-1}
+ html:lang(ja) main :is(.teaching-jumps,.student-jumps).phone-toc a{display:flex;justify-content:center;align-items:center;min-width:0;min-height:40px;text-align:center;padding:5px 5px;white-space:normal;border-radius:10px}
+ html:lang(ja) main .teaching-jumps.phone-toc a.jump-field{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0}
+ html:lang(ja) main .teaching-jumps.phone-toc a:last-child{grid-column:1/-1;width:calc((100% - 7px)/2);justify-self:center}
+ .lab-publications .searchrow #year,.lab-publications #clear{box-sizing:border-box;min-height:44px}
+ .lab-publications .searchrow #year{-webkit-appearance:none;appearance:none;height:44px;padding:0 32px 0 10px;background-color:#fffefa;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23272346' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:16px}
+
+ .lab-journal-archive #reset{min-height:44px;padding:7px 13px;background:#e3eff9;color:#395c93;border-radius:9px;text-decoration:none}
+ .lab-journal-archive #reset:hover,.lab-journal-archive #reset:focus-visible{background:#395c93;color:#fff}
+ .advanced-course details.reading-list summary{min-height:44px;align-content:center}
+ .phone-detail-toggle{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:10px 13px;margin:12px 0;border:1px solid #b6a1d7;border-radius:10px;background:#fffdfb;color:#633caa;font:700 14px/1.5 var(--sans);text-align:left;cursor:pointer}
+ .phone-detail-toggle:focus-visible{outline:2px solid #633caa;outline-offset:3px}
+ .phone-detail-toggle[aria-expanded="true"]{background:#e8defa}
+ .phone-detail-toggle-mark{font-size:18px;flex:none}
+ .phone-fold-content:not([hidden]){margin-top:15px}
+ .phone-detail-toggle-end{margin-top:18px}
+ .past-design:has(.phone-fold-content[hidden]){padding-bottom:12px}
+}
+@media(max-width:360px){
+ html:lang(ja) main .teaching-jumps.phone-toc a:last-child{width:100%}
+}
