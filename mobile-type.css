@@ -226,9 +226,9 @@ html:lang(ja) :is(.masthead,.lab-header) .brand>span>strong,html:lang(ja) :is(.m
 /* On iPhone/WebKit, pretty/balanced wrapping may leave complete Japanese
    prose lines unexpectedly short. Preserve strict Japanese punctuation and
    semantic headings, but use ordinary wrapping for running text and narrow
-   bibliography tiles. This rule is confined to phone-width layouts. */
-@media(max-width:760px){
- html:lang(ja) main .prose-copy{
+   bibliography tiles. This rule covers phone and tablet widths, without changing their layout. */
+@media(max-width:1194px){
+ html:lang(ja) main .prose-copy:not(.question):not(.course-question){
   text-wrap:wrap!important;
   word-break:normal!important;
   overflow-wrap:break-word!important;
@@ -243,5 +243,20 @@ html:lang(ja) :is(.masthead,.lab-header) .brand>span>strong,html:lang(ja) :is(.m
  html:lang(ja) #publications .pub h3 .ja-nowrap{
   word-break:normal!important;
   overflow-wrap:break-word!important;
+ }
+}
+
+/* Narrow archive columns also occur on tablets, not only phones. */
+@media(min-width:761px) and (max-width:1194px){
+ html:lang(ja) .lab-journal-archive[data-archive-view="tiles"] .entry>.content h2,
+ html:lang(ja) .lab-journal-archive[data-archive-view="tiles"] .entry>.content h2 a,
+ html:lang(ja) .lab-journal-archive[data-archive-view="tiles"] .entry>.content p,
+ html:lang(ja) #notes .journal-entry>a,
+ html:lang(ja) #notes .journal-entry>.home-note-excerpt{
+  text-wrap:wrap!important;
+ }
+ html:lang(ja) .lab-journal-archive[data-archive-view="tiles"] .entry>.content p,
+ html:lang(ja) #notes .journal-entry>.home-note-excerpt{
+  word-break:normal!important;overflow-wrap:break-word!important;
  }
 }
