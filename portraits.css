@@ -1,0 +1,36 @@
+/* Original photographic portraits with only the background removed.
+   Keep the decorative page colours behind the figure, not an opaque photo frame. */
+img.portrait-cutout{
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+.hero-portrait.photo-window{
+ background:transparent;
+ border-radius:0;
+ box-shadow:none;
+ overflow:visible;
+}
+.hero-portrait.photo-window img.portrait-cutout{
+ object-fit:contain;
+}
+/* With the opaque frames removed, let the cutouts overlap the existing
+   coloured accents. Keep the greeting's yellow ellipse behind the body. */
+.hero-portrait.photo-window img.portrait-cutout{
+ transform:translate(-3%,-5%) scale(1.22);
+ transform-origin:58% 60%;
+}
+.about-portrait::before{
+ inset:21% -15% 17% -13%;
+ border-radius:50%;
+}
+@media(min-width:1001px){
+ .hero-portrait.photo-window img.portrait-cutout{
+  transform:translate(-5%,7%) scale(1.38);
+ }
+}
+@media(min-width:375px) and (max-width:699px){
+ .hero-portrait.photo-window img.portrait-cutout{
+  transform:translate(-8%,-18%) scale(1.22);
+ }
+}
