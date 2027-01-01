@@ -163,8 +163,8 @@
  .about-feature.visual-start>.about-feature-copy{grid-column:2;grid-row:1}
  .about-feature.visual-start>figure{grid-column:1;grid-row:1}
  .about-feature .about-altarpiece{width:min(100%,265px)}
- .about-teaching-copy{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:42px;align-items:start}
- .about-teaching-copy>p{margin:0}
+ .about-teaching-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px);align-items:center;gap:36px}
+ .about-teaching-copy>p{margin:0 0 1.35em}
  .about-faculty-bio{max-width:780px}
 }
 @media(max-width:600px){.about-editorial-photo img{border-radius:16px 22px 14px 18px}.about-editorial-photo figcaption{font-size:12px}.about-feature .about-altarpiece{width:min(78%,280px)}}
@@ -174,3 +174,20 @@ html:lang(ja) main .about-letter :is(.about-intro,.about-feature-copy,.about-tea
  text-align:start!important;
  text-justify:auto!important;
 }
+
+/* The invitation to conversation is accompanied by the smiling portrait. */
+.about-dialogue-portrait{width:min(100%,130px);margin:0 auto;justify-self:center}
+.about-dialogue-portrait img{display:block;width:100%;height:auto}
+.about-teaching-row{display:grid;gap:20px;align-items:center}
+.about-faculty{
+ grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "bio";
+ gap:12px;align-items:start
+}
+.about-faculty-heading{align-self:start}
+@media(min-width:901px){
+ .about-teaching-row{grid-template-columns:minmax(0,1fr) minmax(0,310px);gap:36px}
+ .about-dialogue-portrait{width:130px}
+ .about-faculty{grid-template-columns:minmax(0,240px) minmax(0,1fr);grid-template-areas:"heading bio";gap:36px;align-items:center}
+ .about-faculty-heading{align-self:center}
+}
+@media(max-width:480px){.about-dialogue-portrait{width:105px}}
