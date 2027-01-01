@@ -33,3 +33,31 @@
 /* Long bibliographic titles retain the usual design with a slightly smaller size. */
 .lab-article .article-top[data-long-title] h1{font-size:clamp(28px,3.6vw,41px);line-height:1.48;line-break:strict}
 @media(max-width:760px){.lab-article .article-top[data-long-title] h1{font-size:clamp(26px,6.8vw,32px)}}
+
+
+/* Article titles keep their Mincho face, with the quieter hierarchy used
+   elsewhere on the site. Keep short phrases whole without hiding any title. */
+.lab-article .article-top h1,
+.lab-article .article-top[data-long-title] h1{
+  font-size:clamp(31px,3.55vw,40px);
+  line-height:1.5;
+  letter-spacing:.025em;
+  text-wrap:balance;
+  line-break:strict;
+}
+.lab-article .article-top h1.article-title-phrased{
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.lab-article .article-title-phrase{white-space:nowrap}
+@media(max-width:760px){
+ html:lang(ja) .lab-article main .article-top h1{
+   font-size:clamp(24px,6.9vw,29px);
+   line-height:1.5;
+ }
+}
+
+/* A subtitle remains a single unit when it fits; narrow phones can wrap it. */
+.lab-article .article-title-subtitle{
+ display:inline-block;width:max-content;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:anywhere;text-wrap:pretty
+}

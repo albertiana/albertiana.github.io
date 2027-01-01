@@ -534,3 +534,45 @@
    background:#f8e8c9;color:#985322;font:700 12px/1.4 var(--sans);text-decoration:none;
  }
 }
+
+
+/* An individually linked bibliography entry echoes the ochre page identity. */
+.lab-publications .work:target{background:#fff0d0;box-shadow:0 0 0 10px #fff0d0}
+.lab-publications[data-archive-view="tiles"] .work:target{box-shadow:none;outline-color:var(--tile-accent)}
+
+/* Return to the search/filter controls, not the top of the whole site.
+   Match the current archive colour; use a narrow edge tab on small screens. */
+.archive-search-return{
+ position:fixed;z-index:20;
+ right:max(12px,env(safe-area-inset-right,0px));
+ bottom:calc(12px + env(safe-area-inset-bottom,0px) + var(--archive-return-lift,0px));
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ min-height:44px;padding:8px 13px;border:1px solid var(--tile-accent);
+ border-radius:999px;background:var(--paper,#fffefa);color:var(--tile-accent);
+ box-shadow:0 2px 8px rgba(39,35,70,.12);
+ font:700 13px/1.4 var(--sans);letter-spacing:0;white-space:nowrap;cursor:pointer;
+}
+.archive-search-return[hidden]{display:none!important}
+.archive-search-return:hover{background:var(--tile-accent);color:#fff}
+.archive-search-return:focus-visible,.archive-search-target:focus-visible{
+ outline:2px solid var(--tile-accent);outline-offset:4px
+}
+.archive-search-return-arrow{font-size:18px;line-height:1}
+.archive-search-target{scroll-margin-top:22px}
+@media(min-width:1320px){
+ .archive-search-return{right:max(12px,calc((100vw - 1072px)/2 - 110px))}
+}
+@media(max-width:1319px){
+ .archive-search-return{
+   right:max(3px,env(safe-area-inset-right,0px));
+   flex-direction:column;gap:5px;width:34px;min-height:82px;
+   padding:8px 4px;font-size:12px;
+ }
+ .archive-search-return-label{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.04em}
+}
+/* Keep the small phone edge control out of the tile's text padding. */
+@media(max-width:620px){
+ .archive-search-return{
+  right:max(1px,env(safe-area-inset-right,0px));width:28px;padding:7px 2px
+ }
+}
