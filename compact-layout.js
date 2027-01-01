@@ -48,20 +48,21 @@
    const button=document.createElement('button');
    button.type='button';button.className='compact-toggle';
    button.setAttribute('aria-controls',list.id);
+   const media=options.media||phone;
    let expanded=false;
    const caption=document.createElement('span');
    const icon=document.createElement('span');icon.className='compact-chevron';icon.setAttribute('aria-hidden','true');
    button.append(caption,icon);
    if(options.before)list.before(button);else list.after(button);
    const update=()=>{
-     const compact=phone.matches&&!expanded;
+     const compact=media.matches&&!expanded;
      section.classList.toggle('is-compact-section',compact);
-     button.hidden=!phone.matches;
+     button.hidden=!media.matches;
      button.setAttribute('aria-expanded',String(!compact));
      caption.textContent=compact?options.open:options.close;
    };
    button.addEventListener('click',()=>{expanded=!expanded;update();if(!expanded)button.scrollIntoView({block:'nearest'})});
-   phone.addEventListener?.('change',update);
+   media.addEventListener?.('change',update);
    update();
  };
  const news=document.querySelector('#news'),newsList=news?.querySelector('.lab-news-list');
@@ -88,9 +89,36 @@
    newsList.before(summaries);
    addToggle(news,newsList,{id:'news-full-list',open:'詳しいお知らせを表示',close:'お知らせを閉じる',before:true});
  }
+ addToggle(document.querySelector('#research'),document.querySelector('#research .research'),{id:'home-research-themes',open:'研究の5つのテーマ',close:'研究の5つのテーマを閉じる',before:true,media:matchMedia('(max-width:699px)')});
  addToggle(document.querySelector('#publications'),document.querySelector('#publications .pub-list'),{id:'home-publications-list',open:'すべて表示',close:'表示を閉じる'});
  addToggle(document.querySelector('#notes'),document.querySelector('#notes .journal-entries'),{id:'home-notes-list',open:'すべて表示',close:'表示を閉じる'});
 
+ // On narrow publication cards, retain as many complete lines of bibliographic
+ // metadata as fit after the title, without taking space from the title.
+ const layoutPhone=matchMedia('(max-width:699px)');
+ const fitBiblio=card=>{
+   const detail=card.querySelector(card.matches('.pub')?'p':'.detail');
+   if(!detail)return;
+   if(!layoutPhone.matches||card.classList.contains('is-expanded')||
+      (card.matches('.work')&&document.body.dataset.archiveView!=='tiles')){
+      detail.style.removeProperty('--phone-biblio-lines');return;
+   }
+   if(!card.getClientRects().length)return;
+   const cardStyle=getComputedStyle(card),line=parseFloat(getComputedStyle(detail).lineHeight)||20;
+   const button=card.querySelector('.work-expand');
+   const bottom=button?button.getBoundingClientRect().top-7:card.getBoundingClientRect().bottom-parseFloat(cardStyle.paddingBottom);
+   const space=bottom-detail.getBoundingClientRect().top;
+   detail.style.setProperty('--phone-biblio-lines',String(Math.max(0,Math.min(2,Math.floor((space-.5)/line)))));
+ };
+ const observeBiblio=()=>{
+   if(!('ResizeObserver'in window))return;
+   const observer=new ResizeObserver(entries=>entries.forEach(e=>fitBiblio(e.target.closest('.pub,.work'))));
+   for(const card of document.querySelectorAll('#publications .pub,.lab-publications .work')){
+     observer.observe(card);const title=card.querySelector('h3');if(title)observer.observe(title);
+   }
+   layoutPhone.addEventListener?.('change',()=>document.querySelectorAll('#publications .pub,.lab-publications .work').forEach(fitBiblio));
+ };
+ window.addEventListener('load',observeBiblio,{once:true});
  // A tap on the card's photograph, excerpt or background opens its real link.
  for(const card of document.querySelectorAll('#notes .journal-entry,#publications .pub,.lab-journal-archive .entry')){
    card.addEventListener('click',event=>{

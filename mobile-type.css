@@ -152,3 +152,64 @@ html:lang(ja) :is(.masthead,.lab-header) .brand>span>strong,html:lang(ja) :is(.m
  html:lang(ja) :is(.masthead,.lab-header){flex-direction:column;align-items:flex-start}
  html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"]{width:100%;justify-content:space-between}
 }
+
+/* Phone-only refinement; the tablet and desktop composition is unchanged. */
+@media(max-width:699px){
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"]{
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;max-width:100%
+ }
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row{
+  display:flex;width:100%;max-width:100%;gap:5px;align-items:stretch;flex-wrap:nowrap
+ }
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row a{
+  flex:1 0 auto;min-height:42px;padding:7px 6px;min-width:0;line-height:1.35;white-space:nowrap
+ }
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row a.lang-link{
+  padding:7px 6px;align-self:stretch
+ }
+ html:lang(ja) main :is(.research-hero,.teaching-hero,.student-hero,.about-heading,.archive-head,.article-top,.contact-title-row,.contact-page-hero) h1,
+ html:lang(ja) .lab-publications main .intro h1,
+ html:lang(ja) main>.section .section-title h2{
+  font-size:29px;line-height:1.35;letter-spacing:.025em
+ }
+ html:lang(ja) main .article-top h1{font-size:clamp(24px,6.9vw,29px)}
+ html:lang(ja) main .student-hero h1{font-size:clamp(24px,7.2vw,29px)}
+ html:lang(ja) main :is(.research-lead,.teaching-lead){font-size:22px}
+ html:lang(ja) main .teaching-level-heading h2{font-size:26px}
+ /* The header already carries the English wordmark; the introduction needn't repeat it. */
+ #top .pop-welcome .intro-copy{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,24vw,107px);
+  grid-template-rows:auto auto auto auto auto auto;column-gap:13px;align-items:start
+ }
+ #top .pop-welcome .affiliation{grid-column:1;grid-row:1;max-width:none;margin:0 0 6px;font-size:12px;line-height:1.55}
+ #top #lab-heading{grid-column:1;grid-row:2;font-size:29px;line-height:1.22;max-width:none;margin:0 0 6px}
+ #top #lab-heading .pop-en{display:none}
+ #top .pop-welcome .discipline{grid-column:1;grid-row:3;margin:0;font-size:16px;line-height:1.5}
+ #top .pop-welcome .hero-portrait{grid-column:2;grid-row:1/4;position:relative!important;top:auto;right:auto;width:100%;align-self:center;justify-self:end;margin:0;z-index:1}
+ #top .pop-welcome:before{width:clamp(104px,29vw,131px);height:clamp(104px,29vw,131px);top:5px;right:-4px}
+ #top .pop-welcome .welcome-line{grid-column:1/-1;grid-row:4;font-size:27px;margin:17px 0 10px}
+ #top .pop-welcome .intro-text{grid-column:1/-1;grid-row:5}
+ #top .pop-welcome .student-entry-links{grid-column:1/-1;grid-row:6}
+ /* Bring the existing contents links ahead of the introductory photograph. */
+ html:lang(ja) main .phone-toc{
+  display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin:12px 0 18px;
+  padding:11px;background:rgba(255,255,255,.65);border-radius:12px;min-width:0
+ }
+ html:lang(ja) main .phone-toc::before{
+  content:"目次";flex-basis:100%;font-size:13px;font-weight:800;line-height:1.35;color:var(--ink)
+ }
+ html:lang(ja) main .phone-toc a{padding:7px 10px;font-size:12px;line-height:1.4;min-height:34px;display:inline-flex;align-items:center;max-width:100%}
+}
+@media(max-width:360px){
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row{gap:4px}
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row a{min-height:40px;padding:7px 4px}
+ #top #lab-heading{font-size:27px}
+ #top .pop-welcome .discipline{font-size:14px}
+ #top .pop-welcome .welcome-line{font-size:24px}
+}
+
+@media(max-width:699px){
+ #top .phone-affiliation-unit{display:inline-block;white-space:nowrap}
+ html:lang(ja) main .phone-toc a.jump-field{display:block}
+ html:lang(ja) main .phone-toc-unit{white-space:nowrap}
+}

@@ -457,3 +457,34 @@
 @media(min-width:360px) and (max-width:389px){
  .lab-journal-archive[data-archive-view="tiles"] .entry{height:385px}
 }
+
+/* The research overview is compact only on phones, and titles take priority
+   over bibliographic details on the two-column publication cards. */
+@media(max-width:699px){
+ #research.is-compact-section .research{display:none}
+ #research .compact-toggle:not([hidden]){
+  width:100%;justify-content:space-between;min-height:44px;padding:10px 15px;
+  margin:0 0 12px;color:#563497;border-color:#c5afe9;background:#e6d8ff;
+  font-size:15px
+ }
+ #research.is-compact-section .compact-toggle:not([hidden]){margin-bottom:0}
+ #publications .pub-list .pub{height:225px}
+ #publications .pub h3{-webkit-line-clamp:5}
+ #publications .pub p{-webkit-line-clamp:1}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded){height:250px}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand.is-expanded{min-height:250px}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) h3{-webkit-line-clamp:5}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .detail{-webkit-line-clamp:1}
+}
+@media(max-width:359px){
+ #publications .pub-list .pub{height:190px}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded){height:215px}
+ .lab-publications[data-archive-view="tiles"] .work.can-expand.is-expanded{min-height:215px}
+}
+
+@media(max-width:699px){
+ #publications .pub p,.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .detail{
+  -webkit-line-clamp:var(--phone-biblio-lines,2);
+  max-height:calc(var(--phone-biblio-lines,2) * 1lh);overflow:hidden
+ }
+}

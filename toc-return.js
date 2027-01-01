@@ -4,6 +4,23 @@
  const control=document.querySelector('.toc-return');
  const footer=document.querySelector('.site-footer');
  if(!toc||!control)return;
+ const hero=document.querySelector('.research-hero,.teaching-hero,.student-hero');
+ const intro=hero?.querySelector(':scope > div');
+ if(intro&&toc.tagName==='NAV'){
+  const home=document.createComment('page-toc desktop position');
+  toc.before(home);
+  const phone=matchMedia('(max-width:699px)');
+  const relocate=()=>{
+   if(phone.matches){
+    const after=intro.querySelector('.research-lead,.teaching-lead')||intro.querySelector('.bilingual-heading');
+    after?.after(toc);toc.classList.add('phone-toc');
+   }else{
+    home.after(toc);toc.classList.remove('phone-toc');
+   }
+  };
+  relocate();phone.addEventListener?.('change',relocate);
+ }
+
  let frame=0;
  const update=()=>{
   frame=0;
