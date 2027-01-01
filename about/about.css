@@ -158,8 +158,6 @@
 .about-altarpiece{width:min(100%,280px);justify-self:center}
 .about-feature .about-nagi-photo img{aspect-ratio:auto}
 @media(min-width:901px){
- .about-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px;align-items:start}
- .about-intro p{margin-bottom:0}
  .about-feature{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:36px;margin-bottom:32px}
  .about-feature.visual-start{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
  .about-feature.visual-start>.about-feature-copy{grid-column:2;grid-row:1}
