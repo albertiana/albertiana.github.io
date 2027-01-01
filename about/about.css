@@ -157,7 +157,6 @@
 .about-editorial-photo figcaption{margin-top:7px;font:500 13px/1.65 var(--sans);color:var(--soft);text-align:left;text-wrap:pretty}
 .about-altarpiece{width:min(100%,280px);justify-self:center}
 .about-feature .about-nagi-photo img{aspect-ratio:auto}
-.about-teaching-row .about-actions{margin-bottom:0}
 @media(min-width:901px){
  .about-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px;align-items:start}
  .about-intro p{margin-bottom:0}
@@ -166,8 +165,8 @@
  .about-feature.visual-start>.about-feature-copy{grid-column:2;grid-row:1}
  .about-feature.visual-start>figure{grid-column:1;grid-row:1}
  .about-feature .about-altarpiece{width:min(100%,265px)}
- .about-teaching-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:38px}
- .about-teaching-row .about-actions{flex-direction:column;align-items:stretch;margin:0;max-width:320px;justify-self:end;width:100%}
+ .about-teaching-copy{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:42px;align-items:start}
+ .about-teaching-copy>p{margin:0}
  .about-faculty-bio{max-width:780px}
 }
 @media(max-width:600px){.about-editorial-photo img{border-radius:16px 22px 14px 18px}.about-editorial-photo figcaption{font-size:12px}.about-feature .about-altarpiece{width:min(78%,280px)}}
