@@ -2,24 +2,26 @@
 (() => {
   'use strict';
   const article = document.querySelector('main .article-body');
-  if (!article || typeof HTMLDialogElement === 'undefined' ||
+  const map = document.querySelector('main .contact-page-map');
+  const label = map ? '地図' : '図版';
+  if ((!article && !map) || typeof HTMLDialogElement === 'undefined' ||
       typeof HTMLDialogElement.prototype.showModal !== 'function') return;
-  const images = [...article.querySelectorAll('figure img')].filter(img =>
+  const images = [...(map || article).querySelectorAll(map ? 'img' : 'figure img')].filter(img =>
     !img.closest('a, button') && img.getAttribute('src'));
   if (!images.length) return;
 
   const dialog = document.createElement('dialog');
   dialog.className = 'journal-figure-viewer';
-  dialog.setAttribute('aria-label', '図版の拡大表示');
+  dialog.setAttribute('aria-label', label + 'の拡大表示');
   dialog.innerHTML = `
     <div class="journal-figure-panel">
       <div class="journal-figure-toolbar">
-        <span class="journal-figure-heading">図版</span>
+        <span class="journal-figure-heading">${label}</span>
         <button type="button" class="journal-figure-scale" aria-pressed="false">さらに拡大</button>
         <a class="journal-figure-original" target="_blank" rel="noopener noreferrer">画像を開く ↗</a>
         <button type="button" class="journal-figure-close" aria-label="拡大表示を閉じる" autofocus>閉じる <span aria-hidden="true">×</span></button>
       </div>
-      <div class="journal-figure-stage" tabindex="0" aria-label="図版の表示領域">
+      <div class="journal-figure-stage" tabindex="0" aria-label="${label}の表示領域">
         <img alt="" decoding="async" referrerpolicy="no-referrer">
       </div>
       <p class="journal-figure-caption" hidden></p>
@@ -89,7 +91,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'journal-figure-trigger';
-    button.setAttribute('aria-label', '図版を拡大' + (img.alt ? '：' + img.alt : ''));
+    button.setAttribute('aria-label', label + 'を拡大' + (img.alt ? '：' + img.alt : ''));
     button.setAttribute('aria-haspopup', 'dialog');
     img.replaceWith(button);
     button.append(img);

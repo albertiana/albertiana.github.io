@@ -25,7 +25,8 @@ class Archive(HTMLParser):
         if tag == "li" and "entry" in attrs.get("class", "").split():
             self.current = dict(attrs)
             self.items.append(self.current)
-        elif self.current is not None and tag == "time":
+        elif self.current is not None and tag == "time" and "note-updated" not in attrs.get("class", "").split():
+            # RSS publication date remains the original date when a separate revision date is shown.
             self.current["timestamp"] = attrs.get("datetime", "")
         elif self.current is not None and tag == "a":
             href = attrs.get("href", "")

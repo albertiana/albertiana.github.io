@@ -46,3 +46,9 @@ body.lab-contact .contact-page-links a:focus-visible,
 body.lab-contact .site-contact--inquiry .site-contact-address:focus-visible{outline:2px solid #92513c;outline-offset:3px}
 body.lab-contact .site-contact--inquiry .site-contact-address,
 body.lab-contact .contact-page-address a{color:#92513c}
+
+/* Map uses the same accessible image viewer as the article illustrations. */
+.contact-page-map .journal-figure-trigger{display:block;position:relative;width:100%;border:0;padding:0;background:none;cursor:zoom-in;line-height:0;border-radius:10px}
+.contact-page-map .journal-figure-trigger:focus-visible{outline:2px solid #92513c;outline-offset:4px}
+.contact-page-map .journal-figure-hint{color:#92513c;background:#fff8f4}
+.lab-contact .journal-figure-viewer .journal-figure-scale,.lab-contact .journal-figure-viewer .journal-figure-close{color:#92513c}

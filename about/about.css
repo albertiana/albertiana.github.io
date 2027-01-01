@@ -191,3 +191,7 @@ html:lang(ja) main .about-letter :is(.about-intro,.about-feature-copy,.about-tea
  .about-faculty-heading{align-self:center}
 }
 @media(max-width:480px){.about-dialogue-portrait{width:105px}}
+
+/* Keep the place name and caption phrases intact on narrow screens. */
+html:lang(ja) main .florence-caption{white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:wrap!important}
+html:lang(ja) main .florence-caption .caption-unit{display:inline-block;white-space:nowrap;max-width:100%;overflow-wrap:normal;word-break:normal}

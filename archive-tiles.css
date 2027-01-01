@@ -597,3 +597,9 @@
   word-break:normal!important;overflow-wrap:break-word!important;
  }
 }
+
+/* Published and substantively revised dates are separate, without crowding the title. */
+#notes .journal-entry>.note-dates,.lab-journal-archive[data-archive-view="tiles"] .entry>.note-dates{grid-area:1/1/2/2;align-self:baseline;min-width:0}
+#notes .journal-entry>.note-dates time,.lab-journal-archive .entry>.note-dates time{display:block;white-space:nowrap;line-height:1.4}
+#notes .journal-entry>.note-dates .note-updated,.lab-journal-archive .entry>.note-dates .note-updated{font:600 11px/1.5 var(--sans);color:inherit;letter-spacing:0}
+@media(max-width:699px){#notes .journal-entry>.note-dates,.lab-journal-archive[data-archive-view="tiles"] .entry>.note-dates{grid-area:1/1/2/-1;display:flex;gap:5px;flex-wrap:wrap;align-items:baseline}#notes .journal-entry>.note-dates time,.lab-journal-archive .entry>.note-dates time{font-size:12px}#notes .journal-entry>.note-dates .note-updated,.lab-journal-archive .entry>.note-dates .note-updated{font-size:10px}}

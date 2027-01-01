@@ -177,9 +177,9 @@
   },
   "ec03ba24ccfb": {
     "source": "08593119777db9e9d7b5f49f.webp",
-    "thumb": "ec03ba24ccfb.png",
-    "width": 586,
-    "height": 680,
+    "thumb": "ec03ba24ccfb-tile.png",
+    "width": 344,
+    "height": 400,
     "fit": "contain",
     "alt": "Codex Barberini"
   },
