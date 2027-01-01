@@ -182,3 +182,7 @@
 .past-intro-layout{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:22px}
 .past-intro-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media(max-width:600px){.past-intro-photos{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* The lab's three practices introduce seminar activities, not the course list. */
+.seminar-section .seminar-lead{color:var(--s-blue-ink);font-size:clamp(20px,2.2vw,26px);margin:0 0 20px;line-height:1.5;text-align:left}
+@media(max-width:699px){.seminar-section .seminar-lead{font-size:21px;margin-bottom:17px}}
