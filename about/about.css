@@ -145,5 +145,35 @@
  .about-next a .about-next-arrow{width:32px;height:32px;font-size:18px}
 }
 
-/* Give the wider desktop reading measure a little more type size. */
-@media(min-width:1000px){.about-letter>p,.about-chapter>p{font-size:18px}}
+/* An editorial layout: keep the shared page width, but read at a comfortable
+   measure. Images are paired with the paragraphs that discuss them. */
+.about-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:0 0 28px;align-items:center}
+.about-feature-copy{min-width:0}
+.about-feature-copy>p:last-child,.about-teaching-copy>p:last-child{margin-bottom:0}
+.about-feature-copy .about-actions{margin-bottom:0}
+.about-feature>figure{min-width:0;margin:0}
+.about-feature .about-medal{max-width:345px;justify-self:center}
+.about-editorial-photo img{display:block;width:100%;height:auto;border-radius:20px 28px 18px 24px}
+.about-editorial-photo figcaption{margin-top:7px;font:500 13px/1.65 var(--sans);color:var(--soft);text-align:left;text-wrap:pretty}
+.about-altarpiece{width:min(100%,280px);justify-self:center}
+.about-feature .about-nagi-photo img{aspect-ratio:auto}
+.about-teaching-row .about-actions{margin-bottom:0}
+@media(min-width:901px){
+ .about-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px;align-items:start}
+ .about-intro p{margin-bottom:0}
+ .about-feature{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:36px;margin-bottom:32px}
+ .about-feature.visual-start{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+ .about-feature.visual-start>.about-feature-copy{grid-column:2;grid-row:1}
+ .about-feature.visual-start>figure{grid-column:1;grid-row:1}
+ .about-feature .about-altarpiece{width:min(100%,265px)}
+ .about-teaching-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:38px}
+ .about-teaching-row .about-actions{flex-direction:column;align-items:stretch;margin:0;max-width:320px;justify-self:end;width:100%}
+ .about-faculty-bio{max-width:780px}
+}
+@media(max-width:600px){.about-editorial-photo img{border-radius:16px 22px 14px 18px}.about-editorial-photo figcaption{font-size:12px}.about-feature .about-altarpiece{width:min(78%,280px)}}
+/* Let running text use the full column without forced character spacing. */
+html:lang(ja) main .about-letter :is(.about-intro,.about-feature-copy,.about-teaching-copy)>p{
+ text-wrap:wrap!important;
+ text-align:start!important;
+ text-justify:auto!important;
+}
