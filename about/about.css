@@ -1,5 +1,5 @@
 /* A quiet introductory letter that echoes the homepage palette. */
-.about-main { max-width: 1000px; margin: 0 auto; }
+.about-main { max-width: 780px; margin: 0 auto; }
 .about-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr) minmax(130px,200px); align-items: center; gap: 38px; margin: 25px 0 60px; padding: 38px 42px 40px; background: #ffe2da; border-radius: 55px 28px 46px 30px / 36px 55px 29px 48px; }
 .about-heading { position: relative; z-index: 1; }
 .about-heading .en { color: #92513c; margin: 0 0 10px; }
