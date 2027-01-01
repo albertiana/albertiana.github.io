@@ -102,3 +102,45 @@
 
 .about-architecture-pair figcaption .caption-unit{display:inline-block;max-width:100%;white-space:nowrap}
 @media(max-width:600px){.about-facade img,.about-architecture-pair img,.about-nagi-photo img{border-radius:16px 22px 14px 18px}}
+
+/* Make these four destination cards unmistakably clickable. */
+.about-next a{
+ --card-ink:#633caa;
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 34px;
+ grid-template-rows:auto auto;
+ gap:0 12px;
+ align-content:center;
+ align-items:center;
+ border:1px solid color-mix(in srgb,var(--card-ink) 30%,transparent);
+ cursor:pointer;
+}
+.about-next a:nth-child(2){--card-ink:#276c53}
+.about-next a:nth-child(3){--card-ink:#985322}
+.about-next a:nth-child(4){--card-ink:#92513c}
+.about-next a>span:not(.about-next-arrow){
+ grid-column:1;grid-row:1;
+ color:var(--card-ink);font:700 20px/1.5 var(--sans);
+}
+.about-next small{grid-column:1;grid-row:2;min-width:0}
+.about-next a .about-next-arrow{
+ grid-column:2;grid-row:1 / 3;
+ display:grid;place-items:center;
+ box-sizing:border-box;width:34px;height:34px;
+ border:1px solid currentColor;border-radius:50%;
+ font:600 20px/1 var(--sans);
+ color:var(--card-ink);
+ text-decoration:none!important;
+}
+.about-next a:hover,.about-next a:focus-visible{
+ border-color:var(--card-ink);
+}
+.about-next a:focus-visible{outline:2px solid var(--card-ink);outline-offset:3px}
+.about-next a:hover .about-next-arrow,.about-next a:focus-visible .about-next-arrow{
+ background:var(--card-ink);color:#fff;
+}
+@media(max-width:480px){
+ .about-next a{grid-template-columns:minmax(0,1fr) 32px;gap:0 10px}
+ .about-next a>span:not(.about-next-arrow){font-size:19px}
+ .about-next a .about-next-arrow{width:32px;height:32px;font-size:18px}
+}
