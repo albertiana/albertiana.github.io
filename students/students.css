@@ -186,3 +186,10 @@
 /* The lab's three practices introduce seminar activities, not the course list. */
 .seminar-section .seminar-lead{color:var(--s-blue-ink);font-size:clamp(20px,2.2vw,26px);margin:0 0 20px;line-height:1.5;text-align:left}
 @media(max-width:699px){.seminar-section .seminar-lead{font-size:21px;margin-bottom:17px}}
+
+/* The newspaper stays cropped in the project grid; the original PDF is one tap away. */
+.community-section .newspaper-full{display:block;position:relative;border-radius:17px 24px 17px 23px;text-decoration:none;color:#563497}
+.community-section .newspaper-full img{display:block}
+.community-section .newspaper-full-hint{position:absolute;right:8px;bottom:8px;background:#fffdf8;color:#563497;border:1px solid #c9b8e4;border-radius:8px;box-shadow:0 1px 4px #241b3b33;padding:6px 9px;font:700 12px/1.4 var(--sans);white-space:nowrap}
+.community-section .newspaper-full:hover .newspaper-full-hint,.community-section .newspaper-full:focus-visible .newspaper-full-hint{background:#563497;color:white}
+.community-section .newspaper-full:focus-visible{outline:2px solid #563497;outline-offset:4px}
