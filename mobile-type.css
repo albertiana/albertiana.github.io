@@ -213,3 +213,12 @@ html:lang(ja) :is(.masthead,.lab-header) .brand>span>strong,html:lang(ja) :is(.m
  html:lang(ja) main .phone-toc a.jump-field{display:block}
  html:lang(ja) main .phone-toc-unit{white-space:nowrap}
 }
+
+/* Major page and homepage section titles share the greeting's scale at tablet/desktop widths. */
+@media(min-width:700px){
+ html:lang(ja) main :is(.research-hero,.essay-hero,.teaching-hero,.student-hero,.about-heading,.archive-head,.contact-page-hero) h1,
+ html:lang(ja) .lab-publications main .intro h1,
+ html:lang(ja) main .section-title h2{
+  font-size:clamp(30px,4.3vw,50px);line-height:1.4
+ }
+}
