@@ -67,6 +67,13 @@
   if (!intro || !top || top.querySelector('.article-intro')) return;
   const paragraph = document.createElement('p');
   paragraph.className = 'article-intro';
-  paragraph.textContent = intro;
+  // A short semantic ending prevents an isolated verb suffix on a new line.
+  const ending = intro.endsWith('について考えます。') ? 'について考えます。' : '考えます。';
+  if (intro.endsWith(ending)) {
+    const unit = document.createElement('span');
+    unit.className = 'read-unit';
+    unit.textContent = ending;
+    paragraph.append(intro.slice(0, -ending.length), document.createElement('wbr'), unit);
+  } else paragraph.textContent = intro;
   top.append(paragraph);
 })();
