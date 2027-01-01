@@ -7,7 +7,7 @@
     const heading = section.querySelector(grant ? ':scope > .bilingual-heading' : ':scope > .story-heading');
     const note = grant ? section.querySelector(':scope > .grant-note') : null;
     if (!heading) continue;
-    const parts = [...section.children].filter(el => el !== heading && el !== note);
+    const parts = [...section.children].filter(el => grant ? el.matches(".grant-list, .grant-source") : el !== heading);
     if (!parts.length) continue;
     parts.forEach((el,i) => { if (!el.id) el.id = section.id + '-detail-' + (i+1); });
     const title = heading.querySelector('h2')?.textContent.trim() || '';

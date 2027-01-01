@@ -31,7 +31,7 @@
 .field-story{margin-top:29px}.field-story p{margin:0 0 15px}.field-story .course-meta{font-size:13px;display:inline-block;padding:4px 12px;line-height:1.5;margin:0 0 9px}
 .field-story h4{color:#276c53}
 .field-photos{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:20px 0 23px}
-.field-photos img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;border-radius:21px 32px 18px 25px / 21px 28px 18px 26px}
+.field-photos img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover;border-radius:21px 32px 18px 25px / 21px 28px 18px 26px}
 .field-links{padding-top:8px}.field-links a{font-size:15px}.field-story.rome{margin-top:35px}
 .course-note{color:var(--soft);font:13px/1.8 var(--sans);margin:30px 0 0}
 .teaching-footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:30px auto 45px}.teaching-footer-links a{background:#f1e7ff}
