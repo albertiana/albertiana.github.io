@@ -576,3 +576,24 @@
   right:max(1px,env(safe-area-inset-right,0px));width:28px;padding:7px 2px
  }
 }
+
+/* In narrow research-note cards WebKit's pretty wrapping can leave a large
+   ragged right edge. Use the full card measure and ordinary Japanese wrapping.
+   Short protected title words still stay intact; the list and desktop are unchanged. */
+@media(max-width:760px){
+ html:lang(ja) .lab-journal-archive[data-archive-view="tiles"] .entry>.content,
+ html:lang(ja) .lab-journal-archive[data-archive-view="tiles"] .entry>.content h2,
+ html:lang(ja) .lab-journal-archive[data-archive-view="tiles"] .entry>.content p,
+ html:lang(ja) #notes .journal-entry>a,
+ html:lang(ja) #notes .journal-entry>.home-note-excerpt{
+  width:100%;max-width:100%;min-width:0;justify-self:stretch;
+  text-wrap:wrap!important;
+ }
+ html:lang(ja) .lab-journal-archive[data-archive-view="tiles"] .entry>.content h2 a{
+  text-wrap:wrap!important;
+ }
+ html:lang(ja) .lab-journal-archive[data-archive-view="tiles"] .entry>.content p,
+ html:lang(ja) #notes .journal-entry>.home-note-excerpt{
+  word-break:normal!important;overflow-wrap:break-word!important;
+ }
+}

@@ -4,8 +4,9 @@
  // Keep short Japanese words intact in title cards at all viewport widths.
  // Work on rendered text only: the GitHub editor retains plain title strings.
  const titleWords=/ノーベル賞|受賞|スピーチ|現代建築|ルネサンス建築|建築史|建築論|[\p{Script=Katakana}ー]{3,}/gu;
+ const mobileNoteWords=/再利用|結びとめる力|ローマ世界|ノーベル賞|受賞|スピーチ|現代建築|ルネサンス建築|建築史|建築論|[\p{Script=Katakana}ー]{3,}/gu;
  const titleSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'word'}):null;
- const partsFor=value=>{
+ const partsFor=(value,words=titleWords)=>{
    const parts=[];
    const segment=(text,base)=>{
      if(!titleSegmenter)return;
@@ -15,7 +16,7 @@
      }
    };
    let end=0;
-   for(const m of value.matchAll(titleWords)){
+   for(const m of value.matchAll(words)){
      segment(value.slice(end,m.index),end);
      if(m[0].length<=8)parts.push({text:m[0],index:m.index});else segment(m[0],m.index);
      end=m.index+m[0].length;
@@ -24,13 +25,23 @@
    return parts;
  };
  for(const title of document.querySelectorAll('#notes .journal-entry>a,.lab-journal-archive .entry h2 a,#publications .pub h3 a,.lab-publications .work h3')){
+   // Mobile wrapping may already have placed wbrs inside these three compounds.
+   // Rejoin only generated word-boundary markup on the affected plain note
+   // titles so the card can preserve the short compounds as single units.
+   const narrowNote=phone.matches&&(title.matches('#notes .journal-entry>a')||(document.body.dataset.archiveView==='tiles'&&title.matches('.lab-journal-archive .entry h2 a')));
+   if(narrowNote&&
+      /再利用|結びとめる力|ローマ世界/.test(title.textContent)&&
+      [...title.querySelectorAll('*')].every(e=>e.matches('wbr[data-ja-break],.ja-nowrap'))){
+     title.textContent=title.textContent;
+     title.classList.remove('ja-phrase-wrap');
+   }
    const nodes=[],walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
    while(walker.nextNode()){
      const node=walker.currentNode;
      if(!node.parentElement.closest('.keep-tail,.ja-nowrap,.title-word'))nodes.push(node);
    }
    for(const node of nodes){
-     const matches=partsFor(node.data);
+     const matches=partsFor(node.data,narrowNote?mobileNoteWords:titleWords);
      if(!matches.length)continue;
      const fragment=document.createDocumentFragment();let offset=0;
      for(const m of matches){
