@@ -488,3 +488,49 @@
   max-height:calc(var(--phone-biblio-lines,2) * 1lh);overflow:hidden
  }
 }
+
+
+/* Full titles, equal tile heights, and direct PDF access at every width.
+   Metadata alone is shortened. Expanded records and list mode stay complete. */
+#notes .journal-entry>a,
+#publications .pub h3,
+.lab-journal-archive[data-archive-view="tiles"] .entry h2,
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) h3{
+ display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible;
+}
+#notes .journal-entry{min-height:var(--home-note-title-height,0px)}
+#publications .pub{min-height:var(--home-pub-title-height,0px)}
+.lab-journal-archive[data-archive-view="tiles"] .entry{min-height:var(--journal-title-height,0px)}
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded){min-height:var(--publication-title-height,0px)}
+#notes .journal-entry>a.title-dense,
+#publications .pub h3.title-dense,
+.lab-journal-archive[data-archive-view="tiles"] .entry h2.title-dense,
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) h3.title-dense{
+ font-size:15px;line-height:1.5
+}
+#publications .pub p{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--phone-biblio-lines,2);
+ max-height:calc(var(--phone-biblio-lines,2) * 1lh);overflow:hidden
+}
+#notes .home-note-excerpt.card-omit,#publications .pub p.card-omit,
+.lab-journal-archive[data-archive-view="tiles"] .entry p.card-omit,
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) p.card-omit{
+ display:none
+}
+.lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) :is(.detail,.translation,.author):not(.card-omit){
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--card-lines,1);
+ max-height:calc(var(--card-lines,1) * 1lh);overflow:hidden;margin:2px 0;
+}
+@media(max-width:760px){
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .work-quick-actions{
+   display:flex;position:absolute;left:11px;right:11px;bottom:12px;gap:5px;align-items:stretch;
+ }
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .work-expand{
+   position:static;flex:1;min-width:0;margin:0;padding:5px 4px;gap:5px;white-space:nowrap;
+ }
+ .lab-publications[data-archive-view="tiles"] .work.can-expand:not(.is-expanded) .work-quick-pdf{
+   display:flex;align-items:center;justify-content:center;gap:2px;flex:none;
+   min-height:36px;padding:5px 7px;border:1px solid #e1c69e;border-radius:8px;
+   background:#f8e8c9;color:#985322;font:700 12px/1.4 var(--sans);text-decoration:none;
+ }
+}

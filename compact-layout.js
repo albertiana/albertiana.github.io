@@ -93,32 +93,6 @@
  addToggle(document.querySelector('#publications'),document.querySelector('#publications .pub-list'),{id:'home-publications-list',open:'すべて表示',close:'表示を閉じる'});
  addToggle(document.querySelector('#notes'),document.querySelector('#notes .journal-entries'),{id:'home-notes-list',open:'すべて表示',close:'表示を閉じる'});
 
- // On narrow publication cards, retain as many complete lines of bibliographic
- // metadata as fit after the title, without taking space from the title.
- const layoutPhone=matchMedia('(max-width:699px)');
- const fitBiblio=card=>{
-   const detail=card.querySelector(card.matches('.pub')?'p':'.detail');
-   if(!detail)return;
-   if(!layoutPhone.matches||card.classList.contains('is-expanded')||
-      (card.matches('.work')&&document.body.dataset.archiveView!=='tiles')){
-      detail.style.removeProperty('--phone-biblio-lines');return;
-   }
-   if(!card.getClientRects().length)return;
-   const cardStyle=getComputedStyle(card),line=parseFloat(getComputedStyle(detail).lineHeight)||20;
-   const button=card.querySelector('.work-expand');
-   const bottom=button?button.getBoundingClientRect().top-7:card.getBoundingClientRect().bottom-parseFloat(cardStyle.paddingBottom);
-   const space=bottom-detail.getBoundingClientRect().top;
-   detail.style.setProperty('--phone-biblio-lines',String(Math.max(0,Math.min(2,Math.floor((space-.5)/line)))));
- };
- const observeBiblio=()=>{
-   if(!('ResizeObserver'in window))return;
-   const observer=new ResizeObserver(entries=>entries.forEach(e=>fitBiblio(e.target.closest('.pub,.work'))));
-   for(const card of document.querySelectorAll('#publications .pub,.lab-publications .work')){
-     observer.observe(card);const title=card.querySelector('h3');if(title)observer.observe(title);
-   }
-   layoutPhone.addEventListener?.('change',()=>document.querySelectorAll('#publications .pub,.lab-publications .work').forEach(fitBiblio));
- };
- window.addEventListener('load',observeBiblio,{once:true});
  // A tap on the card's photograph, excerpt or background opens its real link.
  for(const card of document.querySelectorAll('#notes .journal-entry,#publications .pub,.lab-journal-archive .entry')){
    card.addEventListener('click',event=>{
@@ -126,76 +100,6 @@
      if(event.target.closest('a,button,input,select')||String(getSelection()).trim())return;
      card.querySelector('a[href]')?.click();
    });
- }
- // On narrow journal tiles the title comes first. Give it the whole usable
- // surface if needed, then fill the remaining height with complete excerpt lines.
- const titleWidths=new WeakMap();
- const fitPhoneTitle=(card,title)=>{
-   if(!phone.matches){
-     title.style.removeProperty('--phone-title-lines');
-     title.classList.remove('title-dense');
-     card.style.removeProperty('--phone-photo-height');
-     titleWidths.delete(card);
-     return;
-   }
-   const width=card.getBoundingClientRect().width;
-   if(titleWidths.get(card)!==width){
-     title.classList.remove('title-dense');
-     card.style.removeProperty('--phone-photo-height');
-     titleWidths.set(card,width);
-   }
-   const fit=()=>{
-     const style=getComputedStyle(title),line=parseFloat(style.lineHeight)||24;
-     const bottom=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom);
-     const gap=card.matches('.entry')?parseFloat(style.marginBottom)||0:parseFloat(getComputedStyle(card).rowGap)||0;
-     const available=bottom-title.getBoundingClientRect().top-gap;
-     const rows=Math.max(1,Math.floor((available-2)/line));
-     title.style.setProperty('--phone-title-lines',String(rows));
-   };
-   fit();
-   // Only the exceptionally long entries in a paired archive use a slightly
-   // tighter title and, when necessary, a little less photographic height.
-   if(card.matches('.entry')&&width<205&&title.scrollHeight>title.clientHeight+2){
-     if(!title.classList.contains('title-dense')){
-       title.classList.add('title-dense');
-       fit();
-     }
-     if(card.querySelector('.journal-tile-image')&&title.scrollHeight>title.clientHeight+2){
-       card.style.setProperty('--phone-photo-height','44px');
-       fit();
-     }
-   }
- };
- // Fit an integral number of lines in the remaining space of home cards.
- if('ResizeObserver' in window){
-   const adjustHome=card=>{
-     const p=card.querySelector('.home-note-excerpt'),title=card.querySelector(':scope > a');
-     if(!p||!title||!card.getClientRects().length)return;
-     fitPhoneTitle(card,title);
-     const line=parseFloat(getComputedStyle(p).lineHeight)||22;
-     const available=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom)-p.getBoundingClientRect().top;
-     const cap=card.querySelector('.journal-tile-image')?2:(phone.matches?6:8);
-     p.style.setProperty('--home-excerpt-lines',String(Math.max(phone.matches?0:1,Math.min(cap,Math.floor((available-.5)/line)))));
-   };
-   const observer=new ResizeObserver(entries=>entries.forEach(e=>adjustHome(e.target)));
-   document.querySelectorAll('#notes .journal-entry').forEach(c=>{observer.observe(c)});
- }
- if(document.body.classList.contains('lab-journal-archive')){
-   const adjust=content=>{
-     if(document.body.dataset.archiveView!=='tiles')return;
-     const h=content.querySelector('h2'),p=content.querySelector('p');
-     if(!h||!p||!content.clientHeight||getComputedStyle(p).display==='none')return;
-     const card=content.closest('.entry');
-     fitPhoneTitle(card,h);
-     const line=parseFloat(getComputedStyle(p).lineHeight)||24;
-     const space=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom)-p.getBoundingClientRect().top;
-     const cap=card.querySelector('.journal-tile-image')?(phone.matches?5:4):(phone.matches?9:10);
-     content.style.setProperty('--excerpt-lines',String(Math.max(phone.matches?0:1,Math.min(cap,Math.floor((space-2)/line)))));
-   };
-   if('ResizeObserver' in window){
-     const observer=new ResizeObserver(entries=>entries.forEach(e=>adjust(e.target.closest('.content'))));
-     document.querySelectorAll('.entry>.content').forEach(c=>{observer.observe(c);const title=c.querySelector('h2');if(title)observer.observe(title)});
-   }
  }
  if(document.body.classList.contains('lab-publications')){
    const works=[...document.querySelectorAll('.work')];
@@ -228,10 +132,12 @@
      const apply=(expanded)=>{
        work.classList.toggle('is-expanded',expanded);
        button.setAttribute('aria-expanded',String(expanded));
-       label.textContent=expanded?'閉じる':'書誌情報を表示';
+       label.textContent=expanded?'閉じる':(phone.matches&&source?'書誌情報':'書誌情報を表示');
+       button.setAttribute('aria-label',expanded?'書誌情報を閉じる':'書誌情報を表示');
      };
      apply(false);
      button.addEventListener('click',()=>apply(!work.classList.contains('is-expanded')));
+     phone.addEventListener?.('change',()=>apply(work.classList.contains('is-expanded')));
      work.classList.add('can-expand');
    }
    const openHash=()=>{
@@ -242,5 +148,114 @@
      }
    };
    openHash();addEventListener('hashchange',openHash);
+ }
+
+ // Title-first cards at every width. Measure natural titles, then allocate
+ // the remaining space to complete lines of secondary content. A common base height keeps the design compact; only a row with a long
+ // title grows, with its neighbours matching that row.
+ const homeNotes=[...document.querySelectorAll('#notes .journal-entry')];
+ const homePubs=[...document.querySelectorAll('#publications .pub')];
+ const notes=[...document.querySelectorAll('.lab-journal-archive .entry')];
+ const works=[...document.querySelectorAll('.lab-publications .work.can-expand')];
+ const visible=e=>e.getClientRects().length>0;
+ const box=e=>e.getBoundingClientRect();
+ const px=v=>parseFloat(v)||0;
+ const line=e=>px(getComputedStyle(e).lineHeight)||24;
+ const bottomPadding=e=>px(getComputedStyle(e).paddingBottom);
+ const naturalLines=e=>e.scrollHeight?Math.max(1,Math.ceil((e.scrollHeight-1)/line(e))):Infinity;
+ const titleFor=c=>c.matches('.journal-entry')?c.querySelector(':scope > a'):c.querySelector('h2,h3');
+ const setVar=(e,key,value)=>{const v=String(value);if(e.style.getPropertyValue(key)!==v)e.style.setProperty(key,v)};
+ const fitCollection=(cards,kind)=>{
+   const usable=cards.filter(c=>visible(c)&&!c.classList.contains('is-expanded'));
+   if(!usable.length)return;
+   // A short, slightly denser headline on very narrow tiles preserves words
+   // without forcing an unusually tall grid of otherwise short cards.
+   for(const c of usable){
+     const title=titleFor(c);
+     if(!title)continue;
+     title.classList.toggle('title-dense',box(c).width<205&&title.textContent.length>60);
+     if(c.matches('.entry')){
+       const photo=c.querySelector('.journal-tile-image');
+       if(photo&&box(c).width<205&&title.textContent.length>60)setVar(c,'--phone-photo-height','44px');
+       else c.style.removeProperty('--phone-photo-height');
+     }
+   }
+   const cardKind=kind==='work'?'--publication-title-height':kind==='note'?'--journal-title-height':kind==='home-note'?'--home-note-title-height':'--home-pub-title-height';
+   const needed=new Map();
+   for(const c of usable){
+     const title=titleFor(c);if(!title)continue;
+     const actions=c.querySelector('.work-quick-actions');
+     const actionSpace=kind==='work'?(actions?box(actions).height:36)+10:0;
+     const secondary=c.querySelector(kind==='work'?'.detail':kind==='home-note'?'.home-note-excerpt':'p');
+     const spare=secondary?line(secondary)+5:0;
+     needed.set(c,Math.ceil(box(title).bottom-box(c).top+bottomPadding(c)+actionSpace+spare+2));
+   }
+   const parents=new Set(cards.filter(visible).map(c=>c.parentElement));
+   for(const group of parents){
+     const grid=getComputedStyle(group).gridTemplateColumns;
+     const columns=Math.max(1,grid.split(/\s+/).length);
+     const members=cards.filter(c=>c.parentElement===group&&visible(c));
+     // The short homepage keeps a uniform height across both rows. The
+     // archives otherwise keep their usual compact height, matching only
+     // the row where an exceptionally long title needs more room.
+     const count=kind.startsWith('home-')?members.length:columns;
+     for(let i=0;i<members.length;i+=count){
+       const row=members.slice(i,i+count);
+       const height=Math.max(0,...row.map(c=>needed.get(c)||0));
+       for(const c of row)setVar(c,cardKind,height+'px');
+     }
+   }
+   for(const c of usable){
+     const title=titleFor(c);if(!title)continue;
+     const bottom=box(c).bottom-bottomPadding(c);
+     if(kind==='work'){
+       const content=c.querySelector(':scope > div'),actions=c.querySelector('.work-quick-actions');
+       let left=(actions?box(actions).top:bottom-40)-box(title).bottom-8;
+       const fields=[['.detail',3],['.author',1],['.translation',2]];
+       for(const [selector,limit] of fields)for(const e of content.querySelectorAll(selector)){
+         let count=0;
+         if(!(phone.matches&&selector!=='.detail')){
+           const full=naturalLines(e);
+           count=Math.max(0,Math.min(full,limit,Math.floor((left-10)/line(e))));
+         }
+         setVar(e,'--card-lines',count);
+         e.classList.toggle('card-omit',count===0);
+         left-=count?count*line(e)+10:0;
+       }
+     }else{
+       const p=c.querySelector(kind==='home-note'?'.home-note-excerpt':kind==='home-pub'?'p':'.content p');
+       if(!p)continue;
+       const top=visible(p)?box(p).top:box(title).bottom+px(getComputedStyle(title).marginBottom)+px(getComputedStyle(p).marginTop);
+       const space=bottom-top;
+       const cap=kind==='home-pub'?2:c.querySelector('.journal-tile-image')?(kind==='home-note'?4:5):10;
+       const count=Math.max(0,Math.min(cap,Math.floor((space-1)/line(p))));
+       setVar(kind==='note'?p.parentElement:p,kind==='note'?'--excerpt-lines':kind==='home-note'?'--home-excerpt-lines':'--phone-biblio-lines',count);
+       p.classList.toggle('card-omit',count===0);
+     }
+   }
+ };
+ let scheduled=false;
+ const fitAll=()=>{
+   scheduled=false;
+   fitCollection(homeNotes,'home-note');
+   fitCollection(homePubs,'home-pub');
+   if(document.body.dataset.archiveView==='tiles'){
+     fitCollection(notes,'note');fitCollection(works,'work');
+   }
+ };
+ const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(fitAll)}};
+ if(homeNotes.length||homePubs.length||notes.length||works.length){
+   window.addEventListener('resize',schedule);
+   window.addEventListener('load',schedule,{once:true});
+   document.fonts?.ready.then(schedule);
+   new MutationObserver(schedule).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden','data-archive-view']});
+   if('ResizeObserver' in window){
+     const observer=new ResizeObserver(schedule);
+     for(const c of [...homeNotes,...homePubs,...notes,...works]){
+       const title=titleFor(c);if(title)observer.observe(title);
+     }
+   }
+   document.addEventListener('click',e=>{if(e.target.closest('.work-expand,.compact-toggle,[data-view]'))schedule()});
+   schedule();
  }
 })();
