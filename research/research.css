@@ -10,7 +10,7 @@
 .research-hero figcaption,.story-visuals figcaption,.figure-credit{color:var(--soft);font-size:12px;line-height:1.65;margin:7px 0 0;text-align:left}
 .research-jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 43px}
 .research-jumps a,.end-note a{background:#fff4d6;border-radius:999px;color:var(--purple);padding:10px 21px;font-size:14px;font-weight:700;text-decoration:none}
-.research-jumps a:nth-child(2){background:#e2f4e7}.research-jumps a:nth-child(3){background:#ede2ff}.research-jumps a:nth-child(4){background:#ffe2d2}.research-jumps a:nth-child(5){background:#dae8ff}
+.research-jumps a[href="#theme-2"]{background:#e2f4e7}.research-jumps a[href="#theme-3"]{background:#ede2ff}.research-jumps a[href="#theme-4"]{background:#ffe2d2}.research-jumps a[href="#theme-5"]{background:#dae8ff}
 .research-jumps a:hover,.end-note a:hover{text-decoration:underline}
 .research-story{margin:0 0 42px;padding:34px 36px 32px;border-radius:35px 47px 25px 44px / 24px 27px 22px 35px;scroll-margin-top:20px;--theme:#5b36a4;background:#fff7e6}
 .research-story.renewal{background:#e8f5ec;--theme:#276c53}.research-story.media{background:#f4edff}.research-story.sculpture{background:#fff0e7;--theme:#92513c}.research-story.material{background:#e3eff9;--theme:#395c93}
@@ -41,7 +41,7 @@
 /* An editorial essay connects the five research themes. */
 .research-hero .research-essay-link{margin:17px 0 0!important;text-align:left!important}
 .research-essay-link a,.essay-more a{display:inline-block;color:var(--purple);font-weight:750;text-decoration:underline;text-underline-offset:5px}
-.research-jumps a:nth-child(6){background:#ffe6a8}
+.research-jumps a[href="#current-research"]{background:#ffe6a8}
 .essay-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:35px;align-items:center;background:#f4edff;border-radius:42px 30px 45px 32px / 32px 43px 29px 41px;padding:36px 40px;margin:25px 0 38px}
 .essay-hero .en{color:var(--purple);margin:0 0 9px}
 .essay-hero h1{font:800 clamp(29px,4.5vw,52px)/1.4 var(--sans);color:var(--purple);margin:0 0 19px}
@@ -89,7 +89,7 @@
 
 /* The illustrated themes and their jump links share the established five colours. */
 .research-story.alberti{background:#fff4dd;--theme:#985322}.research-story.renewal{background:#e5f4ec;--theme:#276c53}.research-story.media{background:#f4edff;--theme:#633caa}.research-story.sculpture{background:#ffe2da;--theme:#92513c}.research-story.material{background:#e3eff9;--theme:#395c93}
-.research-jumps a:nth-child(1),.research-jumps a:nth-child(6){background:#fff4dd;color:#985322}.research-jumps a:nth-child(2){background:#e5f4ec;color:#276c53}.research-jumps a:nth-child(3){background:#f4edff;color:#633caa}.research-jumps a:nth-child(4){background:#ffe2da;color:#92513c}.research-jumps a:nth-child(5){background:#e3eff9;color:#395c93}
+.research-jumps a[href="#theme-1"],.research-jumps a[href="#current-research"]{background:#fff4dd;color:#985322}.research-jumps a[href="#theme-2"]{background:#e5f4ec;color:#276c53}.research-jumps a[href="#theme-3"]{background:#f4edff;color:#633caa}.research-jumps a[href="#theme-4"]{background:#ffe2da;color:#92513c}.research-jumps a[href="#theme-5"]{background:#e3eff9;color:#395c93}
 .current-research{background:#fff4dd}.current-research h2,.current-research h3,.current-research .en{color:#985322}
 .end-note a:nth-child(1){background:#fff4dd;color:#985322}.end-note a:nth-child(2){background:#e3eff9;color:#395c93}.end-note a:nth-child(3){background:#ffe2da;color:#92513c}
 
