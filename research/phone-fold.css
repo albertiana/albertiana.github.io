@@ -1,0 +1,21 @@
+/* Only phones use the compact research-theme cards. No desktop layout changes. */
+.phone-research-fold[hidden],.research-story > [hidden],#current-research > [hidden]{display:none!important}
+.phone-research-fold{display:none}
+@media(max-width:699px){
+ .research-story.phone-research-collapsed,#current-research.phone-research-collapsed{padding:20px 20px 15px;margin-bottom:15px}
+ .research-story.phone-research-collapsed .story-heading{margin-bottom:3px}
+ html:lang(ja) main #current-research.phone-research-collapsed > .bilingual-heading{margin-bottom:7px}
+ #current-research.phone-research-collapsed .bilingual-heading h2{margin-bottom:0}
+ .phone-grant-tail{white-space:nowrap}
+ .research-story .phone-research-fold,#current-research .phone-research-fold{
+  display:flex;align-items:center;justify-content:flex-end;gap:9px;
+  min-height:44px;width:100%;border:0;border-radius:10px;background:transparent;
+  padding:5px 1px;font:700 14px/1.4 var(--sans);color:var(--theme,#985322);cursor:pointer;text-align:right
+ }
+ .phone-research-fold-mark{
+  display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;
+  border:1px solid currentColor;border-radius:50%;font-size:19px;line-height:1;flex:none
+ }
+ .phone-research-fold:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ .phone-research-fold-end{margin-top:10px}
+}
