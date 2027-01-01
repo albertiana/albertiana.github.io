@@ -222,3 +222,26 @@ html:lang(ja) :is(.masthead,.lab-header) .brand>span>strong,html:lang(ja) :is(.m
   font-size:clamp(30px,4.3vw,50px);line-height:1.4
  }
 }
+
+/* On iPhone/WebKit, pretty/balanced wrapping may leave complete Japanese
+   prose lines unexpectedly short. Preserve strict Japanese punctuation and
+   semantic headings, but use ordinary wrapping for running text and narrow
+   bibliography tiles. This rule is confined to phone-width layouts. */
+@media(max-width:760px){
+ html:lang(ja) main .prose-copy{
+  text-wrap:wrap!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+ }
+ html:lang(ja) .lab-publications[data-archive-view="tiles"] .work :is(h3,.detail,.translation,.author),
+ html:lang(ja) #publications .pub :is(h3,p){
+  text-wrap:wrap!important;
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+ }
+ html:lang(ja) .lab-publications[data-archive-view="tiles"] .work h3 .ja-nowrap,
+ html:lang(ja) #publications .pub h3 .ja-nowrap{
+  word-break:normal!important;
+  overflow-wrap:break-word!important;
+ }
+}
