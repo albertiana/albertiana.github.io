@@ -142,3 +142,6 @@
 .essay-body h2[id]{scroll-margin-top:20px}
 @media(max-width:760px){.essay-toc{margin-bottom:24px}.essay-toc ol{grid-template-columns:1fr;gap:3px}.essay-toc a{display:inline-block;min-height:36px;padding:7px 0}.essay-toc nav{padding-bottom:12px}}
 @media(max-width:380px){.research-hero .research-essay-link .research-action{font-size:13px;padding:10px 12px;gap:7px}}
+
+/* The separate research essay uses the research color and a navigation arrow. */
+.research-jumps a.research-jump-story{background:#f4edff;color:#633caa;white-space:nowrap}
