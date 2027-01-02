@@ -210,3 +210,8 @@ html:lang(ja) main .florence-caption .caption-unit{display:inline-block;white-sp
  .about-feature.visual-start.painting-feature>.about-altarpiece{grid-column:1;grid-row:1}
  .about-feature.visual-start.painting-feature>.about-satiro{grid-column:2;grid-row:1}
 }
+
+/* In-page crop of the original photograph; focus on the trompe-l’oeil apse. */
+.about-satiro .satiro-focus{position:relative;overflow:hidden;aspect-ratio:550 / 490;border-radius:20px 28px 18px 24px}
+.about-satiro .satiro-focus img{position:absolute;max-width:none;width:197.454545%;height:auto;left:-50%;top:-8.163265%;border-radius:0}
+@media(max-width:600px){.about-satiro .satiro-focus{border-radius:16px 22px 14px 18px}}
