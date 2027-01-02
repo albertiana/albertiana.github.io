@@ -25,3 +25,12 @@
 @media(max-width:360px){
  html:lang(ja) main .teaching-jumps.phone-toc a:last-child{width:100%}
 }
+
+/* Match desktop and tablet search controls to the established phone controls. */
+@media(min-width:700px){
+ .lab-publications .searchrow input,.lab-publications .searchrow select,.lab-publications .searchrow #clear{box-sizing:border-box;height:49px;min-height:49px}
+ .lab-publications .searchrow #year{-webkit-appearance:none;appearance:none;padding:0 32px 0 10px;background-color:#fffefa;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23272346' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:16px}
+ .lab-journal-archive .filters input,.lab-journal-archive .filters select{box-sizing:border-box;height:44px;min-height:44px}
+ .lab-journal-archive #reset{box-sizing:border-box;min-height:44px;padding:7px 13px;background:#e3eff9;color:#395c93;border-radius:9px;text-decoration:none}
+ .lab-journal-archive #reset:hover,.lab-journal-archive #reset:focus-visible{background:#395c93;color:#fff}
+}

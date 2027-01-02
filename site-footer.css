@@ -63,3 +63,8 @@ body .site-footer .site-footer-brand :is(strong,small)[lang="ja"]{grid-column:2;
  body .site-footer .site-footer-identity .site-footer-brand{flex:none}
  body .site-footer .site-footer-identity .site-footer-affiliation{margin:0;min-width:0}
 }
+
+/* Keyboard bypass: the first Tab reveals the link, without shifting normal layout. */
+body > a.site-skip{position:fixed;top:8px;left:8px;z-index:10000;transform:translateY(calc(-100% - 16px));display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid #563497;border-radius:10px;background:#fffefa;color:#563497;font:700 15px/1.5 system-ui,sans-serif;text-decoration:none!important}
+body > a.site-skip:focus{transform:none;outline:3px solid #563497;outline-offset:2px}
+@media(min-width:700px) and (max-width:1050px){html[lang="en"] body header nav a{min-height:40px;display:inline-flex;align-items:center;justify-content:center}}

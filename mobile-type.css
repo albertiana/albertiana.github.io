@@ -145,7 +145,7 @@ html:lang(ja) :is(.masthead,.lab-header) .brand>span>strong,html:lang(ja) :is(.m
 @media(min-width:700px) and (max-width:1050px){
  html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"]{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px;max-width:100%;flex:0 0 auto;font-size:13px}
  html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row{display:contents}
- html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row a{padding:6px 9px;min-height:32px;flex:none}
+ html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row a{padding:6px 9px;min-height:40px;flex:none}
  html:lang(ja) :is(.masthead,.lab-header) nav[aria-label="主要メニュー"] .nav-row a.lang-link{padding:6px 8px}
 }
 @media(min-width:700px) and (max-width:900px){
