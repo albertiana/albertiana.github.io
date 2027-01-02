@@ -195,3 +195,18 @@ html:lang(ja) main .about-letter :is(.about-intro,.about-feature-copy,.about-tea
 /* Keep the place name and caption phrases intact on narrow screens. */
 html:lang(ja) main .florence-caption{white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:wrap!important}
 html:lang(ja) main .florence-caption .caption-unit{display:inline-block;white-space:nowrap;max-width:100%;overflow-wrap:normal;word-break:normal}
+
+/* Compare the painted space with the built illusion of an apse. */
+.about-feature.painting-feature .about-satiro{width:100%;max-width:520px;justify-self:center}
+@media(min-width:650px) and (max-width:1000px){
+ .about-feature.visual-start.painting-feature{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:20px 28px;align-items:center}
+ .about-feature.visual-start.painting-feature>.about-feature-copy{grid-column:1/-1;grid-row:1}
+ .about-feature.visual-start.painting-feature>.about-altarpiece{grid-column:1;grid-row:2}
+ .about-feature.visual-start.painting-feature>.about-satiro{grid-column:2;grid-row:2}
+}
+@media(min-width:1001px){
+ .about-feature.visual-start.painting-feature{grid-template-columns:minmax(0,.72fr) minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:center}
+ .about-feature.visual-start.painting-feature>.about-feature-copy{grid-column:3;grid-row:1}
+ .about-feature.visual-start.painting-feature>.about-altarpiece{grid-column:1;grid-row:1}
+ .about-feature.visual-start.painting-feature>.about-satiro{grid-column:2;grid-row:1}
+}
